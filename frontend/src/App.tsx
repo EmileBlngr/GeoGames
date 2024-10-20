@@ -1,10 +1,14 @@
 import { Route, Routes, useLocation } from 'react-router-dom';
 import React, { useEffect } from 'react';
-import './App.css';
-import { ThemeProvider } from '@mui/material';
+import { CssBaseline, styled, ThemeProvider } from '@mui/material';
+import Accueil from './pages/Accueil';
 import geogamesTheme from './theme';
 import Screen from './pages/Screen';
-// const NavigationTabs = ({onLanguageChange}: NavigationTabsProps) => {
+
+const AppContainer = styled('div')(() => ({
+  height: '100%'
+}));
+
 function App() {
   const location = useLocation();
 
@@ -23,7 +27,8 @@ function App() {
 
   return (
     <ThemeProvider theme={geogamesTheme}>
-      <div className="AppContainer">
+      <CssBaseline />
+      <AppContainer>
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/icon?family=Material+Icons"
@@ -33,12 +38,12 @@ function App() {
             path="/"
             element={
               <Screen route="home">
-                <div>t</div>
+                <Accueil />
               </Screen>
             }
           />
         </Routes>
-      </div>
+      </AppContainer>
     </ThemeProvider>
   );
 }

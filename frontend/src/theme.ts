@@ -26,7 +26,7 @@ export const orange = '#F89B2D';
 export const lightOrange = '#FFEFD1';
 export const dividerGrey = '#E1E9F4';
 
-export const headerHeight = 310;
+export const headerHeight = 80;
 
 const geogamesTheme = createTheme(
   {
@@ -57,8 +57,8 @@ const geogamesTheme = createTheme(
         main: darkBlue
       },
       text: {
-        primary: darkBlue,
-        secondary: secondaryGrey
+        primary: '#000000',
+        secondary: '#FFFFFF'
       },
       divider: dividerGrey,
       background: {
@@ -67,7 +67,7 @@ const geogamesTheme = createTheme(
       // TODO: add other colors
     },
     typography: {
-      fontFamily: 'Brandon Text',
+      fontFamily: '"Rethink Sans", sans-serif', // Appliquez la police ici
       fontSize: 14,
       body1: {
         fontSize: '1rem',
@@ -109,6 +109,7 @@ const geogamesTheme = createTheme(
       MuiTab: {
         styleOverrides: {
           root: {
+            color: 'darkgray',
             textTransform: 'none'
           }
         }
