@@ -1,5 +1,5 @@
 {
-    "semi": false,
+    "semi": true,
     "singleQuote": true,
     "tabWidth": 2,
     "useTabs": false,
@@ -15,8 +15,6 @@
     "quoteProps": "as-needed",
     "trailingComma": "none",
     "eslintIntegration": true,
-    "parser": "babel",
-    "jsxSingleQuote": false,
-    "vueIndentScriptAndStyle": false
+    "jsxSingleQuote": false
   }
   
