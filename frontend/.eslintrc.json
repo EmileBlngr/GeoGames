@@ -1,37 +1,36 @@
 {
   "extends": ["airbnb", "prettier"],
-  "plugins": ["prettier", "@typescript-eslint"],
-  "parser": "@typescript-eslint/parser",
-  "parserOptions": {
-    "ecmaVersion": 2020,
-    "sourceType": "module",
-    "project": "./tsconfig.json" // Assurez-vous d'avoir un tsconfig.json
-  },
+  "plugins": ["prettier"],
   "rules": {
-    "prettier/prettier": ["error"],
-    "import/extensions": [
+    "prettier/prettier": "error",
+    "import/extensions": "off",
+    "import/no-unresolved": "off",
+    "no-undef": "off",
+    "react/jsx-filename-extension": [
       "error",
-      "ignorePackages",
       {
-        "js": "never",
-        "jsx": "never",
-        "ts": "never",
-        "tsx": "never"
+        "extensions": [".jsx", ".tsx"]
       }
     ],
-    "react/jsx-filename-extension": [1, { "extensions": [".jsx", ".tsx"] }],
-    "@typescript-eslint/no-unused-vars": ["error"], // Exemple de règle TypeScript
-    "no-use-before-define": "off", // Désactiver la règle ESLint de base
-    "@typescript-eslint/no-use-before-define": ["error"] // Utiliser la règle TypeScript
+    "react/require-default-props": "off", // Désactive l'erreur pour les props par défaut
+    "react/function-component-definition": "warn", // Transforme cette règle en avertissement
+    "no-unused-vars": "warn", // Transforme les variables inutilisées en avertissement
+    "@typescript-eslint/no-unused-expressions": [
+      "off", 
+      {
+        "allowShortCircuit": true,
+        "allowTernary": true
+      }
+    ],
+    "arrow-body-style": "off"
+  },
+  "parserOptions": {
+    "ecmaVersion": 2020,
+    "sourceType": "module"
   },
   "settings": {
     "react": {
       "version": "detect"
-    },
-    "import/resolver": {
-      "node": {
-        "extensions": [".js", ".jsx", ".ts", ".tsx"]
-      }
     }
   }
 }

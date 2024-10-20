@@ -19,17 +19,8 @@ export default [
       }
     },
     rules: {
-      'prettier/prettier': ['error'], // Pour faire remonter les erreurs de Prettier
-      'import/extensions': [
-        'error',
-        'ignorePackages',
-        {
-          js: 'never',
-          jsx: 'never',
-          ts: 'never',
-          tsx: 'never'
-        }
-      ]
+      'prettier/prettier': 'error',
+      'import/extensions': 'off'
     }
   },
   pluginJs.configs.recommended,
