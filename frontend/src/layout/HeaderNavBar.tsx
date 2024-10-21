@@ -1,8 +1,10 @@
-import { styled, Theme, useTheme } from '@mui/material/styles';
+import { styled, Theme } from '@mui/material/styles';
 import React, { useEffect, useState } from 'react';
 import { Tab, Tabs } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { grey, headerHeight } from '../theme';
+import LogoGeoGames from '../components/LogoGeoGames';
+import PlayerIcon from '../components/PlayerIcon';
 
 const HeaderBar = styled('div')(({ theme }: { theme: Theme }) => ({
   width: '100%',
@@ -12,10 +14,27 @@ const HeaderBar = styled('div')(({ theme }: { theme: Theme }) => ({
   borderColor: grey
 }));
 
+const StyledTabs = styled(Tabs)(({ theme }) => ({
+  // Autres styles pour Tabs
+  paddingLeft: '3%',
+  flex: 2,
+  '& .MuiTabs-indicator': {
+    backgroundColor: theme.palette.text.primary
+  }
+}));
+
+const StyledTab = styled(Tab)(({ theme }) => ({
+  textTransform: 'none',
+  fontWeight: 'normal',
+  '&.Mui-selected': {
+    color: theme.palette.text.primary,
+    fontWeight: 'bold'
+  }
+}));
+
 const HeaderNavBar = () => {
   const navigate = useNavigate();
   const [tab, setTab] = useState<Number>(0);
-  const theme = useTheme();
   const handleChange = (event: React.SyntheticEvent, newTab: number) => {
     setTab(newTab);
   };
@@ -48,27 +67,16 @@ const HeaderNavBar = () => {
   }, [tab]);
 
   return (
-    <HeaderBar sx={{ alignContent: 'center' }}>
-      <Tabs value={tab} onChange={handleChange}>
-        <Tab
-          label="Conquête du monde"
-          id="about"
-          sx={{ fontWeight: tab === 0 ? 'bold' : 'normal' }}
-        />
-        <Tab
-          label="Tous les quiz"
-          id="career"
-          sx={{
-            fontWeight: tab === 1 ? 'bold' : 'normal'
-          }}
-        />
-        <Tab
-          label="Mes quiz"
-          id="projects"
-          sx={{ fontWeight: tab === 2 ? 'bold' : 'normal' }}
-        />
-        <div>LOGO GEOGAMES</div>
-      </Tabs>
+    <HeaderBar
+      sx={{ alignItems: 'center', display: 'flex', flexDirection: 'row' }}
+    >
+      <StyledTabs value={tab} onChange={handleChange}>
+        <StyledTab label="Conquête du monde" id="about" />
+        <StyledTab label="Tous les quiz" id="career" sx={{}} />
+        <StyledTab label="Mes quiz" id="projects" />
+      </StyledTabs>
+      <LogoGeoGames isPrimary />
+      <PlayerIcon playerName="Nateek" />
     </HeaderBar>
   );
 };

@@ -25,6 +25,7 @@ export const lightGreen = '#d9f9d9';
 export const orange = '#F89B2D';
 export const lightOrange = '#FFEFD1';
 export const dividerGrey = '#E1E9F4';
+export const avatarBackground = '#0033A0';
 
 export const headerHeight = 80;
 
@@ -110,7 +111,8 @@ const geogamesTheme = createTheme(
         styleOverrides: {
           root: {
             color: 'darkgray',
-            textTransform: 'none'
+            textTransform: 'none',
+            flex: 1
           }
         }
       },
