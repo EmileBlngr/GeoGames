@@ -17,6 +17,12 @@ function App() {
       switch (path) {
         case '/':
           return 'GeoGames - Accueil';
+        case '/conquete-du-monde':
+          return 'GeoGames - Conquête du monde';
+        case '/mes-quiz':
+          return 'GeoGames - Mes quiz';
+        case '/tous-les-quiz':
+          return 'GeoGames - Tous les quiz';
         default:
           return 'GeoGames';
       }
@@ -37,7 +43,27 @@ function App() {
           <Route
             path="/"
             element={
-              <Screen route="home">
+              <Screen route="accueil">
+                <Accueil />
+              </Screen>
+            }
+          />
+          <Route
+            path="/conquete-du-monde"
+            element={
+              <Screen route="conquete-du-monde">
+                <Accueil />
+              </Screen>
+            }
+          />
+          <Route
+            path="/mes-quiz"
+            element={<Screen route="mes-quiz">yyyy</Screen>}
+          />
+          <Route
+            path="/tous-les-quiz"
+            element={
+              <Screen route="mes-quiz">
                 <Accueil />
               </Screen>
             }

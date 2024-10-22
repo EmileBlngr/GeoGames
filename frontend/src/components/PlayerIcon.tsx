@@ -1,10 +1,11 @@
-import { Avatar, styled } from '@mui/material';
+import { Avatar, ButtonBase, styled } from '@mui/material';
 import React from 'react';
 import { avatarBackground } from '../theme';
 
 const PlayerIconContainer = styled('div')<{}>(() => ({
   flex: 2,
-  justifyItems: 'end',
+  display: 'flex',
+  justifyContent: 'flex-end',
   paddingRight: '3%'
 }));
 
@@ -23,7 +24,12 @@ const PlayerIcon = ({ playerName }: { playerName: string }) => {
   const avatarProps = stringAvatar(playerName);
   return (
     <PlayerIconContainer>
-      <Avatar sx={avatarProps.sx}>{avatarProps.children}</Avatar>
+      <ButtonBase
+        onClick={() => null}
+        sx={{ borderRadius: '50%', backgroundColor: 'red' }}
+      >
+        <Avatar sx={avatarProps.sx}>{avatarProps.children}</Avatar>
+      </ButtonBase>
     </PlayerIconContainer>
   );
 };

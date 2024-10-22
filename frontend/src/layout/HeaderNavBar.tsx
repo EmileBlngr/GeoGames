@@ -1,7 +1,7 @@
 import { styled, Theme } from '@mui/material/styles';
 import React, { useEffect, useState } from 'react';
 import { Tab, Tabs } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { grey, headerHeight } from '../theme';
 import LogoGeoGames from '../components/LogoGeoGames';
 import PlayerIcon from '../components/PlayerIcon';
@@ -34,30 +34,44 @@ const StyledTab = styled(Tab)(({ theme }) => ({
 
 const HeaderNavBar = () => {
   const navigate = useNavigate();
-  const [tab, setTab] = useState<Number>(0);
-  const handleChange = (event: React.SyntheticEvent, newTab: number) => {
+  const currentLocation = useLocation(); // Renommé pour éviter le conflit ESLint
+  const [tab, setTab] = useState<number | false>(false); // `false` indique aucun onglet sélectionné
+  const handleTabChange = (event: React.SyntheticEvent, newTab: number) => {
     setTab(newTab);
   };
 
   useEffect(() => {
-    let route: string = '/';
+    switch (currentLocation.pathname) {
+      case '/conquete-du-monde':
+        setTab(0);
+        break;
+      case '/tous-les-quiz':
+        setTab(1);
+        break;
+      case '/mes-quiz':
+        setTab(2);
+        break;
+      case '/':
+        setTab(false);
+        break;
+      default:
+        setTab(false);
+        break;
+    }
+  }, [currentLocation.pathname]);
 
+  useEffect(() => {
+    let route: string = '/';
     if (tab === undefined) setTab(0);
     switch (tab) {
       case 0:
-        route = '/';
+        route = '/conquete-du-monde';
         break;
       case 1:
-        route = '/';
-        // route = '/conquete-du-monde';
+        route = '/tous-les-quiz';
         break;
       case 2:
-        route = '/';
-        // route = '/tous-les-quiz';
-        break;
-      case 3:
-        route = '/';
-        // route = '/mes-quiz';
+        route = '/mes-quiz';
         break;
       default:
         route = '/';
@@ -70,12 +84,12 @@ const HeaderNavBar = () => {
     <HeaderBar
       sx={{ alignItems: 'center', display: 'flex', flexDirection: 'row' }}
     >
-      <StyledTabs value={tab} onChange={handleChange}>
+      <StyledTabs value={tab} onChange={handleTabChange}>
         <StyledTab label="Conquête du monde" id="about" />
-        <StyledTab label="Tous les quiz" id="career" sx={{}} />
+        <StyledTab label="Tous les quiz" id="career" />
         <StyledTab label="Mes quiz" id="projects" />
       </StyledTabs>
-      <LogoGeoGames isPrimary />
+      <LogoGeoGames isPrimary onClick={() => setTab(false)} />
       <PlayerIcon playerName="Nateek" />
     </HeaderBar>
   );
