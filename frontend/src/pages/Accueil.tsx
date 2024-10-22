@@ -1,10 +1,10 @@
 import React from 'react';
-import theme from '../theme';
+import { Typography } from '@mui/material';
 
 const Accueil = () => {
   return (
     <div>
-      <h1 style={theme.typography.h1}>Accueil</h1>
+      <Typography variant="h1">Accueil</Typography>
     </div>
   );
 };

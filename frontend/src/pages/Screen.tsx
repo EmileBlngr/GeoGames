@@ -2,10 +2,10 @@ import React, { ReactNode } from 'react';
 import { styled, Theme } from '@mui/material/styles';
 import HeaderNavBar from '../layout/HeaderNavBar';
 import { backgroundGeoGames } from '../assets/_export';
+import NavIndicator from '../layout/NavIndicator';
 
 interface ScreenProps {
   children: ReactNode;
-  route?: string;
 }
 const BackgroundImage = styled('div')(() => ({
   position: 'absolute',
@@ -24,10 +24,16 @@ const GlobalContentBox = styled('div')(({ theme }: { theme: Theme }) => ({
   maxWidth: '100%',
   height: '100%',
   display: 'flex',
-  flexDirection: 'row',
+  flexDirection: 'column',
   margin: 'auto',
   backgroundColor: theme.palette.background.default,
   overflowY: 'auto'
+}));
+
+const OnlyContentBox = styled('div')(() => ({
+  height: '100%',
+  paddingTop: '2%',
+  paddingInline: '5%'
 }));
 
 const PageContainer = styled('div')(() => ({
@@ -35,13 +41,14 @@ const PageContainer = styled('div')(() => ({
   overflowX: 'hidden'
 }));
 
-const Screen = ({ children, route }: ScreenProps) => {
+const Screen = ({ children }: ScreenProps) => {
   return (
     <PageContainer>
       <BackgroundImage />
       <HeaderNavBar />
       <GlobalContentBox>
-        <div className="onlyContentContainer">{children}</div>
+        <NavIndicator />
+        <OnlyContentBox>{children}</OnlyContentBox>
       </GlobalContentBox>
     </PageContainer>
   );

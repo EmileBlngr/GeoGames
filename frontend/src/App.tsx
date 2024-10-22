@@ -4,6 +4,10 @@ import { CssBaseline, styled, ThemeProvider } from '@mui/material';
 import Accueil from './pages/Accueil';
 import geogamesTheme from './theme';
 import Screen from './pages/Screen';
+import AllQuizzes from './pages/AllQuizzes';
+import MyQuizzes from './pages/MyQuizzes';
+
+import ConqueteDuMonde from './pages/ConqueteDuMonde';
 
 const AppContainer = styled('div')(() => ({
   height: '100%'
@@ -43,7 +47,7 @@ function App() {
           <Route
             path="/"
             element={
-              <Screen route="accueil">
+              <Screen>
                 <Accueil />
               </Screen>
             }
@@ -51,20 +55,24 @@ function App() {
           <Route
             path="/conquete-du-monde"
             element={
-              <Screen route="conquete-du-monde">
-                <Accueil />
+              <Screen>
+                <ConqueteDuMonde />
               </Screen>
             }
           />
           <Route
             path="/mes-quiz"
-            element={<Screen route="mes-quiz">yyyy</Screen>}
+            element={
+              <Screen>
+                <MyQuizzes />
+              </Screen>
+            }
           />
           <Route
             path="/tous-les-quiz"
             element={
-              <Screen route="mes-quiz">
-                <Accueil />
+              <Screen>
+                <AllQuizzes />
               </Screen>
             }
           />

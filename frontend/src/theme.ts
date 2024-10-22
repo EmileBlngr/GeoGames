@@ -26,8 +26,10 @@ export const orange = '#F89B2D';
 export const lightOrange = '#FFEFD1';
 export const dividerGrey = '#E1E9F4';
 export const avatarBackground = '#0033A0';
+export const darkgray = 'darkgray';
 
 export const headerHeight = 80;
+export const navIndicatorHeight = 60;
 
 const geogamesTheme = createTheme(
   {
@@ -110,7 +112,7 @@ const geogamesTheme = createTheme(
       MuiTab: {
         styleOverrides: {
           root: {
-            color: 'darkgray',
+            color: darkgray,
             textTransform: 'none',
             flex: 1
           }
