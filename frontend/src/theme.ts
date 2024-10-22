@@ -66,6 +66,15 @@ const geogamesTheme = createTheme(
       divider: dividerGrey,
       background: {
         default: lightGrey
+      },
+      card: {
+        gradient:
+          'linear-gradient(90deg, rgba(11,118,255,1) 0%, rgba(70,134,230,1) 100%)'
+      },
+      button: {
+        gradient:
+          'linear-gradient(90deg, rgba(34,82,186,1) 0%, rgba(0,51,160,1) 100%)',
+        secondary: white
       }
       // TODO: add other colors
     },
