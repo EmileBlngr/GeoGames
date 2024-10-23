@@ -10,11 +10,19 @@ interface PrimaryButtonProps
   fullWidth?: boolean;
 }
 
-const SecondaryButton = ({ children, size, fullWidth }: PrimaryButtonProps) => {
+const SecondaryButton = ({
+  children,
+  size,
+  fullWidth,
+  onClick
+}: PrimaryButtonProps) => {
   const theme = useTheme();
 
   return (
     <Button
+      size={size}
+      fullWidth={fullWidth}
+      onClick={onClick}
       sx={{
         backgroundColor: theme.palette.button.secondary,
         color: darkBlue,
@@ -26,8 +34,6 @@ const SecondaryButton = ({ children, size, fullWidth }: PrimaryButtonProps) => {
           backgroundColor: grey
         }
       }}
-      size={size}
-      fullWidth={fullWidth}
     >
       {children}
     </Button>

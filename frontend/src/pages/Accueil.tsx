@@ -13,7 +13,7 @@ const Accueil = () => {
       <CategoryTitle variant="h1" sx={{ paddingTop: 0 }}>
         Campagne solo
       </CategoryTitle>
-      <CardCDM countriesMasteredNumber={89} />
+      <CardCDM countriesMasteredNumber={180} />
       <CategoryTitle variant="h1">Récemment joués</CategoryTitle>
       <CategoryTitle variant="h1">Les quiz populaires</CategoryTitle>
       <CategoryTitle variant="h1">Mes quiz</CategoryTitle>

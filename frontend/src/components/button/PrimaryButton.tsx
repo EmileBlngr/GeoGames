@@ -9,11 +9,19 @@ interface PrimaryButtonProps
   fullWidth?: boolean;
 }
 
-const PrimaryButton = ({ children, size, fullWidth }: PrimaryButtonProps) => {
+const PrimaryButton = ({
+  children,
+  size,
+  fullWidth,
+  onClick
+}: PrimaryButtonProps) => {
   const theme = useTheme();
 
   return (
     <Button
+      size={size}
+      fullWidth={fullWidth}
+      onClick={onClick}
       sx={{
         backgroundImage: theme.palette.button.gradient,
         color: theme.palette.text.secondary,
@@ -25,8 +33,6 @@ const PrimaryButton = ({ children, size, fullWidth }: PrimaryButtonProps) => {
           backgroundImage: theme.palette.button.gradient
         }
       }}
-      size={size}
-      fullWidth={fullWidth}
     >
       {children}
     </Button>

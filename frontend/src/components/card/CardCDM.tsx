@@ -8,9 +8,11 @@ import {
   Theme,
   Typography
 } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
 import SecondaryButton from '../button/SecondaryButton';
 import { earthIcon } from '../../assets/_export';
 import { totalCountriesNumber } from '../../utils/constants';
+import ProgressBar from '../bars/ProgressBar';
 
 interface CardCDMProps {
   countriesMasteredNumber: number;
@@ -39,21 +41,22 @@ const CDMCardContent = styled(CardContent)(({ theme }: { theme: Theme }) => ({
   flexDirection: 'row'
 }));
 
-const CDMCardLeftSection = styled(Box)(() => ({
+const CardLeftSection = styled(Box)(() => ({
   flex: 1,
   display: 'flex',
   flexDirection: 'column'
 }));
 
-const CDMCardRightSection = styled(Box)(() => ({
+const CardRightSection = styled(Box)(() => ({
   flex: 1,
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'flex-end'
 }));
 
-const CDMCardProgressionSection = styled(Box)(() => ({
+const CardProgressionSection = styled(Box)(() => ({
   flex: 1,
+  width: '100%',
   paddingTop: 10,
   display: 'flex',
   flexDirection: 'column',
@@ -64,7 +67,7 @@ const CDMCard = styled(Card)(({ theme }: { theme: Theme }) => ({
   boxShadow: theme.shadows[3]
 }));
 
-const CDMEarthIcon = styled('img')(({ theme }: { theme: Theme }) => ({
+const EarthIcon = styled('img')(({ theme }: { theme: Theme }) => ({
   flex: 1,
   borderRadius: 60,
   boxShadow: theme.shadows[2],
@@ -73,6 +76,11 @@ const CDMEarthIcon = styled('img')(({ theme }: { theme: Theme }) => ({
 }));
 
 const CardCDM = ({ countriesMasteredNumber }: CardCDMProps) => {
+  const navigate = useNavigate();
+  const handleCDMclick = () => {
+    navigate('/conquete-du-monde');
+  };
+
   const progressionPercentage = () => {
     return parseFloat(
       ((countriesMasteredNumber * 100) / totalCountriesNumber).toFixed(1)
@@ -81,29 +89,31 @@ const CardCDM = ({ countriesMasteredNumber }: CardCDMProps) => {
 
   const card = (
     <CDMCardContent>
-      <CDMCardLeftSection>
+      <CardLeftSection>
         <CDMTitle variant="h1">Conquête du monde !</CDMTitle>
         <CardActions>
-          <SecondaryButton size="large">C&apos;est parti !</SecondaryButton>
+          <SecondaryButton onClick={handleCDMclick} size="large">
+            C&apos;est parti !
+          </SecondaryButton>
         </CardActions>
-      </CDMCardLeftSection>
-      <CDMCardRightSection>
-        <CDMEarthIcon src={earthIcon} alt="earth_icon" />
-        <CDMCardProgressionSection>
+      </CardLeftSection>
+      <CardRightSection>
+        <EarthIcon src={earthIcon} alt="earth_icon" />
+        <CardProgressionSection>
           <CDMSubtitle variant="h2">
             Vous maitrisez {countriesMasteredNumber.toString()} pays
           </CDMSubtitle>
           <CDMSubtitle>
             {progressionPercentage().toString()}% du monde
           </CDMSubtitle>
-        </CDMCardProgressionSection>
-      </CDMCardRightSection>
+          <ProgressBar progressValue={progressionPercentage()} />
+        </CardProgressionSection>
+      </CardRightSection>
     </CDMCardContent>
   );
 
   return (
     <Box>
-      {/* <Card sx={{ boxShadow: '2px 2px 6px 2px' }}>{card}</Card> */}{' '}
       <CDMCard>{card}</CDMCard>
     </Box>
   );
