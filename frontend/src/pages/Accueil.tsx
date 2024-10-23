@@ -1,15 +1,22 @@
 import React from 'react';
-import { Typography } from '@mui/material';
+import { styled, Typography } from '@mui/material';
 import CardCDM from '../components/card/CardCDM';
+
+const CategoryTitle = styled(Typography)(() => ({
+  paddingBottom: 10,
+  paddingTop: 40
+}));
 
 const Accueil = () => {
   return (
     <div>
-      <Typography variant="h1">Campagne solo</Typography>
-      <CardCDM />
-      <Typography variant="h1">Récemment joués</Typography>
-      <Typography variant="h1">Les quiz populaires</Typography>
-      <Typography variant="h1">Mes quiz</Typography>
+      <CategoryTitle variant="h1" sx={{ paddingTop: 0 }}>
+        Campagne solo
+      </CategoryTitle>
+      <CardCDM countriesMasteredNumber={89} />
+      <CategoryTitle variant="h1">Récemment joués</CategoryTitle>
+      <CategoryTitle variant="h1">Les quiz populaires</CategoryTitle>
+      <CategoryTitle variant="h1">Mes quiz</CategoryTitle>
     </div>
   );
 };

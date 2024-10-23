@@ -76,10 +76,36 @@ const geogamesTheme = createTheme(
           'linear-gradient(90deg, rgba(34,82,186,1) 0%, rgba(0,51,160,1) 100%)',
         secondary: white
       }
-      // TODO: add other colors
     },
+    shadows: [
+      'none',
+      '0px 1px 3px, 0px 1px 1px, 0px 2px 1px ',
+      '0px 3px 6px',
+      '0px 4px 8px',
+      '0px 6px 10px',
+      '0px 8px 12px',
+      '0px 10px 14px',
+      '0px 12px 16px',
+      '0px 14px 18px',
+      '0px 16px 20px',
+      '0px 18px 22px',
+      '0px 20px 24px',
+      '0px 22px 26px',
+      '0px 24px 28px',
+      '0px 26px 30px',
+      '0px 28px 32px',
+      '0px 30px 34px',
+      '0px 32px 36px',
+      '0px 34px 38px',
+      '0px 36px 40px',
+      '0px 38px 42px',
+      '0px 40px 44px',
+      '0px 42px 46px',
+      '0px 44px 48px',
+      '0px 46px 50px'
+    ],
     typography: {
-      fontFamily: '"Rethink Sans", sans-serif', // Appliquez la police ici
+      fontFamily: '"Rethink Sans", sans-serif',
       fontSize: 14,
       body1: {
         fontSize: '1rem',
@@ -90,8 +116,16 @@ const geogamesTheme = createTheme(
         fontWeight: 400
       },
       h1: {
-        fontSize: '1.375rem',
+        fontSize: '1.4rem',
         fontWeight: 900
+      },
+      h2: {
+        fontSize: '1.2rem',
+        fontWeight: 700
+      },
+      h3: {
+        fontSize: '1.05rem',
+        fontWeight: 'normal'
       }
     },
     mixins: {
