@@ -20,13 +20,13 @@ function App() {
     const getRouteName = (path: string) => {
       switch (path) {
         case '/':
-          return 'GeoGames - Accueil';
+          return 'Accueil | GeoGames';
         case '/conquete-du-monde':
-          return 'GeoGames - Conquête du monde';
+          return 'Conquête du monde | GeoGames';
         case '/mes-quiz':
-          return 'GeoGames - Mes quiz';
+          return 'Mes quiz | GeoGames';
         case '/tous-les-quiz':
-          return 'GeoGames - Tous les quiz';
+          return 'Tous les quiz | GeoGames';
         default:
           return 'GeoGames';
       }

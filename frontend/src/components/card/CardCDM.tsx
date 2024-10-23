@@ -18,7 +18,8 @@ const CDMTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
 const CDMCardContent = styled(CardContent)(({ theme }: { theme: Theme }) => ({
   backgroundImage: theme.palette.card.gradient,
   wminWidth: 275,
-  height: 200
+  height: 200,
+  padding: 30
 }));
 
 const CardCDM = () => {
