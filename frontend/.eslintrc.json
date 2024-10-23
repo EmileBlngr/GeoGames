@@ -1,27 +1,38 @@
 {
-    "extends": ["airbnb", "prettier"],
-    "plugins": ["prettier"],
-    "rules": {
-      "prettier/prettier": ["error"],
-      "import/extensions": [
-        "error",
-        "ignorePackages",
-        {
-          "js": "never",
-          "jsx": "never",
-          "ts": "never",
-          "tsx": "never"
-        }
-      ]
-    },
-    "parserOptions": {
-      "ecmaVersion": 2020,
-      "sourceType": "module"
-    },
-    "settings": {
+  "extends": ["airbnb", "prettier"],
+  "plugins": ["prettier"],
+  "rules": {
+    "prettier/prettier": "error",
+    "import/extensions": "off",
+    "import/no-unresolved": "off",
+    "no-undef": "off",
+    "react/jsx-filename-extension": [
+      "error",
+      {
+        "extensions": [".jsx", ".tsx"]
+      }
+    ],
+    "react/require-default-props": "off", // Désactive l'erreur pour les props par défaut
+    "react/function-component-definition": "warn", // Transforme cette règle en avertissement
+    "import/prefer-default-export": "off",
+    "no-unused-vars": "warn", // Transforme les variables inutilisées en avertissement
+    "object-shorthand": "off", // Désactive l'erreur pour l'utilisation de la shorthand
+    "@typescript-eslint/no-unused-expressions": [
+      "off", 
+      {
+        "allowShortCircuit": true,
+        "allowTernary": true
+      }
+    ],
+    "arrow-body-style": "off"
+  },
+  "parserOptions": {
+    "ecmaVersion": 2020,
+    "sourceType": "module"
+  },
+  "settings": {
     "react": {
-      "version": "detect" // Détection automatique de la version de React
+      "version": "detect"
     }
   }
-  }
-  
+}
