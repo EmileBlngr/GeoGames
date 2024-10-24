@@ -4,7 +4,7 @@ import HeaderNavBar from '../layout/HeaderNavBar';
 import { backgroundGeoGames } from '../assets/_export';
 import NavIndicator from '../layout/NavIndicator';
 
-interface ScreenProps {
+interface IScreenProps {
   children: ReactNode;
 }
 const BackgroundImage = styled('div')(() => ({
@@ -41,7 +41,7 @@ const PageContainer = styled('div')(() => ({
   overflowX: 'hidden'
 }));
 
-const Screen = ({ children }: ScreenProps) => {
+const Screen = ({ children }: IScreenProps) => {
   return (
     <PageContainer>
       <BackgroundImage />

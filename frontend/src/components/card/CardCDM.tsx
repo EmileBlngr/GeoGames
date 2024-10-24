@@ -14,7 +14,7 @@ import { earthIcon } from '../../assets/_export';
 import { totalCountriesNumber } from '../../utils/constants';
 import ProgressBar from '../bars/ProgressBar';
 
-interface CardCDMProps {
+interface ICardCDMProps {
   countriesMasteredNumber: number;
 }
 
@@ -75,7 +75,7 @@ const EarthIcon = styled('img')(({ theme }: { theme: Theme }) => ({
   height: 70
 }));
 
-const CardCDM = ({ countriesMasteredNumber }: CardCDMProps) => {
+const CardCDM = ({ countriesMasteredNumber }: ICardCDMProps) => {
   const navigate = useNavigate();
   const handleCDMclick = () => {
     navigate('/conquete-du-monde');

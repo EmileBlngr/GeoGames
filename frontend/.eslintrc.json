@@ -16,6 +16,7 @@
     "react/function-component-definition": "warn", // Transforme cette règle en avertissement
     "import/prefer-default-export": "off",
     "no-unused-vars": "warn", // Transforme les variables inutilisées en avertissement
+    "no-else-return": "off",
     "object-shorthand": "off", // Désactive l'erreur pour l'utilisation de la shorthand
     "@typescript-eslint/no-unused-expressions": [
       "off", 
