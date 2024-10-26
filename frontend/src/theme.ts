@@ -45,11 +45,11 @@ const geogamesTheme = createTheme(
         black: '#000000'
       },
       error: {
-        main: red,
-        light: '#FBEDE6'
+        main: '#f44336',
+        light: 'rgba(244, 67, 54, 0.75)'
       },
       success: {
-        main: green,
+        main: '#4caf50',
         light: lightGreen
       },
       warning: {

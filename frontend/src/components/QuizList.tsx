@@ -17,7 +17,8 @@ const BoxQuizList = styled(Box)(() => ({
 }));
 
 const QuizList = ({ quizs, limit, actionName }: IQuizListProps) => {
-  const displayedQuizzes = limit ? quizs.slice(0, limit) : quizs; // Limit the amount of quizzes displayed
+  console.log(quizs);
+  const displayedQuizzes = limit ? quizs.slice(0, limit) : quizs;
 
   return (
     <BoxQuizList>
