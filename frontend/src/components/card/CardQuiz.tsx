@@ -14,6 +14,7 @@ import { earthIcon } from '../../assets/_export';
 import { IQuizAbstract } from '../../types/quiz';
 import { white } from '../../theme';
 import { getRankColor } from '../../utils/rank';
+import TagChip from '../label/TagChip';
 
 interface ICardQuizProps {
   quiz: IQuizAbstract;
@@ -21,20 +22,20 @@ interface ICardQuizProps {
 
 const QuizTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: theme.palette.text.secondary,
-  fontSize: '1rem'
+  fontSize: '1rem',
+  paddingTop: 10
 }));
 
 const CardSubtitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: theme.palette.text.secondary,
-  fontSize: '0.8rem',
-  paddingBlock: 0
+  fontSize: '0.8rem'
 }));
 
 const CardQuizContent = styled(CardContent)(({ theme }: { theme: Theme }) => ({
   backgroundImage: theme.palette.card.gradient,
   opacity: 0.9,
-  width: 225,
-  height: 300,
+  width: '100%',
+  height: '100%',
   padding: 10,
 
   display: 'flex',
@@ -44,12 +45,12 @@ const CardQuizContent = styled(CardContent)(({ theme }: { theme: Theme }) => ({
 const QuizCard = styled(Card)(({ theme }: { theme: Theme }) => ({
   boxShadow: theme.shadows[3],
   width: 225,
-  height: 300
+  height: 325
 }));
 
 const QuizIcon = styled('img')(() => ({
   width: '100%',
-  height: '100%',
+  height: '95%',
   objectFit: 'contain'
 }));
 
@@ -124,6 +125,7 @@ const CardQuiz = ({ quiz }: ICardQuizProps) => {
       </BoxDetail>
       <BoxDetail>
         <CardSubtitle variant="h3">Quiz {quiz.quizType}</CardSubtitle>
+        <TagChip tag={quiz.quizTag} />
       </BoxDetail>
       {showRankSection() && (
         <BoxDetail>

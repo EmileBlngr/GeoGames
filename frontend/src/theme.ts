@@ -29,7 +29,7 @@ export const avatarBackground = '#0033A0';
 export const darkgray = 'darkgray';
 
 export const headerHeight = 80;
-export const navIndicatorHeight = 60;
+export const navIndicatorHeight = 30;
 
 const geogamesTheme = createTheme(
   {
@@ -38,7 +38,7 @@ const geogamesTheme = createTheme(
         main: blue
       },
       secondary: {
-        main: blue
+        main: white
       },
       common: {
         white: white,
