@@ -3,10 +3,11 @@ import { styled, Typography } from '@mui/material';
 import CardCDM from '../components/card/CardCDM';
 import QuizList from '../components/QuizList';
 import bouchonQuizzesAbstract from '../bouchons/bouchonQuizzesAbstract';
+import { QuizLabelActionEnum } from '../types/quiz';
 
 const CategoryTitle = styled(Typography)(() => ({
-  paddingBottom: 10,
-  paddingTop: 40
+  paddingBottom: 25,
+  paddingTop: 60
 }));
 
 const Accueil = () => {
@@ -17,9 +18,23 @@ const Accueil = () => {
       </CategoryTitle>
       <CardCDM countriesMasteredNumber={180} />
       <CategoryTitle variant="h1">Récemment joués</CategoryTitle>
-      <QuizList quizs={bouchonQuizzesAbstract} />
+      <QuizList
+        limit={8}
+        quizs={bouchonQuizzesAbstract}
+        actionName={QuizLabelActionEnum.PlayAgain}
+      />
       <CategoryTitle variant="h1">Les quiz populaires</CategoryTitle>
+      <QuizList
+        limit={8}
+        quizs={bouchonQuizzesAbstract}
+        actionName={QuizLabelActionEnum.Play}
+      />
       <CategoryTitle variant="h1">Mes quiz</CategoryTitle>
+      <QuizList
+        limit={8}
+        quizs={bouchonQuizzesAbstract}
+        actionName={QuizLabelActionEnum.ShowDetail}
+      />
     </div>
   );
 };

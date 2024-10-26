@@ -40,6 +40,7 @@ const TagChip = ({ tag }: ITagChipProps) => {
         variant="outlined"
         icon={quizTagIconMap[tag]}
         sx={{ backgroundColor: quizTagColorMap[tag] }}
+        size="small"
       />
     </Box>
   );

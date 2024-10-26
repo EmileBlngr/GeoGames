@@ -4,12 +4,12 @@ import { IQuizAbstract, QuizTagEnum, QuizTypeEnum } from '../types/quiz';
 export const bouchonQuizzesAbstract: IQuizAbstract[] = [
   {
     idQuiz: 'c9b1b1e0-9b0f-4bba-8f0c-6f6a7f0e8332',
-    title: 'Les capitales du monde',
+    title: "Les capitales du monde entier de l'univers de la planète terre",
     image: '',
-    author: 'GeoMaster',
-    quizType: QuizTypeEnum.Classique,
-    playersAmount: 1500,
-    playerRank: 1,
+    author: 'GeoMasterGeoMasterGe oMasterGeoMasterGeoMaster',
+    quizType: QuizTypeEnum.Classic,
+    playersAmount: 1500000,
+    playerRank: 1495993,
     quizTag: QuizTagEnum.Geography
   },
   {
@@ -27,7 +27,7 @@ export const bouchonQuizzesAbstract: IQuizAbstract[] = [
     title: 'Les fleuves de France',
     image: '',
     author: 'RiverExpert',
-    quizType: QuizTypeEnum.Classique,
+    quizType: QuizTypeEnum.Classic,
     playersAmount: 500,
     playerRank: 450,
     quizTag: QuizTagEnum.Geography
@@ -47,7 +47,7 @@ export const bouchonQuizzesAbstract: IQuizAbstract[] = [
     title: 'Les déserts de la planète',
     image: '',
     author: 'SandyTraveler',
-    quizType: QuizTypeEnum.Classique,
+    quizType: QuizTypeEnum.Classic,
     playersAmount: 600,
     playerRank: 8,
     quizTag: QuizTagEnum.Science
@@ -67,7 +67,7 @@ export const bouchonQuizzesAbstract: IQuizAbstract[] = [
     title: 'Les océans et mers du monde',
     image: '',
     author: 'OceanExplorer',
-    quizType: QuizTypeEnum.Classique,
+    quizType: QuizTypeEnum.Classic,
     playersAmount: 1000,
     playerRank: 3,
     quizTag: QuizTagEnum.Geography
@@ -87,7 +87,7 @@ export const bouchonQuizzesAbstract: IQuizAbstract[] = [
     title: 'Les volcans actifs',
     image: '',
     author: 'VolcanoHunter',
-    quizType: QuizTypeEnum.Classique,
+    quizType: QuizTypeEnum.Classic,
     playersAmount: 1100,
     playerRank: 4,
     quizTag: QuizTagEnum.Science

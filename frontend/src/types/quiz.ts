@@ -12,8 +12,7 @@ export interface IQuizAbstract {
 
 export enum QuizTypeEnum {
   Marathon = 'Marathon',
-  Classic = 'Classique',
-  Classique = 'Classique'
+  Classic = 'Classique'
 }
 
 export enum QuizTagEnum {
@@ -27,4 +26,10 @@ export enum QuizTagEnum {
   Arts = 'Arts',
   Technology = 'Technologie',
   Other = 'Autres'
+}
+
+export enum QuizLabelActionEnum {
+  Play = 'Jouer',
+  PlayAgain = 'Rejouer',
+  ShowDetail = 'Voir détails'
 }

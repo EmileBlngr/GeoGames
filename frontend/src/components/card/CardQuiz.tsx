@@ -6,29 +6,44 @@ import {
   CardContent,
   styled,
   Theme,
+  Tooltip,
+  tooltipClasses,
+  TooltipProps,
   Typography
 } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import SecondaryButton from '../button/SecondaryButton';
 import { earthIcon } from '../../assets/_export';
-import { IQuizAbstract } from '../../types/quiz';
-import { white } from '../../theme';
-import { getRankColor } from '../../utils/rank';
+import { IQuizAbstract, QuizLabelActionEnum } from '../../types/quiz';
 import TagChip from '../label/TagChip';
+import QuizTypeChip from '../label/QuizTypeChip';
+import RankPercentageLabel from '../label/RankPercentageLabel';
 
 interface ICardQuizProps {
   quiz: IQuizAbstract;
+  actionName: QuizLabelActionEnum;
 }
 
+//#region Styled components
 const QuizTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: theme.palette.text.secondary,
   fontSize: '1rem',
-  paddingTop: 10
+  paddingTop: 10,
+  overflow: 'hidden',
+  display: '-webkit-box',
+  WebkitBoxOrient: 'vertical',
+  WebkitLineClamp: 2, // Limite à 2 lignes
+  lineClamp: 2
 }));
 
 const CardSubtitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: theme.palette.text.secondary,
-  fontSize: '0.8rem'
+  fontSize: '0.8rem',
+  overflow: 'hidden',
+  display: '-webkit-box',
+  WebkitBoxOrient: 'vertical',
+  WebkitLineClamp: 1,
+  lineClamp: 1
 }));
 
 const CardQuizContent = styled(CardContent)(({ theme }: { theme: Theme }) => ({
@@ -67,10 +82,17 @@ const BoxIcon = styled(Box)(({ theme }: { theme: Theme }) => ({
 }));
 
 const BoxDetail = styled(Box)(() => ({
-  flex: 1,
+  flex: 2,
   display: 'flex',
   flexDirection: 'column',
   justifyContent: 'center'
+}));
+
+const ChipsBox = styled(Box)(() => ({
+  flex: 1,
+  display: 'flex',
+  flexDirection: 'row',
+  justifyContent: 'flex-start'
 }));
 
 const CardQuizActions = styled(CardActions)(() => ({
@@ -79,25 +101,31 @@ const CardQuizActions = styled(CardActions)(() => ({
   padding: 0
 }));
 
-const RankPercentageDisplay = ({ percentage }: { percentage: number }) => {
-  const RankPercentage = styled('span')(() => ({
-    color: getRankColor(percentage),
-    fontWeight: 'bold',
-    backgroundColor: white,
-    borderRadius: 5,
-    padding: 1
-  }));
+const LightTooltip = styled(({ className, ...props }: TooltipProps) => (
+  <Tooltip {...props} classes={{ popper: className }} />
+))(({ theme }) => ({
+  [`& .${tooltipClasses.tooltip}`]: {
+    backgroundColor: theme.palette.common.white,
+    color: 'rgba(0, 0, 0, 0.87)',
+    boxShadow: theme.shadows[1],
+    fontSize: 11
+  }
+}));
+//#endregion
 
-  return (
-    <CardSubtitle variant="h3">
-      Top <RankPercentage>{percentage}%</RankPercentage> des joueurs
-    </CardSubtitle>
-  );
-};
-
-const CardQuiz = ({ quiz }: ICardQuizProps) => {
+const CardQuiz = ({ quiz, actionName }: ICardQuizProps) => {
   const navigate = useNavigate();
-  const handleCDMclick = () => {
+  const handleQuizAction = () => {
+    switch (actionName) {
+      case QuizLabelActionEnum.Play:
+        break;
+      case QuizLabelActionEnum.PlayAgain:
+        break;
+      case QuizLabelActionEnum.ShowDetail:
+        break;
+      default:
+        break;
+    }
     navigate('/conquete-du-monde');
   };
 
@@ -120,31 +148,36 @@ const CardQuiz = ({ quiz }: ICardQuizProps) => {
         <QuizIcon src={quiz.image ? quiz.image : earthIcon} alt="quiz_icon" />
       </BoxIcon>
       <BoxDetail>
-        <QuizTitle variant="h3">{quiz.title}</QuizTitle>
+        <LightTooltip
+          disableFocusListener
+          disableTouchListener
+          title={quiz.title}
+        >
+          <QuizTitle variant="h3">{quiz.title}</QuizTitle>
+        </LightTooltip>
         <CardSubtitle variant="h3">Par {quiz.author}</CardSubtitle>
       </BoxDetail>
-      <BoxDetail>
-        <CardSubtitle variant="h3">Quiz {quiz.quizType}</CardSubtitle>
+      <ChipsBox>
+        <QuizTypeChip quizType={quiz.quizType} />
         <TagChip tag={quiz.quizTag} />
-      </BoxDetail>
+      </ChipsBox>
       {showRankSection() && (
         <BoxDetail>
-          <CardSubtitle variant="h3">
+          <CardSubtitle variant="h3" sx={{ paddingBottom: 1 }}>
             Classement : #{quiz.playerRank}/{quiz.playersAmount}
           </CardSubtitle>
           <CardSubtitle variant="h3">
-            <RankPercentageDisplay percentage={rankPercentage()} />
+            <RankPercentageLabel percentage={rankPercentage()} />
           </CardSubtitle>
         </BoxDetail>
       )}
-
       <CardQuizActions>
         <SecondaryButton
-          onClick={handleCDMclick}
+          onClick={handleQuizAction}
           size="small"
           padding="5px 30px"
         >
-          Rejouer
+          {actionName}
         </SecondaryButton>
       </CardQuizActions>
     </CardQuizContent>
