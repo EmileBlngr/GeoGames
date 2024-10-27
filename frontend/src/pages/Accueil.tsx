@@ -11,6 +11,7 @@ import {
   selectQuizzes
 } from '../store/slices/quizSlice';
 import { AppDispatch } from '../store/store';
+import CardQuizAction from '../components/card/CardQuizAction';
 
 const CategoryTitle = styled(Typography)(() => ({
   paddingBottom: 25,
@@ -68,6 +69,10 @@ const Accueil = () => {
           limit={6}
           quizs={myQuizzes}
           actionName={QuizLabelActionEnum.ShowDetail}
+          additionalCards={[
+            <CardQuizAction actionName="GoToMyQuizzes" key="GoToMyQuizzes" />,
+            <CardQuizAction actionName="CreateQuiz" key="CreateQuiz" />
+          ]}
         />
       )}
     </div>

@@ -81,6 +81,14 @@ function App() {
                 </Screen>
               }
             />
+            <Route
+              path="/creation-quiz"
+              element={
+                <Screen>
+                  <AllQuizzes />
+                </Screen>
+              }
+            />
           </Routes>
         </AppContainer>
       </Provider>
