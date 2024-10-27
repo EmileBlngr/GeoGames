@@ -32,7 +32,7 @@ const GlobalContentBox = styled('div')(({ theme }: { theme: Theme }) => ({
 
 const OnlyContentBox = styled('div')(() => ({
   height: '100%',
-  paddingTop: '2%',
+  paddingTop: 30,
   paddingInline: '5%'
 }));
 

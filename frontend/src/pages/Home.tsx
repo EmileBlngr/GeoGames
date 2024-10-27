@@ -18,7 +18,7 @@ const CategoryTitle = styled(Typography)(() => ({
   paddingTop: 60
 }));
 
-const Accueil = () => {
+const Home = () => {
   const dispatch: AppDispatch = useDispatch();
   const idUser = '19a8c642-3156-4c4e-a244-5384e4a6df69';
 
@@ -35,7 +35,7 @@ const Accueil = () => {
   }, [dispatch]);
 
   return (
-    <div>
+    <Box sx={{ paddingBottom: 10 }}>
       <CategoryTitle variant="h1" sx={{ paddingTop: 0 }}>
         Campagne solo
       </CategoryTitle>
@@ -75,7 +75,7 @@ const Accueil = () => {
           ]}
         />
       )}
-    </div>
+    </Box>
   );
 };
-export default Accueil;
+export default Home;
