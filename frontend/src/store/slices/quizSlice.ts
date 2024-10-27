@@ -6,7 +6,11 @@ import { showNotification } from './notificationSlice';
 
 interface QuizState {
   recentlyPlayedQuizzes: IQuizAbstract[];
+  mostPopularQuizzes: IQuizAbstract[];
+  myQuizzes: IQuizAbstract[];
   loadingRecentlyPlayedQuizzes: boolean;
+  loadingMostPopularQuizzes: boolean;
+  loadingMyQuizzes: boolean;
   error: string | null;
 }
 
@@ -17,10 +21,15 @@ interface FetchRecentlyPlayedQuizzesArgs {
 
 const initialState: QuizState = {
   recentlyPlayedQuizzes: [],
+  mostPopularQuizzes: [],
+  myQuizzes: [],
   loadingRecentlyPlayedQuizzes: false,
+  loadingMostPopularQuizzes: false,
+  loadingMyQuizzes: false,
   error: null
 };
 
+//Recently Played Quizzes
 export const fetchRecentlyPlayedQuizzes = createAsyncThunk<
   IQuizAbstract[],
   FetchRecentlyPlayedQuizzesArgs,
@@ -30,24 +39,78 @@ export const fetchRecentlyPlayedQuizzes = createAsyncThunk<
   async ({ idUser, limit }, { dispatch, rejectWithValue }) => {
     try {
       const response = await axios.get(
-        `${API_GEOGAMES_URL}/quiz/recently-played`,
+        `${API_GEOGAMES_URL}/quizzes/recently-played`,
         {
           params: { idUser, limit }
         }
       );
       return response.data.quizzes;
     } catch (error: any) {
-      dispatch(showNotification('Erreur lors du chargement des quiz.'));
+      dispatch(
+        showNotification('Erreur lors du chargement des quiz récemment joués.')
+      );
       return rejectWithValue(error.response.data);
     }
   }
 );
+//Most Popular Quizzes
+export const fetchMostPopularQuizzes = createAsyncThunk<
+  IQuizAbstract[],
+  FetchRecentlyPlayedQuizzesArgs,
+  { dispatch: AppDispatch }
+>(
+  'quizzes/fetchMostPopularQuizzes',
+  async ({ idUser, limit }, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axios.get(
+        `${API_GEOGAMES_URL}/quizzes/most-popular`,
+        {
+          params: { idUser, limit }
+        }
+      );
+      return response.data.quizzes;
+    } catch (error: any) {
+      dispatch(
+        showNotification(
+          'Erreur lors du chargement des quiz les plus populaires.'
+        )
+      );
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
+//My Quizzes
+export const fetchMyQuizzes = createAsyncThunk<
+  IQuizAbstract[],
+  FetchRecentlyPlayedQuizzesArgs,
+  { dispatch: AppDispatch }
+>(
+  'quizzes/fetchMyQuizzes',
+  async ({ idUser, limit }, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axios.get(
+        `${API_GEOGAMES_URL}/quizzes/my-quizzes`,
+        {
+          params: { idUser, limit }
+        }
+      );
+      return response.data.quizzes;
+    } catch (error: any) {
+      dispatch(showNotification('Erreur lors du chargement de mes quiz.'));
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 const quizSlice = createSlice({
   name: 'quizzes',
   initialState,
   reducers: {},
   extraReducers: builder => {
     builder
+
+      //Recently Played Quizzes
       .addCase(fetchRecentlyPlayedQuizzes.pending, state => {
         state.loadingRecentlyPlayedQuizzes = true;
         state.error = null;
@@ -58,6 +121,34 @@ const quizSlice = createSlice({
       })
       .addCase(fetchRecentlyPlayedQuizzes.rejected, (state, action) => {
         state.loadingRecentlyPlayedQuizzes = false;
+        state.error = action.payload as string;
+      })
+
+      //Most Popular Quizzes
+      .addCase(fetchMostPopularQuizzes.pending, state => {
+        state.loadingMostPopularQuizzes = true;
+        state.error = null;
+      })
+      .addCase(fetchMostPopularQuizzes.fulfilled, (state, action) => {
+        state.loadingMostPopularQuizzes = false;
+        state.mostPopularQuizzes = action.payload;
+      })
+      .addCase(fetchMostPopularQuizzes.rejected, (state, action) => {
+        state.loadingMostPopularQuizzes = false;
+        state.error = action.payload as string;
+      })
+
+      //My Quizzes
+      .addCase(fetchMyQuizzes.pending, state => {
+        state.loadingMyQuizzes = true;
+        state.error = null;
+      })
+      .addCase(fetchMyQuizzes.fulfilled, (state, action) => {
+        state.loadingMyQuizzes = false;
+        state.myQuizzes = action.payload;
+      })
+      .addCase(fetchMyQuizzes.rejected, (state, action) => {
+        state.loadingMyQuizzes = false;
         state.error = action.payload as string;
       });
   }

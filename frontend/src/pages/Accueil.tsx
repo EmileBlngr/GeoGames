@@ -3,9 +3,10 @@ import { Box, styled, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import CardCDM from '../components/card/CardCDM';
 import QuizList from '../components/QuizList';
-import bouchonQuizzesAbstract from '../bouchons/bouchonQuizzesAbstract';
 import { QuizLabelActionEnum } from '../types/quiz';
 import {
+  fetchMostPopularQuizzes,
+  fetchMyQuizzes,
   fetchRecentlyPlayedQuizzes,
   selectQuizzes
 } from '../store/slices/quizSlice';
@@ -19,11 +20,17 @@ const CategoryTitle = styled(Typography)(() => ({
 const Accueil = () => {
   const dispatch: AppDispatch = useDispatch();
   const idUser = '19a8c642-3156-4c4e-a244-5384e4a6df69';
+
   const { recentlyPlayedQuizzes, loadingRecentlyPlayedQuizzes } =
     useSelector(selectQuizzes);
+  const { mostPopularQuizzes, loadingMostPopularQuizzes } =
+    useSelector(selectQuizzes);
+  const { myQuizzes, loadingMyQuizzes } = useSelector(selectQuizzes);
 
   useEffect(() => {
     dispatch(fetchRecentlyPlayedQuizzes({ idUser, limit: 8 }));
+    dispatch(fetchMostPopularQuizzes({ idUser, limit: 8 }));
+    dispatch(fetchMyQuizzes({ idUser, limit: 6 }));
   }, [dispatch]);
 
   return (
@@ -44,17 +51,25 @@ const Accueil = () => {
       )}
 
       <CategoryTitle variant="h1">Les quiz populaires</CategoryTitle>
-      <QuizList
-        limit={8}
-        quizs={bouchonQuizzesAbstract}
-        actionName={QuizLabelActionEnum.Play}
-      />
+      {!mostPopularQuizzes || loadingMostPopularQuizzes ? (
+        <Box>Load</Box>
+      ) : (
+        <QuizList
+          limit={8}
+          quizs={mostPopularQuizzes}
+          actionName={QuizLabelActionEnum.Play}
+        />
+      )}
       <CategoryTitle variant="h1">Mes quiz</CategoryTitle>
-      <QuizList
-        limit={8}
-        quizs={bouchonQuizzesAbstract}
-        actionName={QuizLabelActionEnum.ShowDetail}
-      />
+      {!myQuizzes || loadingMyQuizzes ? (
+        <Box>Load</Box>
+      ) : (
+        <QuizList
+          limit={6}
+          quizs={myQuizzes}
+          actionName={QuizLabelActionEnum.ShowDetail}
+        />
+      )}
     </div>
   );
 };

@@ -161,16 +161,19 @@ const CardQuiz = ({ quiz, actionName }: ICardQuizProps) => {
         <QuizTypeChip quizType={quiz.quizType} />
         <TagChip tag={quiz.quizTag} />
       </ChipsBox>
-      {showRankSection() && (
-        <BoxDetail>
-          <CardSubtitle variant="h3" sx={{ paddingBottom: 1 }}>
-            Classement : #{quiz.playerRank}/{quiz.playersAmount}
-          </CardSubtitle>
-          <CardSubtitle variant="h3">
-            <RankPercentageLabel percentage={rankPercentage()} />
-          </CardSubtitle>
-        </BoxDetail>
-      )}
+      <BoxDetail>
+        {showRankSection() && (
+          <>
+            <CardSubtitle variant="h3" sx={{ paddingBottom: 1 }}>
+              Classement : #{quiz.playerRank}/{quiz.playersAmount}
+            </CardSubtitle>
+            <CardSubtitle variant="h3">
+              <RankPercentageLabel percentage={rankPercentage()} />
+            </CardSubtitle>
+          </>
+        )}
+      </BoxDetail>
+
       <CardQuizActions>
         <SecondaryButton
           onClick={handleQuizAction}
