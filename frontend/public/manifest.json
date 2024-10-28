@@ -1,6 +1,6 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "GeoGames",
+  "name": "GeoGames : Explore le monde, un quiz à la fois",
   "icons": [
     {
       "src": "favicon.ico",
