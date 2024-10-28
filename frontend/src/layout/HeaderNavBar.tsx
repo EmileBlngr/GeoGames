@@ -15,7 +15,6 @@ const HeaderBar = styled('div')(({ theme }: { theme: Theme }) => ({
 }));
 
 const StyledTabs = styled(Tabs)(({ theme }) => ({
-  // Autres styles pour Tabs
   paddingLeft: '3%',
   flex: 2,
   '& .MuiTabs-indicator': {
@@ -34,8 +33,8 @@ const StyledTab = styled(Tab)(({ theme }) => ({
 
 const HeaderNavBar = () => {
   const navigate = useNavigate();
-  const currentLocation = useLocation(); // Renommé pour éviter le conflit ESLint
-  const [tab, setTab] = useState<number | false>(false); // `false` indique aucun onglet sélectionné
+  const currentLocation = useLocation();
+  const [tab, setTab] = useState<number | false>(false); // `false` means that no tab is selected
   const handleTabChange = (event: React.SyntheticEvent, newTab: number) => {
     setTab(newTab);
   };

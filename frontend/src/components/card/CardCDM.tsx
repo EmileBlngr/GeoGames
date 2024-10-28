@@ -8,33 +8,113 @@ import {
   Theme,
   Typography
 } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
 import SecondaryButton from '../button/SecondaryButton';
+import { earthIcon } from '../../assets/_export';
+import { totalCountriesNumber } from '../../utils/constants';
+import ProgressBar from '../bars/ProgressBar';
+
+interface ICardCDMProps {
+  countriesMasteredNumber: number;
+}
 
 const CDMTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: theme.palette.text.secondary,
-  letterSpacing: 2
+  fontSize: '1.75rem',
+  letterSpacing: 2,
+  flex: 1
+}));
+
+const CDMSubtitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
+  color: theme.palette.text.secondary,
+  letterSpacing: 1,
+  flex: 1,
+  paddingBlock: 0
 }));
 
 const CDMCardContent = styled(CardContent)(({ theme }: { theme: Theme }) => ({
   backgroundImage: theme.palette.card.gradient,
-  wminWidth: 275,
+  minWidth: 275,
   height: 200,
-  padding: 30
+  padding: 30,
+  display: 'flex',
+  flexDirection: 'row'
 }));
 
-const CardCDM = () => {
+const CardLeftSection = styled(Box)(() => ({
+  flex: 1,
+  display: 'flex',
+  flexDirection: 'column'
+}));
+
+const CardRightSection = styled(Box)(() => ({
+  flex: 1,
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'flex-end'
+}));
+
+const CardProgressionSection = styled(Box)(() => ({
+  flex: 1,
+  width: '100%',
+  paddingTop: 10,
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'flex-end'
+}));
+
+const CDMCard = styled(Card)(({ theme }: { theme: Theme }) => ({
+  boxShadow: theme.shadows[3]
+}));
+
+const EarthIcon = styled('img')(({ theme }: { theme: Theme }) => ({
+  flex: 1,
+  borderRadius: 60,
+  boxShadow: theme.shadows[2],
+  width: 70,
+  height: 70
+}));
+
+const CardCDM = ({ countriesMasteredNumber }: ICardCDMProps) => {
+  const navigate = useNavigate();
+  const handleCDMclick = () => {
+    navigate('/conquete-du-monde');
+  };
+
+  const progressionPercentage = () => {
+    return parseFloat(
+      ((countriesMasteredNumber * 100) / totalCountriesNumber).toFixed(1)
+    );
+  };
+
   const card = (
     <CDMCardContent>
-      <CDMTitle variant="h1">Conquête du monde !</CDMTitle>
-      <CardActions>
-        <SecondaryButton size="large">C&apos;est parti !</SecondaryButton>
-      </CardActions>
+      <CardLeftSection>
+        <CDMTitle variant="h1">Conquête du monde !</CDMTitle>
+        <CardActions>
+          <SecondaryButton onClick={handleCDMclick} size="large">
+            C&apos;est parti !
+          </SecondaryButton>
+        </CardActions>
+      </CardLeftSection>
+      <CardRightSection>
+        <EarthIcon src={earthIcon} alt="earth_icon" />
+        <CardProgressionSection>
+          <CDMSubtitle variant="h2">
+            Vous maitrisez {countriesMasteredNumber.toString()} pays
+          </CDMSubtitle>
+          <CDMSubtitle>
+            {progressionPercentage().toString()}% du monde
+          </CDMSubtitle>
+          <ProgressBar progressValue={progressionPercentage()} />
+        </CardProgressionSection>
+      </CardRightSection>
     </CDMCardContent>
   );
 
   return (
     <Box>
-      <Card variant="outlined">{card}</Card>
+      <CDMCard>{card}</CDMCard>
     </Box>
   );
 };

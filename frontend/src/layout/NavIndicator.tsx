@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { darkgray, grey, navIndicatorHeight } from '../theme';
 
 const NavigationBox = styled(Box)(() => ({
-  height: navIndicatorHeight,
+  paddingBlock: navIndicatorHeight / 2,
   paddingLeft: '2%',
   alignContent: 'center',
   borderBottom: '1px solid',
@@ -19,8 +19,8 @@ const NavigationPath = styled('span')(() => ({
 
 const pathNamesMap: { [key: string]: string } = {
   '': 'Accueil',
-  'mes-quiz': 'Mes Quiz',
-  'tous-les-quiz': 'Tous les Quiz',
+  'mes-quiz': 'Mes quiz',
+  'tous-les-quiz': 'Tous les quiz',
   'conquete-du-monde': 'Conquête du Monde'
 };
 

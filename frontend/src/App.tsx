@@ -1,17 +1,48 @@
 import { Route, Routes, useLocation } from 'react-router-dom';
 import React, { useEffect } from 'react';
-import { CssBaseline, styled, ThemeProvider } from '@mui/material';
-import Accueil from './pages/Accueil';
+import {
+  CssBaseline,
+  GlobalStyles,
+  styled,
+  ThemeProvider
+} from '@mui/material';
+import { Provider } from 'react-redux';
+import store from './store/store';
+import Home from './pages/Home';
 import geogamesTheme from './theme';
 import Screen from './pages/Screen';
 import AllQuizzes from './pages/AllQuizzes';
 import MyQuizzes from './pages/MyQuizzes';
 
 import ConqueteDuMonde from './pages/ConqueteDuMonde';
+import GlobalSnackbar from './snackBar/GlobalSnackBar';
 
 const AppContainer = styled('div')(() => ({
   height: '100%'
 }));
+
+const globalScrollbarStyles = (
+  <GlobalStyles
+    styles={{
+      '*::-webkit-scrollbar': {
+        width: '15px',
+        height: '8px'
+      },
+      '*::-webkit-scrollbar-track': {
+        backgroundImage: geogamesTheme.palette.card.gradient
+      },
+      '*::-webkit-scrollbar-thumb': {
+        backgroundImage: geogamesTheme.palette.button.gradient,
+        opacity: 0.1,
+        borderRadius: '10px'
+      },
+      '*::-webkit-scrollbar-thumb:hover': {
+        cursor: 'grab',
+        backgroundColor: geogamesTheme.palette.secondary.main
+      }
+    }}
+  />
+);
 
 function App() {
   const location = useLocation();
@@ -37,47 +68,59 @@ function App() {
 
   return (
     <ThemeProvider theme={geogamesTheme}>
-      <CssBaseline />
-      <AppContainer>
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/icon?family=Material+Icons"
-        />
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <Screen>
-                <Accueil />
-              </Screen>
-            }
+      <Provider store={store}>
+        <CssBaseline />
+        {globalScrollbarStyles}
+        <GlobalSnackbar />
+        <AppContainer>
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/icon?family=Material+Icons"
           />
-          <Route
-            path="/conquete-du-monde"
-            element={
-              <Screen>
-                <ConqueteDuMonde />
-              </Screen>
-            }
-          />
-          <Route
-            path="/mes-quiz"
-            element={
-              <Screen>
-                <MyQuizzes />
-              </Screen>
-            }
-          />
-          <Route
-            path="/tous-les-quiz"
-            element={
-              <Screen>
-                <AllQuizzes />
-              </Screen>
-            }
-          />
-        </Routes>
-      </AppContainer>
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <Screen>
+                  <Home />
+                </Screen>
+              }
+            />
+            <Route
+              path="/conquete-du-monde"
+              element={
+                <Screen>
+                  <ConqueteDuMonde />
+                </Screen>
+              }
+            />
+            <Route
+              path="/mes-quiz"
+              element={
+                <Screen>
+                  <MyQuizzes />
+                </Screen>
+              }
+            />
+            <Route
+              path="/tous-les-quiz"
+              element={
+                <Screen>
+                  <AllQuizzes />
+                </Screen>
+              }
+            />
+            <Route
+              path="/creation-quiz"
+              element={
+                <Screen>
+                  <AllQuizzes />
+                </Screen>
+              }
+            />
+          </Routes>
+        </AppContainer>
+      </Provider>
     </ThemeProvider>
   );
 }

@@ -7,24 +7,35 @@ interface PrimaryButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
   size: 'small' | 'large' | 'medium';
+  padding?: string;
+  fullWidth?: boolean;
 }
 
-const SecondaryButton = ({ children, size }: PrimaryButtonProps) => {
+const SecondaryButton = ({
+  children,
+  size,
+  padding,
+  fullWidth,
+  onClick
+}: PrimaryButtonProps) => {
   const theme = useTheme();
 
   return (
     <Button
+      size={size}
+      fullWidth={fullWidth}
+      onClick={onClick}
       sx={{
-        backgroundColor: theme.palette.button.secondary, // Utilisation du gradient défini dans le thème
-        color: darkBlue, // Couleur du texte
-        borderRadius: 2, // Ajustez le rayon de bordure selon vos besoins
-        padding: '10px 30px', // Ajustez le padding selon vos besoins
+        backgroundColor: theme.palette.button.secondary,
+        color: darkBlue,
+        borderRadius: 2,
+        padding: padding || '10px 30px',
         fontWeight: 'bold',
+        boxShadow: theme.shadows[2],
         '&:hover': {
-          backgroundColor: grey // Conserver le même gradient au survol
+          backgroundColor: grey
         }
       }}
-      size={size}
     >
       {children}
     </Button>
