@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Box, styled, Typography } from '@mui/material';
+import { Box, LinearProgress, styled, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import CardCDM from '../components/card/CardCDM';
 import QuizList from '../components/QuizList';
@@ -42,7 +42,7 @@ const Home = () => {
       <CardCDM countriesMasteredNumber={180} />
       <CategoryTitle variant="h1">Récemment joués</CategoryTitle>
       {!recentlyPlayedQuizzes || loadingRecentlyPlayedQuizzes ? (
-        <Box>Load</Box>
+        <LinearProgress />
       ) : (
         <QuizList
           limit={8}
@@ -53,7 +53,7 @@ const Home = () => {
 
       <CategoryTitle variant="h1">Les quiz populaires</CategoryTitle>
       {!mostPopularQuizzes || loadingMostPopularQuizzes ? (
-        <Box>Load</Box>
+        <LinearProgress />
       ) : (
         <QuizList
           limit={8}
@@ -63,7 +63,7 @@ const Home = () => {
       )}
       <CategoryTitle variant="h1">Mes quiz</CategoryTitle>
       {!myQuizzes || loadingMyQuizzes ? (
-        <Box>Load</Box>
+        <LinearProgress />
       ) : (
         <QuizList
           limit={6}
