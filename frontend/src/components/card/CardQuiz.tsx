@@ -60,7 +60,11 @@ const CardQuizContent = styled(CardContent)(({ theme }: { theme: Theme }) => ({
 const QuizCard = styled(Card)(({ theme }: { theme: Theme }) => ({
   boxShadow: theme.shadows[3],
   width: 225,
-  height: 325
+  height: 325,
+  [theme.breakpoints.down('xs')]: {
+    width: 300,
+    height: 300
+  }
 }));
 
 const QuizIcon = styled('img')(() => ({

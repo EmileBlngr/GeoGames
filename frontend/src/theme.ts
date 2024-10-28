@@ -1,4 +1,4 @@
-import { createTheme } from '@mui/material/styles';
+import { createTheme, responsiveFontSizes } from '@mui/material/styles';
 import { frFR } from '@mui/material/locale';
 
 export const lighterBlue = '#E2EDF5';
@@ -248,8 +248,8 @@ const geogamesTheme = createTheme(
     },
     breakpoints: {
       values: {
-        xs: 0,
-        sm: 600,
+        xs: 450,
+        sm: 700,
         md: 960,
         lg: 1280,
         xl: 1536
@@ -258,5 +258,6 @@ const geogamesTheme = createTheme(
   },
   frFR
 );
+const responsiveGeogamesTheme = responsiveFontSizes(geogamesTheme);
 
-export default geogamesTheme;
+export default responsiveGeogamesTheme;

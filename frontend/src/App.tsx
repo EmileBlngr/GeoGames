@@ -1,5 +1,5 @@
 import { Route, Routes, useLocation } from 'react-router-dom';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   CssBaseline,
   GlobalStyles,
@@ -21,28 +21,49 @@ const AppContainer = styled('div')(() => ({
   height: '100%'
 }));
 
-const globalScrollbarStyles = (
-  <GlobalStyles
-    styles={{
-      '*::-webkit-scrollbar': {
-        width: '15px',
-        height: '8px'
-      },
-      '*::-webkit-scrollbar-track': {
-        backgroundImage: geogamesTheme.palette.card.gradient
-      },
-      '*::-webkit-scrollbar-thumb': {
-        backgroundImage: geogamesTheme.palette.button.gradient,
-        opacity: 0.1,
-        borderRadius: '10px'
-      },
-      '*::-webkit-scrollbar-thumb:hover': {
-        cursor: 'grab',
-        backgroundColor: geogamesTheme.palette.secondary.main
-      }
-    }}
-  />
-);
+function ScrollbarStyles() {
+  const [scrollbarWidth, setScrollbarWidth] = useState('15px');
+
+  useEffect(() => {
+    const handleResize = () => {
+      const newWidth =
+        window.innerWidth < geogamesTheme.breakpoints.values.sm
+          ? '6px'
+          : '15px';
+      setScrollbarWidth(newWidth);
+    };
+
+    handleResize(); // Set initial width
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [geogamesTheme.breakpoints.values.sm]);
+
+  return (
+    <GlobalStyles
+      styles={{
+        '*::-webkit-scrollbar': {
+          width: scrollbarWidth,
+          height: '8px'
+        },
+        '*::-webkit-scrollbar-track': {
+          backgroundImage: geogamesTheme.palette.card.gradient
+        },
+        '*::-webkit-scrollbar-thumb': {
+          backgroundImage: geogamesTheme.palette.button.gradient,
+          opacity: 0.1,
+          borderRadius: '10px'
+        },
+        '*::-webkit-scrollbar-thumb:hover': {
+          cursor: 'grab',
+          backgroundColor: geogamesTheme.palette.secondary.main
+        }
+      }}
+    />
+  );
+}
 
 function App() {
   const location = useLocation();
@@ -70,7 +91,7 @@ function App() {
     <ThemeProvider theme={geogamesTheme}>
       <Provider store={store}>
         <CssBaseline />
-        {globalScrollbarStyles}
+        <ScrollbarStyles />
         <GlobalSnackbar />
         <AppContainer>
           <link

@@ -27,7 +27,11 @@ const GlobalContentBox = styled('div')(({ theme }: { theme: Theme }) => ({
   flexDirection: 'column',
   margin: 'auto',
   backgroundColor: theme.palette.background.default,
-  overflowY: 'auto'
+  overflowY: 'auto',
+  [theme.breakpoints.down('sm')]: {
+    width: '100%',
+    overflowY: 'scroll'
+  }
 }));
 
 const OnlyContentBox = styled('div')(() => ({
@@ -36,9 +40,12 @@ const OnlyContentBox = styled('div')(() => ({
   paddingInline: '5%'
 }));
 
-const PageContainer = styled('div')(() => ({
+const PageContainer = styled('div')(({ theme }: { theme: Theme }) => ({
   height: '100%',
-  overflowX: 'hidden'
+  overflowX: 'hidden',
+  [theme.breakpoints.down('sm')]: {
+    overflowY: 'hidden'
+  }
 }));
 
 const Screen = ({ children }: IScreenProps) => {
