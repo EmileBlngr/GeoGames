@@ -35,7 +35,7 @@ const geogamesTheme = createTheme(
   {
     palette: {
       primary: {
-        main: blue
+        main: black
       },
       secondary: {
         main: white
