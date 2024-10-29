@@ -24,6 +24,9 @@ const CDMTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   flex: 1,
   [theme.breakpoints.up('lg')]: {
     fontSize: '1.75rem'
+  },
+  [theme.breakpoints.down('xs')]: {
+    fontSize: '1rem'
   }
 }));
 
@@ -79,8 +82,9 @@ const EarthIcon = styled('img')(({ theme }: { theme: Theme }) => ({
   width: 70,
   height: 70,
   [theme.breakpoints.down('xs')]: {
-    width: 40,
-    height: 40
+    flex: 'none',
+    height: 50,
+    width: 50
   }
 }));
 

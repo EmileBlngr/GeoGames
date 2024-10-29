@@ -179,11 +179,7 @@ const CardQuiz = ({ quiz, actionName }: ICardQuizProps) => {
       </BoxDetail>
 
       <CardQuizActions>
-        <SecondaryButton
-          onClick={handleQuizAction}
-          size="small"
-          padding="5px 30px"
-        >
+        <SecondaryButton onClick={handleQuizAction} size="small">
           {actionName}
         </SecondaryButton>
       </CardQuizActions>
