@@ -11,11 +11,14 @@ const TextLogo = styled(Button, {
   shouldForwardProp: prop => prop !== 'isPrimary'
 })<{ isPrimary: boolean }>(({ theme, isPrimary }) => ({
   fontFamily: 'Dancing Script',
-  fontSize: '30px',
+  fontSize: '2rem',
   fontWeight: 'bold',
   textAlign: 'center',
   color: isPrimary ? theme.palette.text.primary : theme.palette.text.secondary,
-  flex: 1
+  flex: 1,
+  [theme.breakpoints.down('xs')]: {
+    fontSize: '1.2rem'
+  }
 }));
 
 const LogoGeoGames = ({ isPrimary, onClick }: LogoGeogamesProps) => {

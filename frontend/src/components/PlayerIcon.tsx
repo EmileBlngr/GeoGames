@@ -1,12 +1,15 @@
-import { Avatar, ButtonBase, styled } from '@mui/material';
+import { Avatar, ButtonBase, styled, Theme } from '@mui/material';
 import React from 'react';
 import { avatarBackground } from '../theme';
 
-const PlayerIconContainer = styled('div')<{}>(() => ({
+const PlayerIconContainer = styled('div')(({ theme }: { theme: Theme }) => ({
   flex: 2,
   display: 'flex',
   justifyContent: 'flex-end',
-  paddingRight: '3%'
+  paddingRight: '3%',
+  [theme.breakpoints.down('sm')]: {
+    flex: 1
+  }
 }));
 
 function stringAvatar(name: string) {
