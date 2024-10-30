@@ -60,7 +60,11 @@ const CardQuizContent = styled(CardContent)(({ theme }: { theme: Theme }) => ({
 const QuizCard = styled(Card)(({ theme }: { theme: Theme }) => ({
   boxShadow: theme.shadows[3],
   width: 225,
-  height: 325
+  height: 325,
+  [theme.breakpoints.down('xs')]: {
+    width: 300,
+    height: 300
+  }
 }));
 
 const QuizIcon = styled('img')(() => ({
@@ -167,7 +171,7 @@ const CardQuiz = ({ quiz, actionName }: ICardQuizProps) => {
             <CardSubtitle variant="h3" sx={{ paddingBottom: 1 }}>
               Classement : #{quiz.playerRank}/{quiz.playersAmount}
             </CardSubtitle>
-            <CardSubtitle variant="h3">
+            <CardSubtitle variant="h3" sx={{ fontSize: '0.8rem' }}>
               <RankPercentageLabel percentage={rankPercentage()} />
             </CardSubtitle>
           </>
@@ -175,11 +179,7 @@ const CardQuiz = ({ quiz, actionName }: ICardQuizProps) => {
       </BoxDetail>
 
       <CardQuizActions>
-        <SecondaryButton
-          onClick={handleQuizAction}
-          size="small"
-          padding="5px 30px"
-        >
+        <SecondaryButton onClick={handleQuizAction} size="small">
           {actionName}
         </SecondaryButton>
       </CardQuizActions>

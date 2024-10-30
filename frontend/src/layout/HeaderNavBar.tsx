@@ -1,7 +1,23 @@
 import { styled, Theme } from '@mui/material/styles';
 import React, { useEffect, useState } from 'react';
-import { Tab, Tabs } from '@mui/material';
+import {
+  Box,
+  Divider,
+  Drawer,
+  IconButton,
+  ListItemButton,
+  ListItemIcon,
+  ListItemText,
+  Tab,
+  Tabs
+} from '@mui/material';
 import { useLocation, useNavigate } from 'react-router-dom';
+import MenuIcon from '@mui/icons-material/Menu';
+import CloseIcon from '@mui/icons-material/Close';
+import HomeIcon from '@mui/icons-material/Home';
+import GlobeIcon from '@mui/icons-material/Public';
+import QuizIcon from '@mui/icons-material/Quiz';
+import AssignmentIcon from '@mui/icons-material/Assignment';
 import { grey, headerHeight } from '../theme';
 import LogoGeoGames from '../components/LogoGeoGames';
 import PlayerIcon from '../components/PlayerIcon';
@@ -19,6 +35,9 @@ const StyledTabs = styled(Tabs)(({ theme }) => ({
   flex: 2,
   '& .MuiTabs-indicator': {
     backgroundColor: theme.palette.text.primary
+  },
+  [theme.breakpoints.down('sm')]: {
+    display: 'none'
   }
 }));
 
@@ -31,12 +50,33 @@ const StyledTab = styled(Tab)(({ theme }) => ({
   }
 }));
 
+const StyledBoxDrawer = styled(Box)(({ theme }) => ({
+  paddingRight: 50,
+  backgroundColor: theme.palette.background.default
+}));
+
+const StyledListItemIcon = styled(ListItemIcon)(() => ({
+  paddingRight: 20
+}));
+
 const HeaderNavBar = () => {
   const navigate = useNavigate();
   const currentLocation = useLocation();
+
   const [tab, setTab] = useState<number | false>(false); // `false` means that no tab is selected
+  const [isDrawerOpen, setDrawerOpen] = useState(false);
+
   const handleTabChange = (event: React.SyntheticEvent, newTab: number) => {
     setTab(newTab);
+  };
+
+  const toggleDrawer = (open: boolean) => {
+    setDrawerOpen(open);
+  };
+
+  const handleListItemClick = (newTab: number | false) => {
+    setTab(newTab);
+    toggleDrawer(false);
   };
 
   useEffect(() => {
@@ -83,6 +123,71 @@ const HeaderNavBar = () => {
     <HeaderBar
       sx={{ alignItems: 'center', display: 'flex', flexDirection: 'row' }}
     >
+      <Box
+        sx={{
+          display: {
+            xs: 'block',
+            sm: 'none'
+          },
+          flex: 1
+        }}
+      >
+        <IconButton
+          edge="start"
+          color="inherit"
+          aria-label="open drawer"
+          onClick={() => toggleDrawer(true)}
+          sx={{
+            ml: 1
+          }}
+        >
+          <MenuIcon />
+        </IconButton>
+      </Box>
+
+      <Drawer
+        anchor="right"
+        open={isDrawerOpen}
+        onClose={() => toggleDrawer(false)}
+      >
+        <StyledBoxDrawer>
+          <IconButton sx={{ padding: 2 }} onClick={() => toggleDrawer(false)}>
+            <CloseIcon />
+          </IconButton>
+
+          <Divider sx={{ mb: 2 }} />
+
+          <Box>
+            <ListItemButton onClick={() => handleListItemClick(false)}>
+              <StyledListItemIcon>
+                <HomeIcon sx={{ color: 'primary.main' }} />
+              </StyledListItemIcon>
+              <ListItemText primary="Accueil" />
+            </ListItemButton>
+
+            <ListItemButton onClick={() => handleListItemClick(0)}>
+              <StyledListItemIcon>
+                <GlobeIcon sx={{ color: 'primary.main' }} />
+              </StyledListItemIcon>
+              <ListItemText primary="Conquête du monde" />
+            </ListItemButton>
+
+            <ListItemButton onClick={() => handleListItemClick(1)}>
+              <StyledListItemIcon>
+                <QuizIcon sx={{ color: 'primary.main' }} />
+              </StyledListItemIcon>
+              <ListItemText primary="Tous les quiz" />
+            </ListItemButton>
+
+            <ListItemButton onClick={() => handleListItemClick(2)}>
+              <StyledListItemIcon>
+                <AssignmentIcon sx={{ color: 'primary.main' }} />
+              </StyledListItemIcon>
+              <ListItemText primary="Mes quiz" />
+            </ListItemButton>
+          </Box>
+        </StyledBoxDrawer>
+      </Drawer>
       <StyledTabs value={tab} onChange={handleTabChange}>
         <StyledTab label="Conquête du monde" id="about" />
         <StyledTab label="Tous les quiz" id="career" />
