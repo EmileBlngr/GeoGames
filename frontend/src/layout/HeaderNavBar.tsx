@@ -63,7 +63,18 @@ const HeaderNavBar = () => {
   const navigate = useNavigate();
   const currentLocation = useLocation();
 
-  const [tab, setTab] = useState<number | false>(false); // `false` means that no tab is selected
+  const [tab, setTab] = useState<number | false>(() => {
+    switch (currentLocation.pathname) {
+      case '/conquete-du-monde':
+        return 0;
+      case '/tous-les-quiz':
+        return 1;
+      case '/mes-quiz':
+        return 2;
+      default:
+        return false;
+    }
+  });
   const [isDrawerOpen, setDrawerOpen] = useState(false);
 
   const handleTabChange = (event: React.SyntheticEvent, newTab: number) => {
