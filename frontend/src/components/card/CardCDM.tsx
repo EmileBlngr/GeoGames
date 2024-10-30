@@ -20,16 +20,24 @@ interface ICardCDMProps {
 
 const CDMTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: theme.palette.text.secondary,
-  fontSize: '1.75rem',
   letterSpacing: 2,
-  flex: 1
+  flex: 1,
+  [theme.breakpoints.up('lg')]: {
+    fontSize: '1.75rem'
+  },
+  [theme.breakpoints.down('xs')]: {
+    fontSize: '1rem'
+  }
 }));
 
 const CDMSubtitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: theme.palette.text.secondary,
   letterSpacing: 1,
   flex: 1,
-  paddingBlock: 0
+  paddingBlock: 0,
+  [theme.breakpoints.down('xs')]: {
+    fontSize: '0.8rem'
+  }
 }));
 
 const CDMCardContent = styled(CardContent)(({ theme }: { theme: Theme }) => ({
@@ -72,7 +80,12 @@ const EarthIcon = styled('img')(({ theme }: { theme: Theme }) => ({
   borderRadius: 60,
   boxShadow: theme.shadows[2],
   width: 70,
-  height: 70
+  height: 70,
+  [theme.breakpoints.down('xs')]: {
+    flex: 'none',
+    height: 50,
+    width: 50
+  }
 }));
 
 const CardCDM = ({ countriesMasteredNumber }: ICardCDMProps) => {

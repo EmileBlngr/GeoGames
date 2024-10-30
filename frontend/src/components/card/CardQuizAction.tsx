@@ -40,6 +40,10 @@ const QuizCard = styled(Card)(({ theme }: { theme: Theme }) => ({
   height: 325,
   '&:hover': {
     backgroundImage: theme.palette.button.gradient
+  },
+  [theme.breakpoints.down('xs')]: {
+    width: 300,
+    height: 200
   }
 }));
 

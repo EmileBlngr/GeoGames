@@ -25,7 +25,6 @@ const QuizList = ({
   actionName,
   additionalCards
 }: IQuizListProps) => {
-  console.log(quizs);
   const displayedQuizzes = limit ? quizs.slice(0, limit) : quizs;
 
   return (
