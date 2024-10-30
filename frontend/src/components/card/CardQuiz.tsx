@@ -171,7 +171,7 @@ const CardQuiz = ({ quiz, actionName }: ICardQuizProps) => {
             <CardSubtitle variant="h3" sx={{ paddingBottom: 1 }}>
               Classement : #{quiz.playerRank}/{quiz.playersAmount}
             </CardSubtitle>
-            <CardSubtitle variant="h3">
+            <CardSubtitle variant="h3" sx={{ fontSize: '0.8rem' }}>
               <RankPercentageLabel percentage={rankPercentage()} />
             </CardSubtitle>
           </>
