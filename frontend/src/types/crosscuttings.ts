@@ -14,3 +14,8 @@ export const quizTagColorMap: { [key in QuizTagEnum]: string } = {
   [QuizTagEnum.Other]: 'rgba(158, 158, 158, 0.7)' // Gris pour les autres
 };
 /* eslint-enable no-unused-vars */
+
+export type SelectOption = {
+  value: string | number;
+  label: string;
+};
