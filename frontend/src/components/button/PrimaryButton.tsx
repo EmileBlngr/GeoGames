@@ -37,7 +37,7 @@ const StyledButton = styled(Button)<{ size: 'small' | 'medium' | 'large' }>(({
       padding: xsPaddingValues[size]
     },
     '&:hover': {
-      backgroundImage: theme.palette.button.gradient
+      opacity: '0.9'
     }
   };
 });
