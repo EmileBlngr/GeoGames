@@ -38,7 +38,7 @@ const formatPath = (path: string) => {
 };
 
 const NavIndicator = () => {
-  const currentLocation = useLocation(); // Renommé pour éviter le conflit ESLint
+  const currentLocation = useLocation();
 
   return (
     <NavigationBox>

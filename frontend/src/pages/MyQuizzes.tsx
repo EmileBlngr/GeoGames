@@ -58,7 +58,7 @@ const MyQuizzes = () => {
         <Box sx={{ mt: 5 }}>
           <EmptyMessage
             label="Vous n'avez aucun quiz"
-            linkLabel="Créez-en un maintenant"
+            linkLabel="Créez-en un maintenant !"
             linkAction={() => navigate('/creation-quiz')}
           />
         </Box>
@@ -68,7 +68,7 @@ const MyQuizzes = () => {
         <Box sx={{ mt: 5 }}>
           <EmptyMessage
             label="Aucun quiz ne correspond"
-            linkLabel="Créez-en un maintenant"
+            linkLabel="Créez-en un maintenant !"
             linkAction={() => navigate('/creation-quiz')}
           />
         </Box>
