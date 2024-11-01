@@ -126,6 +126,9 @@ const geogamesTheme = createTheme(
       h3: {
         fontSize: '1.05rem',
         fontWeight: 'normal'
+      },
+      button: {
+        fontWeight: 'bold'
       }
     },
     mixins: {
