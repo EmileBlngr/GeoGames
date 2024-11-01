@@ -16,7 +16,7 @@ interface QuizState {
 
 interface FetchRecentlyPlayedQuizzesArgs {
   idUser: string;
-  limit: number;
+  limit?: number;
 }
 
 const initialState: QuizState = {

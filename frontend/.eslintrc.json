@@ -22,6 +22,7 @@
     "react/jsx-props-no-spreading": "off",
     "consistent-return": "off",
     "no-param-reassign": "off",
+    "no-nested-ternary": "off",
     "@typescript-eslint/no-unused-expressions": [
       "off", 
       {
