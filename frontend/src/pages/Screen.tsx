@@ -1,5 +1,6 @@
 import React, { ReactNode } from 'react';
 import { styled, Theme } from '@mui/material/styles';
+import { useLocation } from 'react-router-dom';
 import HeaderNavBar from '../layout/HeaderNavBar';
 import { backgroundGeoGames } from '../assets/_export';
 import NavIndicator from '../layout/NavIndicator';
@@ -7,6 +8,14 @@ import NavIndicator from '../layout/NavIndicator';
 interface IScreenProps {
   children: ReactNode;
 }
+
+const pagesWithoutNavIndicator = [
+  '/',
+  '/mes-quiz',
+  '/tous-les-quiz',
+  '/conquete-du-monde'
+];
+
 const BackgroundImage = styled('div')(() => ({
   position: 'absolute',
   top: 0,
@@ -49,12 +58,15 @@ const PageContainer = styled('div')(({ theme }: { theme: Theme }) => ({
 }));
 
 const Screen = ({ children }: IScreenProps) => {
+  const currentLocation = useLocation();
   return (
     <PageContainer>
       <BackgroundImage />
       <HeaderNavBar />
       <GlobalContentBox>
-        <NavIndicator />
+        {!pagesWithoutNavIndicator.includes(currentLocation.pathname) && (
+          <NavIndicator />
+        )}
         <OnlyContentBox>{children}</OnlyContentBox>
       </GlobalContentBox>
     </PageContainer>

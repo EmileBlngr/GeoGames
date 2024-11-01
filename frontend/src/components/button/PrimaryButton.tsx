@@ -1,6 +1,6 @@
 import React from 'react';
 import { Button } from '@mui/material';
-import { useTheme } from '@mui/material/styles';
+import { styled } from '@mui/material/styles';
 
 interface PrimaryButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -9,33 +9,49 @@ interface PrimaryButtonProps
   fullWidth?: boolean;
 }
 
+const StyledButton = styled(Button)<{ size: 'small' | 'medium' | 'large' }>(({
+  theme,
+  size
+}) => {
+  const paddingValues = {
+    large: '10px 30px',
+    medium: '8px 20px',
+    small: '6px 15px'
+  };
+
+  const xsPaddingValues = {
+    large: '5px 20px',
+    medium: '4px 15px',
+    small: '3px 10px'
+  };
+
+  return {
+    backgroundImage: theme.palette.button.gradient,
+    color: theme.palette.text.secondary,
+    textTransform: 'none',
+    borderRadius: 30,
+    fontWeight: 'bold',
+    boxShadow: theme.shadows[2],
+    padding: paddingValues[size],
+    [theme.breakpoints.down('xs')]: {
+      padding: xsPaddingValues[size]
+    },
+    '&:hover': {
+      opacity: '0.9'
+    }
+  };
+});
+
 const PrimaryButton = ({
   children,
   size,
   fullWidth,
   onClick
 }: PrimaryButtonProps) => {
-  const theme = useTheme();
-
   return (
-    <Button
-      size={size}
-      fullWidth={fullWidth}
-      onClick={onClick}
-      sx={{
-        backgroundImage: theme.palette.button.gradient,
-        color: theme.palette.text.secondary,
-        textTransform: 'none',
-        borderRadius: 2,
-        padding: '10px 20px',
-        boxShadow: theme.shadows[2],
-        '&:hover': {
-          backgroundImage: theme.palette.button.gradient
-        }
-      }}
-    >
+    <StyledButton size={size} fullWidth={fullWidth} onClick={onClick}>
       {children}
-    </Button>
+    </StyledButton>
   );
 };
 
