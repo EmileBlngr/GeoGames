@@ -63,7 +63,18 @@ const HeaderNavBar = () => {
   const navigate = useNavigate();
   const currentLocation = useLocation();
 
-  const [tab, setTab] = useState<number | false>(false); // `false` means that no tab is selected
+  const [tab, setTab] = useState<number | false>(() => {
+    switch (currentLocation.pathname) {
+      case '/conquete-du-monde':
+        return 0;
+      case '/tous-les-quiz':
+        return 1;
+      case '/mes-quiz':
+        return 2;
+      default:
+        return false;
+    }
+  });
   const [isDrawerOpen, setDrawerOpen] = useState(false);
 
   const handleTabChange = (event: React.SyntheticEvent, newTab: number) => {
@@ -80,28 +91,17 @@ const HeaderNavBar = () => {
   };
 
   useEffect(() => {
-    switch (currentLocation.pathname) {
-      case '/conquete-du-monde':
-        setTab(0);
-        break;
-      case '/tous-les-quiz':
-        setTab(1);
-        break;
-      case '/mes-quiz':
-        setTab(2);
-        break;
-      case '/':
-        setTab(false);
-        break;
-      default:
-        setTab(false);
-        break;
-    }
+    const pathToTabMap: { [key: string]: number | false } = {
+      '/conquete-du-monde': 0,
+      '/tous-les-quiz': 1,
+      '/mes-quiz': 2,
+      '/': false
+    };
+    setTab(pathToTabMap[currentLocation.pathname] ?? false);
   }, [currentLocation.pathname]);
 
   useEffect(() => {
     let route: string = '/';
-    if (tab === undefined) setTab(0);
     switch (tab) {
       case 0:
         route = '/conquete-du-monde';
@@ -112,11 +112,15 @@ const HeaderNavBar = () => {
       case 2:
         route = '/mes-quiz';
         break;
-      default:
+      case false:
         route = '/';
         break;
+      default:
+        break;
     }
-    navigate(route);
+    if (tab !== false) {
+      navigate(route);
+    }
   }, [tab]);
 
   return (
@@ -144,7 +148,6 @@ const HeaderNavBar = () => {
           <MenuIcon />
         </IconButton>
       </Box>
-
       <Drawer
         anchor="right"
         open={isDrawerOpen}
@@ -188,12 +191,21 @@ const HeaderNavBar = () => {
           </Box>
         </StyledBoxDrawer>
       </Drawer>
-      <StyledTabs value={tab} onChange={handleTabChange}>
+      <StyledTabs
+        value={tab !== false ? tab : false}
+        onChange={handleTabChange}
+      >
         <StyledTab label="Conquête du monde" id="about" />
         <StyledTab label="Tous les quiz" id="career" />
         <StyledTab label="Mes quiz" id="projects" />
       </StyledTabs>
-      <LogoGeoGames isPrimary onClick={() => setTab(false)} />
+      <LogoGeoGames
+        isPrimary
+        onClick={() => {
+          setTab(false);
+          navigate('/');
+        }}
+      />
       <PlayerIcon playerName="Nateek" />
     </HeaderBar>
   );
