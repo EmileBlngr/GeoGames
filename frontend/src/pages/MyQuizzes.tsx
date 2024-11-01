@@ -115,7 +115,11 @@ const MyQuizzes = () => {
         </PrimaryIconButton>
       </SearchBox>
 
-      <PrimaryButton size="large" fullWidth>
+      <PrimaryButton
+        size="large"
+        fullWidth
+        onClick={() => navigate('/creation-quiz')}
+      >
         <AddOutlinedIcon fontSize="large" sx={{ mr: 2 }} />
         <Typography variant="button" sx={{ pr: 7 }}>
           Créer un quiz

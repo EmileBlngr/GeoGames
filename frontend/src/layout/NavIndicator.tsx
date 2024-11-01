@@ -21,7 +21,9 @@ const pathNamesMap: { [key: string]: string } = {
   '': 'Accueil',
   'mes-quiz': 'Mes quiz',
   'tous-les-quiz': 'Tous les quiz',
-  'conquete-du-monde': 'Conquête du Monde'
+  'conquete-du-monde': 'Conquête du Monde',
+  'creation-quiz': 'Créer quiz',
+  'informations-generales': 'Informations générales'
 };
 
 const formatPath = (path: string) => {
