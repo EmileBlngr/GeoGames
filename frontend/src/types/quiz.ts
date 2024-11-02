@@ -33,3 +33,22 @@ export enum QuizLabelActionEnum {
   PlayAgain = 'Rejouer',
   ShowDetail = 'Voir détails'
 }
+
+export enum SortByOptionsEnum {
+  Popularity = 'Popularité',
+  Date = 'Date création / modification',
+  Alphabetical = 'Alphabétique'
+}
+export enum OrderEnum {
+  Ascending = 'Croissant',
+  Descending = 'Décroissant'
+}
+
+export interface IFiltersQuiz {
+  title: string;
+  author: string;
+  quizType?: QuizTypeEnum;
+  quizTag?: QuizTagEnum;
+  sortBy: SortByOptionsEnum;
+  order: OrderEnum;
+}

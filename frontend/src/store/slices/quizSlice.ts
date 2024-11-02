@@ -8,9 +8,11 @@ interface QuizState {
   recentlyPlayedQuizzes: IQuizAbstract[];
   mostPopularQuizzes: IQuizAbstract[];
   myQuizzes: IQuizAbstract[];
+  newQuizzes: IQuizAbstract[];
   loadingRecentlyPlayedQuizzes: boolean;
   loadingMostPopularQuizzes: boolean;
   loadingMyQuizzes: boolean;
+  loadingNewQuizzes: boolean;
   error: string | null;
 }
 
@@ -23,9 +25,11 @@ const initialState: QuizState = {
   recentlyPlayedQuizzes: [],
   mostPopularQuizzes: [],
   myQuizzes: [],
+  newQuizzes: [],
   loadingRecentlyPlayedQuizzes: false,
   loadingMostPopularQuizzes: false,
   loadingMyQuizzes: false,
+  loadingNewQuizzes: false,
   error: null
 };
 
@@ -103,6 +107,29 @@ export const fetchMyQuizzes = createAsyncThunk<
   }
 );
 
+//New Quizzes
+export const fetchNewQuizzes = createAsyncThunk<
+  IQuizAbstract[],
+  FetchRecentlyPlayedQuizzesArgs,
+  { dispatch: AppDispatch }
+>(
+  'quizzes/fetchNewQuizzes',
+  async ({ idUser, limit }, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axios.get(
+        `${API_GEOGAMES_URL}/quizzes/new-quizzes`,
+        {
+          params: { idUser, limit }
+        }
+      );
+      return response.data.quizzes;
+    } catch (error: any) {
+      dispatch(showNotification('Erreur lors du chargement des quiz récents.'));
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 const quizSlice = createSlice({
   name: 'quizzes',
   initialState,
@@ -149,6 +176,20 @@ const quizSlice = createSlice({
       })
       .addCase(fetchMyQuizzes.rejected, (state, action) => {
         state.loadingMyQuizzes = false;
+        state.error = action.payload as string;
+      })
+
+      //New Quizzes
+      .addCase(fetchNewQuizzes.pending, state => {
+        state.loadingNewQuizzes = true;
+        state.error = null;
+      })
+      .addCase(fetchNewQuizzes.fulfilled, (state, action) => {
+        state.loadingNewQuizzes = false;
+        state.newQuizzes = action.payload;
+      })
+      .addCase(fetchNewQuizzes.rejected, (state, action) => {
+        state.loadingNewQuizzes = false;
         state.error = action.payload as string;
       });
   }
