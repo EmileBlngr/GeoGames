@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Box, LinearProgress, styled, Typography } from '@mui/material';
 import AddOutlinedIcon from '@mui/icons-material/AddOutlined';
-import SearchIcon from '@mui/icons-material/Search';
 import { useDispatch, useSelector } from 'react-redux';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
@@ -11,7 +10,6 @@ import { fetchMyQuizzes, selectQuizzes } from '../store/slices/quizSlice';
 import { AppDispatch } from '../store/store';
 import PrimaryButton from '../components/button/PrimaryButton';
 import ControlledTextField from '../components/forms/ControlledTextField';
-import PrimaryIconButton from '../components/button/PrimaryIconButton';
 import EmptyMessage from '../components/label/EmptyMessage';
 
 const PageTitle = styled(Typography)(() => ({
@@ -106,13 +104,6 @@ const MyQuizzes = () => {
           }}
           sx={{ flex: 20 }}
         />
-        <PrimaryIconButton
-          color="primary"
-          aria-label="search-quiz"
-          size="medium"
-        >
-          <SearchIcon />
-        </PrimaryIconButton>
       </SearchBox>
 
       <PrimaryButton

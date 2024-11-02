@@ -247,6 +247,17 @@ const geogamesTheme = createTheme(
             height: 28
           }
         }
+      },
+      MuiTooltip: {
+        styleOverrides: {
+          tooltip: {
+            backgroundColor: darkBlue,
+            color: white
+          },
+          arrow: {
+            color: darkBlue
+          }
+        }
       }
     },
     breakpoints: {
