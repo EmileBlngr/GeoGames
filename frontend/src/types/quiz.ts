@@ -1,3 +1,8 @@
+import {
+  QuizTagFiltersOptions,
+  QuizTypeFiltersOptions
+} from '../utils/filters';
+
 /* eslint-disable no-unused-vars */
 export interface IQuizAbstract {
   idQuiz: string;
@@ -47,8 +52,8 @@ export enum OrderEnum {
 export interface IFiltersQuiz {
   title: string;
   author: string;
-  quizType?: QuizTypeEnum;
-  quizTag?: QuizTagEnum;
+  quizType?: QuizTypeFiltersOptions;
+  quizTag?: QuizTagFiltersOptions;
   sortBy: SortByOptionsEnum;
   order: OrderEnum;
 }

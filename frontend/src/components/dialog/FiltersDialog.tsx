@@ -20,13 +20,15 @@ import {
   QuizTagFiltersOptions,
   QuizTypeFiltersOptions
 } from '../../utils/filters';
-import { SortByOptionsEnum } from '../../types/quiz';
+import { IFiltersQuiz, OrderEnum, SortByOptionsEnum } from '../../types/quiz';
 import { grey } from '../../theme';
 import PrimaryButton from '../button/PrimaryButton';
 
 interface FiltersDialogProps extends DialogProps {
   onClose: () => void;
   closeButtonText?: string;
+  // eslint-disable-next-line no-unused-vars
+  onApplyFilters: (filters: IFiltersQuiz) => void;
 }
 
 const StyledToggleButton = styled(ToggleButton)(({ theme }) => ({
@@ -69,15 +71,17 @@ const LabelValue: React.FC<{ label: string }> = ({ label }) => {
 
 const FiltersDialog: React.FC<FiltersDialogProps> = ({
   onClose,
+  onApplyFilters,
   ...dialogProps
 }) => {
-  const { control, watch } = useForm();
+  const { control, watch, getValues } = useForm();
   const [quizType, setQuizType] = useState<QuizTypeFiltersOptions>(
     QuizTypeFiltersOptions.All
   );
   const [sortBy, setSortBy] = useState<SortByOptionsEnum>(
     SortByOptionsEnum.Popularity
   );
+  const [order, setOrder] = useState<OrderEnum>(OrderEnum.Ascending);
   const theme = useTheme();
 
   const handleChangeQuizType = (
@@ -98,6 +102,10 @@ const FiltersDialog: React.FC<FiltersDialogProps> = ({
     }
   };
 
+  const handleToggleOrder = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setOrder(event.target.checked ? OrderEnum.Descending : OrderEnum.Ascending);
+  };
+
   const quizTagOptions: SelectOption[] = Object.entries(
     QuizTagFiltersOptions
   ).map(([key, value]) => ({
@@ -105,10 +113,25 @@ const FiltersDialog: React.FC<FiltersDialogProps> = ({
     label: value as string
   }));
 
+  const handleApplyFilters = () => {
+    const values = getValues();
+    const filters: IFiltersQuiz = {
+      title: '',
+      author: watch('author-search') || '',
+      quizType: quizType === QuizTypeFiltersOptions.All ? undefined : quizType,
+      quizTag: values['tag-search'] || undefined,
+      sortBy: sortBy,
+      order: order
+    };
+
+    onApplyFilters(filters);
+    onClose();
+  };
+
   return (
     <GeoGamesDialog
       actions={
-        <PrimaryButton size="large" fullWidth onClick={() => null}>
+        <PrimaryButton size="large" fullWidth onClick={handleApplyFilters}>
           <Typography variant="button">Appliquer les filtres</Typography>
         </PrimaryButton>
       }
@@ -120,8 +143,10 @@ const FiltersDialog: React.FC<FiltersDialogProps> = ({
           width: '700px',
           minHeight: '400px',
           [theme.breakpoints.down('sm')]: {
-            width: '100%',
-            minHeight: '300px'
+            width: '95%',
+            minHeight: '300px',
+            margin: 0,
+            padding: 0
           }
         }
       }}
@@ -203,13 +228,14 @@ const FiltersDialog: React.FC<FiltersDialogProps> = ({
           spacing={1}
           sx={{ alignItems: 'center', justifyContent: 'center', mb: 2 }}
         >
-          <Typography>Croissant</Typography>
+          <Typography>{OrderEnum.Ascending}</Typography>
           <StyledSwitch
-            defaultChecked
+            checked={order === OrderEnum.Descending}
+            onChange={handleToggleOrder}
             inputProps={{ 'aria-label': 'sortBy' }}
             color="primary"
           />
-          <Typography>Décroissant</Typography>
+          <Typography>{OrderEnum.Descending}</Typography>
         </Stack>
         <Divider />
       </Box>

@@ -12,10 +12,15 @@ import TuneIcon from '@mui/icons-material/Tune';
 import { useDispatch, useSelector } from 'react-redux';
 import { useForm } from 'react-hook-form';
 import QuizList from '../components/QuizList';
-import { IFiltersQuiz, QuizLabelActionEnum } from '../types/quiz';
+import {
+  IFiltersQuiz,
+  IQuizAbstract,
+  QuizLabelActionEnum
+} from '../types/quiz';
 import {
   fetchMostPopularQuizzes,
   fetchNewQuizzes,
+  fetchQuizzes,
   selectQuizzes
 } from '../store/slices/quizSlice';
 import { AppDispatch } from '../store/store';
@@ -23,6 +28,7 @@ import ControlledTextField from '../components/forms/ControlledTextField';
 import PrimaryIconButton from '../components/button/PrimaryIconButton';
 import { defaultFilters } from '../utils/filters';
 import FiltersDialog from '../components/dialog/FiltersDialog';
+import EmptyMessage from '../components/label/EmptyMessage';
 
 const PageTitle = styled(Typography)(() => ({
   paddingBottom: 25,
@@ -50,18 +56,52 @@ const MyQuizzes = () => {
   const { mostPopularQuizzes, loadingMostPopularQuizzes } =
     useSelector(selectQuizzes);
   const { newQuizzes, loadingNewQuizzes } = useSelector(selectQuizzes);
+  const { quizzes, loadingQuizzes, totalQuizzes } = useSelector(selectQuizzes);
+
   const { control, watch } = useForm();
   const [isOpenFiltersModal, setOpenFiltersModal] = useState<boolean>(false);
-  const [isAnyFilterActivated, setFilterActivated] = useState<boolean>(false);
+  const [isFilterActivated, setFilterActivated] = useState<boolean>(false);
   const [filters, setFilters] = useState<IFiltersQuiz>(defaultFilters);
-  const searchValue = watch('my-quizzes-search');
-  // const [quizzesFiltered, setQuizzesFiltered] = useState<IQuizAbstract[]>([]);
+
+  const [page, setPage] = useState(1);
+  const pageSize = 20; // Nombre d'éléments par page
+  const [quizzesAmount, setQuizzesAmount] = useState(0);
+  const [quizzesFiltered, setQuizzesFiltered] = useState<IQuizAbstract[]>([]);
 
   useEffect(() => {
     dispatch(fetchMostPopularQuizzes({ idUser, limit: 8 }));
     dispatch(fetchNewQuizzes({ idUser, limit: 8 }));
   }, [dispatch]);
 
+  useEffect(() => {
+    if (isFilterActivated) {
+      dispatch(
+        fetchQuizzes({
+          idUser,
+          page,
+          pageSize,
+          filters
+        })
+      );
+    }
+  }, [filters, page]);
+
+  useEffect(() => {
+    setQuizzesAmount(totalQuizzes);
+    setQuizzesFiltered(quizzes);
+  }, [quizzes]);
+
+  const handleModalFiltersClose = () => {
+    setOpenFiltersModal(false);
+  };
+
+  const handleApplyFilters = (newFilters: IFiltersQuiz) => {
+    newFilters.title = watch('title-filter');
+    setFilters(newFilters);
+    setFilterActivated(true);
+  };
+
+  //#region RenderQuizzesList
   const renderMostPopularQuizzes = () => {
     if (loadingMostPopularQuizzes) return <LinearProgress />;
     return (
@@ -71,10 +111,6 @@ const MyQuizzes = () => {
         actionName={QuizLabelActionEnum.ShowDetail}
       />
     );
-  };
-
-  const handleModalFiltersClose = () => {
-    setOpenFiltersModal(false);
   };
 
   const renderNewQuizzes = () => {
@@ -87,11 +123,30 @@ const MyQuizzes = () => {
       />
     );
   };
+
+  const renderQuizzesFiltered = () => {
+    if (loadingQuizzes) return <LinearProgress />;
+    if (quizzesFiltered.length === 0)
+      return (
+        <Box sx={{ mt: 5 }}>
+          <EmptyMessage label="Aucun quiz ne correspond" />
+        </Box>
+      );
+    return (
+      <QuizList
+        limit={pageSize}
+        quizs={quizzesFiltered}
+        actionName={QuizLabelActionEnum.Play}
+      />
+    );
+  };
+  //#endregion
   return (
     <Box sx={{ paddingBottom: 10 }}>
       <FiltersDialog
         onClose={() => handleModalFiltersClose()}
         open={isOpenFiltersModal}
+        onApplyFilters={handleApplyFilters}
       />
       <PageTitle variant="h1" sx={{ paddingTop: 0 }}>
         Tous les quiz
@@ -123,7 +178,7 @@ const MyQuizzes = () => {
           variant="outlined"
           control={control}
           placeholder="Titre du quiz"
-          fieldName="my-quizzes-search"
+          fieldName="title-filter"
           defaultValue=""
           slotProps={{
             inputLabel: {
@@ -144,7 +199,7 @@ const MyQuizzes = () => {
           </PrimaryIconButton>
         </Tooltip>
       </SearchBox>
-      {!isAnyFilterActivated ? (
+      {!isFilterActivated ? (
         <>
           <Box sx={{ mt: 5 }}>
             <CategoryTitle variant="h1">Les quiz populaires</CategoryTitle>
@@ -155,7 +210,14 @@ const MyQuizzes = () => {
             {renderNewQuizzes()}
           </Box>
         </>
-      ) : null}
+      ) : (
+        <Box sx={{ mt: 5 }}>
+          <CategoryTitle variant="h1">
+            Résultats ({quizzesAmount})
+          </CategoryTitle>
+          {renderQuizzesFiltered()}
+        </Box>
+      )}
     </Box>
   );
 };
