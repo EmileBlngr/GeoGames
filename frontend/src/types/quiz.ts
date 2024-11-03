@@ -36,7 +36,7 @@ export enum QuizLabelActionEnum {
 
 export enum SortByOptionsEnum {
   Popularity = 'Popularité',
-  Date = 'Date création / modification',
+  Date = 'Date',
   Alphabetical = 'Alphabétique'
 }
 export enum OrderEnum {
