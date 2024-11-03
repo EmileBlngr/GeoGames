@@ -29,6 +29,7 @@ import PrimaryIconButton from '../components/button/PrimaryIconButton';
 import { defaultFilters } from '../utils/filters';
 import FiltersDialog from '../components/dialog/FiltersDialog';
 import EmptyMessage from '../components/label/EmptyMessage';
+import GeoGamesPagination from '../components/GeogamesPagination';
 
 const PageTitle = styled(Typography)(() => ({
   paddingBottom: 25,
@@ -63,8 +64,8 @@ const MyQuizzes = () => {
   const [isFilterActivated, setFilterActivated] = useState<boolean>(false);
   const [filters, setFilters] = useState<IFiltersQuiz>(defaultFilters);
 
-  const [page, setPage] = useState(1);
-  const pageSize = 20; // Nombre d'éléments par page
+  const [page, setPage] = useState<number>(0);
+  const [pageSize, setPageSize] = useState<number>(20);
   const [quizzesAmount, setQuizzesAmount] = useState(0);
   const [quizzesFiltered, setQuizzesFiltered] = useState<IQuizAbstract[]>([]);
 
@@ -102,6 +103,20 @@ const MyQuizzes = () => {
     setFilterActivated(true);
   };
 
+  const handleChangeRowsPerPage = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setPageSize(parseInt(event.target.value, 10));
+    setPage(0);
+  };
+
+  const handleChangePage = (
+    event: React.MouseEvent<HTMLButtonElement> | null,
+    newPage: number
+  ) => {
+    setPage(newPage);
+  };
+
   //#region RenderQuizzesList
   const renderMostPopularQuizzes = () => {
     if (loadingMostPopularQuizzes) return <LinearProgress />;
@@ -134,16 +149,26 @@ const MyQuizzes = () => {
         </Box>
       );
     return (
-      <QuizList
-        limit={pageSize}
-        quizs={quizzesFiltered}
-        actionName={QuizLabelActionEnum.Play}
-      />
+      <>
+        <QuizList
+          limit={pageSize}
+          quizs={quizzesFiltered}
+          actionName={QuizLabelActionEnum.Play}
+        />
+        <GeoGamesPagination
+          component="div"
+          count={quizzesAmount}
+          page={page}
+          onPageChange={handleChangePage}
+          rowsPerPage={pageSize}
+          onRowsPerPageChange={handleChangeRowsPerPage}
+        />
+      </>
     );
   };
   //#endregion
   return (
-    <Box sx={{ paddingBottom: 10 }}>
+    <Box sx={{ paddingBottom: 5 }}>
       <FiltersDialog
         onClose={() => handleModalFiltersClose()}
         open={isOpenFiltersModal}
@@ -214,12 +239,12 @@ const MyQuizzes = () => {
       ) : (
         <Box sx={{ mt: 3 }}>
           <CategoryTitle variant="h1" sx={{ pb: 0 }}>
-            Résultats ({quizzesAmount})
+            Résultats ({quizzesAmount} quiz)
           </CategoryTitle>
           <CategoryTitle sx={{ pt: 0 }}>
-            ({(page - 1) * pageSize}-
-            {quizzesAmount > pageSize ? pageSize : quizzesAmount} sur{' '}
-            {quizzesAmount} quiz)
+            ({page * pageSize + 1}-
+            {quizzesAmount > pageSize ? pageSize * (page + 1) : quizzesAmount}{' '}
+            sur {quizzesAmount} quiz)
           </CategoryTitle>
           {renderQuizzesFiltered()}
         </Box>
