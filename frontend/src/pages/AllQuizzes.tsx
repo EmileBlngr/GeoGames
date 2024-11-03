@@ -40,7 +40,7 @@ const PageSubtitle = styled(Typography)(() => ({
 }));
 
 const CategoryTitle = styled(Typography)(() => ({
-  paddingBottom: 5,
+  paddingBottom: 10,
   paddingTop: 5
 }));
 
@@ -97,6 +97,7 @@ const MyQuizzes = () => {
 
   const handleApplyFilters = (newFilters: IFiltersQuiz) => {
     newFilters.title = watch('title-filter');
+    setQuizzesAmount(0);
     setFilters(newFilters);
     setFilterActivated(true);
   };
@@ -201,7 +202,7 @@ const MyQuizzes = () => {
       </SearchBox>
       {!isFilterActivated ? (
         <>
-          <Box sx={{ mt: 5 }}>
+          <Box sx={{ mt: 3 }}>
             <CategoryTitle variant="h1">Les quiz populaires</CategoryTitle>
             {renderMostPopularQuizzes()}
           </Box>
@@ -211,9 +212,14 @@ const MyQuizzes = () => {
           </Box>
         </>
       ) : (
-        <Box sx={{ mt: 5 }}>
-          <CategoryTitle variant="h1">
+        <Box sx={{ mt: 3 }}>
+          <CategoryTitle variant="h1" sx={{ pb: 0 }}>
             Résultats ({quizzesAmount})
+          </CategoryTitle>
+          <CategoryTitle sx={{ pt: 0 }}>
+            ({(page - 1) * pageSize}-
+            {quizzesAmount > pageSize ? pageSize : quizzesAmount} sur{' '}
+            {quizzesAmount} quiz)
           </CategoryTitle>
           {renderQuizzesFiltered()}
         </Box>
