@@ -103,6 +103,15 @@ const MyQuizzes = () => {
     setFilterActivated(true);
   };
 
+  const handleUpdateTitle = () => {
+    setFilters(prevFilters => ({
+      ...prevFilters,
+      title: watch('title-filter')
+    }));
+    setQuizzesAmount(0);
+    setFilterActivated(true);
+  };
+
   const handleChangeRowsPerPage = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
@@ -168,7 +177,7 @@ const MyQuizzes = () => {
   };
   //#endregion
   return (
-    <Box sx={{ paddingBottom: 5 }}>
+    <Box sx={{ paddingBottom: 10 }}>
       <FiltersDialog
         onClose={() => handleModalFiltersClose()}
         open={isOpenFiltersModal}
@@ -220,6 +229,7 @@ const MyQuizzes = () => {
             color="primary"
             aria-label="search-quiz"
             size="medium"
+            onClick={() => handleUpdateTitle()}
           >
             <SearchIcon />
           </PrimaryIconButton>
@@ -243,7 +253,9 @@ const MyQuizzes = () => {
           </CategoryTitle>
           <CategoryTitle sx={{ pt: 0 }}>
             ({page * pageSize + 1}-
-            {quizzesAmount > pageSize ? pageSize * (page + 1) : quizzesAmount}{' '}
+            {quizzesAmount > pageSize && quizzesAmount > pageSize * (page + 1)
+              ? pageSize * (page + 1)
+              : quizzesAmount}{' '}
             sur {quizzesAmount} quiz)
           </CategoryTitle>
           {renderQuizzesFiltered()}
