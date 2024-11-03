@@ -1,9 +1,11 @@
-import React, { ReactNode, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Box,
   DialogProps,
   Divider,
+  Stack,
   styled,
+  Switch,
   ToggleButton,
   ToggleButtonGroup,
   Typography,
@@ -19,11 +21,12 @@ import {
   QuizTypeFiltersOptions
 } from '../../utils/filters';
 import { SortByOptionsEnum } from '../../types/quiz';
+import { grey } from '../../theme';
+import PrimaryButton from '../button/PrimaryButton';
 
 interface FiltersDialogProps extends DialogProps {
   onClose: () => void;
   closeButtonText?: string;
-  actions?: ReactNode;
 }
 
 const StyledToggleButton = styled(ToggleButton)(({ theme }) => ({
@@ -34,6 +37,18 @@ const StyledToggleButton = styled(ToggleButton)(({ theme }) => ({
   '&:not(.Mui-selected)': {
     backgroundColor: theme.palette.background.default,
     color: theme.palette.text.primary
+  }
+}));
+
+const StyledSwitch = styled(Switch)(({ theme }) => ({
+  '& .MuiSwitch-switchBase.Mui-checked': {
+    color: theme.palette.info.main
+  },
+  '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': {
+    backgroundImage: theme.palette.button.gradient
+  },
+  '& .MuiSwitch-switchBase': {
+    color: grey
   }
 }));
 
@@ -54,14 +69,13 @@ const LabelValue: React.FC<{ label: string }> = ({ label }) => {
 
 const FiltersDialog: React.FC<FiltersDialogProps> = ({
   onClose,
-  actions,
   ...dialogProps
 }) => {
   const { control, watch } = useForm();
   const [quizType, setQuizType] = useState<QuizTypeFiltersOptions>(
     QuizTypeFiltersOptions.All
   );
-  const [orderBy, setOrderBy] = useState<SortByOptionsEnum>(
+  const [sortBy, setSortBy] = useState<SortByOptionsEnum>(
     SortByOptionsEnum.Popularity
   );
   const theme = useTheme();
@@ -75,12 +89,12 @@ const FiltersDialog: React.FC<FiltersDialogProps> = ({
     }
   };
 
-  const handleChangeOrderBy = (
+  const handleChangeSortBy = (
     event: React.MouseEvent<HTMLElement>,
     newValue: SortByOptionsEnum | null
   ) => {
     if (newValue !== null) {
-      setOrderBy(newValue);
+      setSortBy(newValue);
     }
   };
 
@@ -93,7 +107,11 @@ const FiltersDialog: React.FC<FiltersDialogProps> = ({
 
   return (
     <GeoGamesDialog
-      actions={actions}
+      actions={
+        <PrimaryButton size="large" fullWidth onClick={() => null}>
+          <Typography variant="button">Appliquer les filtres</Typography>
+        </PrimaryButton>
+      }
       onClose={onClose}
       open={dialogProps.open}
       title="Recherche avancée"
@@ -159,11 +177,11 @@ const FiltersDialog: React.FC<FiltersDialogProps> = ({
         <InputLabel>Trier par</InputLabel>
         <ToggleButtonGroup
           color="secondary"
-          value={orderBy}
+          value={sortBy}
           exclusive
           fullWidth
-          onChange={handleChangeOrderBy}
-          aria-label="order-by-quizzes"
+          onChange={handleChangeSortBy}
+          aria-label="sort-by-quizzes"
           sx={{ mb: 2 }}
         >
           <StyledToggleButton value={SortByOptionsEnum.Popularity}>
@@ -177,6 +195,23 @@ const FiltersDialog: React.FC<FiltersDialogProps> = ({
           </StyledToggleButton>
         </ToggleButtonGroup>
         <Divider sx={{ mb: 1 }} />
+      </Box>
+      <Box>
+        <InputLabel>Ordre</InputLabel>
+        <Stack
+          direction="row"
+          spacing={1}
+          sx={{ alignItems: 'center', justifyContent: 'center', mb: 2 }}
+        >
+          <Typography>Croissant</Typography>
+          <StyledSwitch
+            defaultChecked
+            inputProps={{ 'aria-label': 'sortBy' }}
+            color="primary"
+          />
+          <Typography>Décroissant</Typography>
+        </Stack>
+        <Divider />
       </Box>
     </GeoGamesDialog>
   );
