@@ -47,6 +47,16 @@ function ControlledTextField<TFieldValues extends FieldValues>(
             field.onChange(e.target.value);
           }}
           {...otherProps}
+          slotProps={{
+            input: {
+              sx: {
+                fontSize: '0.875rem'
+              }
+            },
+            inputLabel: {
+              shrink: true
+            }
+          }}
         />
       )}
     />

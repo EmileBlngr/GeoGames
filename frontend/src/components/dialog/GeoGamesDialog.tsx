@@ -5,7 +5,8 @@ import {
   DialogContent,
   DialogTitle,
   DialogProps,
-  styled
+  styled,
+  Divider
 } from '@mui/material';
 import CloseButton from '../button/CloseButton';
 
@@ -17,12 +18,7 @@ interface GeoGamesDialogProps extends DialogProps {
   actions?: ReactNode;
 }
 
-const StyledDialog = styled(Dialog)(() => ({
-  '& .MuiDialog-paper': {
-    minWidth: '400px',
-    minHeight: '200px'
-  }
-}));
+const StyledDialog = styled(Dialog)(() => ({}));
 
 const GeoGamesDialog: React.FC<GeoGamesDialogProps> = ({
   title,
@@ -37,6 +33,7 @@ const GeoGamesDialog: React.FC<GeoGamesDialogProps> = ({
         {title}
         <CloseButton onClick={onClose} />
       </DialogTitle>
+      <Divider />
       <DialogContent>{children}</DialogContent>
       <DialogActions>{actions}</DialogActions>
     </StyledDialog>
