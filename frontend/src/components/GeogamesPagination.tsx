@@ -28,8 +28,12 @@ const StyledPagination = styled(TablePagination)(({ theme }) => ({
   '& .MuiToolbar-root': {
     backgroundImage: theme.palette.card.gradient,
     borderRadius: 10,
+    [theme.breakpoints.down('sm')]: {
+      paddingRight: '8  !important'
+    },
     [theme.breakpoints.down('xs')]: {
-      fontSize: '0.7rem'
+      fontSize: '0.7rem',
+      paddingRight: '20px  !important'
     }
   },
   '& .MuiTablePagination-selectLabel, & .MuiTablePagination-displayedRows': {
@@ -58,6 +62,9 @@ const StyledPagination = styled(TablePagination)(({ theme }) => ({
       fontSize: '0.7rem',
       paddingInline: 1
     }
+  },
+  '&.MuiTablePagination-root': {
+    overflow: 'hidden !important'
   }
 }));
 const GeoGamesPagination: React.FC<TablePaginationProps> = props => {
