@@ -1,3 +1,8 @@
+import {
+  QuizTagFiltersOptions,
+  QuizTypeFiltersOptions
+} from '../utils/filters';
+
 /* eslint-disable no-unused-vars */
 export interface IQuizAbstract {
   idQuiz: string;
@@ -32,4 +37,23 @@ export enum QuizLabelActionEnum {
   Play = 'Jouer',
   PlayAgain = 'Rejouer',
   ShowDetail = 'Voir détails'
+}
+
+export enum SortByOptionsEnum {
+  Popularity = 'Popularité',
+  Date = 'Date',
+  Alphabetical = 'Alphabétique'
+}
+export enum OrderEnum {
+  Ascending = 'Croissant',
+  Descending = 'Décroissant'
+}
+
+export interface IFiltersQuiz {
+  title: string;
+  author: string;
+  quizType?: QuizTypeFiltersOptions;
+  quizTag?: QuizTagFiltersOptions;
+  sortBy: SortByOptionsEnum;
+  order: OrderEnum;
 }

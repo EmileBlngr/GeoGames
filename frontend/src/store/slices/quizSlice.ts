@@ -1,38 +1,82 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 import { API_GEOGAMES_URL, AppDispatch, RootState } from '../store';
-import { IQuizAbstract } from '../../types/quiz';
+import { IFiltersQuiz, IQuizAbstract } from '../../types/quiz';
 import { showNotification } from './notificationSlice';
 
 interface QuizState {
+  quizzes: IQuizAbstract[];
   recentlyPlayedQuizzes: IQuizAbstract[];
   mostPopularQuizzes: IQuizAbstract[];
   myQuizzes: IQuizAbstract[];
+  newQuizzes: IQuizAbstract[];
+  loadingQuizzes: boolean;
   loadingRecentlyPlayedQuizzes: boolean;
   loadingMostPopularQuizzes: boolean;
   loadingMyQuizzes: boolean;
+  loadingNewQuizzes: boolean;
+  totalQuizzes: number;
   error: string | null;
 }
 
-interface FetchRecentlyPlayedQuizzesArgs {
+interface FetchNotFilteredQuizzesArgs {
   idUser: string;
   limit?: number;
 }
 
+interface FetchFilteredQuizzesArgs {
+  idUser: string;
+  page: number;
+  pageSize: number;
+  filters: IFiltersQuiz;
+}
+
 const initialState: QuizState = {
+  quizzes: [],
   recentlyPlayedQuizzes: [],
   mostPopularQuizzes: [],
   myQuizzes: [],
+  newQuizzes: [],
+  loadingQuizzes: false,
   loadingRecentlyPlayedQuizzes: false,
   loadingMostPopularQuizzes: false,
   loadingMyQuizzes: false,
+  loadingNewQuizzes: false,
+  totalQuizzes: 0,
   error: null
 };
+
+//All Quizzes matching filters
+export const fetchQuizzes = createAsyncThunk<
+  { quizzes: IQuizAbstract[]; total: number },
+  FetchFilteredQuizzesArgs,
+  { dispatch: AppDispatch }
+>(
+  'quizzes/fetchQuizzes',
+  async (
+    { idUser, page, pageSize, filters },
+    { dispatch, rejectWithValue }
+  ) => {
+    try {
+      const response = await axios.post(`${API_GEOGAMES_URL}/quizzes/quizzes`, {
+        idUser,
+        page,
+        pageSize,
+        filters
+      });
+      const { quizzes, total } = response.data;
+      return { quizzes, total };
+    } catch (error: any) {
+      dispatch(showNotification('Erreur lors du chargement des quiz.'));
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
 
 //Recently Played Quizzes
 export const fetchRecentlyPlayedQuizzes = createAsyncThunk<
   IQuizAbstract[],
-  FetchRecentlyPlayedQuizzesArgs,
+  FetchNotFilteredQuizzesArgs,
   { dispatch: AppDispatch }
 >(
   'quizzes/fetchRecentlyPlayedQuizzes',
@@ -53,10 +97,11 @@ export const fetchRecentlyPlayedQuizzes = createAsyncThunk<
     }
   }
 );
+
 //Most Popular Quizzes
 export const fetchMostPopularQuizzes = createAsyncThunk<
   IQuizAbstract[],
-  FetchRecentlyPlayedQuizzesArgs,
+  FetchNotFilteredQuizzesArgs,
   { dispatch: AppDispatch }
 >(
   'quizzes/fetchMostPopularQuizzes',
@@ -83,7 +128,7 @@ export const fetchMostPopularQuizzes = createAsyncThunk<
 //My Quizzes
 export const fetchMyQuizzes = createAsyncThunk<
   IQuizAbstract[],
-  FetchRecentlyPlayedQuizzesArgs,
+  FetchNotFilteredQuizzesArgs,
   { dispatch: AppDispatch }
 >(
   'quizzes/fetchMyQuizzes',
@@ -103,12 +148,50 @@ export const fetchMyQuizzes = createAsyncThunk<
   }
 );
 
+//New Quizzes
+export const fetchNewQuizzes = createAsyncThunk<
+  IQuizAbstract[],
+  FetchNotFilteredQuizzesArgs,
+  { dispatch: AppDispatch }
+>(
+  'quizzes/fetchNewQuizzes',
+  async ({ idUser, limit }, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axios.get(
+        `${API_GEOGAMES_URL}/quizzes/new-quizzes`,
+        {
+          params: { idUser, limit }
+        }
+      );
+      return response.data.quizzes;
+    } catch (error: any) {
+      dispatch(showNotification('Erreur lors du chargement des quiz récents.'));
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 const quizSlice = createSlice({
   name: 'quizzes',
   initialState,
   reducers: {},
   extraReducers: builder => {
     builder
+
+      //All Quizzes matching filters
+      .addCase(fetchQuizzes.pending, state => {
+        state.loadingQuizzes = true;
+        state.error = null;
+      })
+      .addCase(fetchQuizzes.fulfilled, (state, action) => {
+        state.loadingQuizzes = false;
+        state.quizzes = action.payload.quizzes;
+        state.totalQuizzes = action.payload.total;
+      })
+      .addCase(fetchQuizzes.rejected, (state, action) => {
+        state.loadingQuizzes = false;
+        state.error = action.payload as string;
+      })
 
       //Recently Played Quizzes
       .addCase(fetchRecentlyPlayedQuizzes.pending, state => {
@@ -149,6 +232,20 @@ const quizSlice = createSlice({
       })
       .addCase(fetchMyQuizzes.rejected, (state, action) => {
         state.loadingMyQuizzes = false;
+        state.error = action.payload as string;
+      })
+
+      //New Quizzes
+      .addCase(fetchNewQuizzes.pending, state => {
+        state.loadingNewQuizzes = true;
+        state.error = null;
+      })
+      .addCase(fetchNewQuizzes.fulfilled, (state, action) => {
+        state.loadingNewQuizzes = false;
+        state.newQuizzes = action.payload;
+      })
+      .addCase(fetchNewQuizzes.rejected, (state, action) => {
+        state.loadingNewQuizzes = false;
         state.error = action.payload as string;
       });
   }

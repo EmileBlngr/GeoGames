@@ -1,3 +1,4 @@
+import React, { JSX } from 'react';
 import {
   Control,
   Controller,
@@ -12,12 +13,11 @@ import {
   SelectProps
 } from '@mui/material';
 import { SelectOption } from '../../types/crosscuttings';
-import React, { JSX } from 'react';
 
 type ControlledSelectProps<TFieldValues extends FieldValues> = SelectProps & {
   acceptedValues: Array<SelectOption>;
   control: Control<TFieldValues>;
-  name: UseControllerProps<TFieldValues>['name'];
+  fieldName: UseControllerProps<TFieldValues>['name'];
   rules?: UseControllerProps<TFieldValues>['rules'];
   defaultValue?: UseControllerProps<TFieldValues>['defaultValue'];
   size?: 'small' | 'medium';
@@ -29,7 +29,7 @@ function ControlledSelect<TFieldValues extends FieldValues>(
   const {
     acceptedValues,
     control,
-    name,
+    fieldName,
     defaultValue,
     disabled,
     label,
@@ -43,7 +43,7 @@ function ControlledSelect<TFieldValues extends FieldValues>(
       </InputLabel>
       <Controller
         control={control}
-        name={name!}
+        name={fieldName}
         defaultValue={defaultValue}
         render={({ field }) => (
           <Select
@@ -56,8 +56,8 @@ function ControlledSelect<TFieldValues extends FieldValues>(
             disabled={disabled}
             {...otherProps}
           >
-            {acceptedValues.map((option, index) => (
-              <MenuItem key={index} value={option.value}>
+            {acceptedValues.map(option => (
+              <MenuItem key={option.value} value={option.value}>
                 {option.label}
               </MenuItem>
             ))}

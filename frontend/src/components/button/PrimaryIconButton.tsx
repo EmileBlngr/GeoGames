@@ -1,11 +1,9 @@
 import React from 'react';
-import { IconButton } from '@mui/material';
+import { IconButton, IconButtonProps } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-interface PrimaryIconButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface PrimaryIconButtonProps extends IconButtonProps {
   children: React.ReactNode;
-  size: 'small' | 'large' | 'medium';
 }
 
 const StyledIconButton = styled(IconButton)(({ theme }) => ({
@@ -19,21 +17,16 @@ const StyledIconButton = styled(IconButton)(({ theme }) => ({
   }
 }));
 
-const PrimaryIconButton = ({
-  children,
-  size,
-  onClick
-}: PrimaryIconButtonProps) => {
+const PrimaryIconButton = React.forwardRef<
+  HTMLButtonElement,
+  PrimaryIconButtonProps
+>(({ children, ...props }, ref) => {
   return (
-    <StyledIconButton
-      color="primary"
-      aria-label="search-quiz"
-      size={size}
-      onClick={onClick}
-    >
+    <StyledIconButton ref={ref} {...props}>
       {children}
     </StyledIconButton>
   );
-};
+});
 
+PrimaryIconButton.displayName = 'PrimaryIconButton';
 export default PrimaryIconButton;
