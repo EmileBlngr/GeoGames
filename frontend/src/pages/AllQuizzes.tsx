@@ -99,6 +99,7 @@ const MyQuizzes = () => {
   const handleApplyFilters = (newFilters: IFiltersQuiz) => {
     newFilters.title = watch('title-filter');
     setQuizzesAmount(0);
+    setPage(0);
     setFilters(newFilters);
     setFilterActivated(true);
   };
