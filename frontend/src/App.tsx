@@ -14,7 +14,7 @@ import Screen from './pages/Screen';
 import AllQuizzes from './pages/AllQuizzes';
 import MyQuizzes from './pages/MyQuizzes';
 
-import ConqueteDuMonde from './pages/ConqueteDuMonde';
+import WorldConquest from './pages/WorldConquest';
 import GlobalSnackbar from './snackBar/GlobalSnackBar';
 
 const AppContainer = styled('div')(() => ({
@@ -79,6 +79,8 @@ function App() {
           return 'Mes quiz | GeoGames';
         case '/tous-les-quiz':
           return 'Tous les quiz | GeoGames';
+        case '/creation-quiz':
+          return 'Création quiz | GeoGames';
         default:
           return 'GeoGames';
       }
@@ -111,7 +113,7 @@ function App() {
               path="/conquete-du-monde"
               element={
                 <Screen>
-                  <ConqueteDuMonde />
+                  <WorldConquest />
                 </Screen>
               }
             />
