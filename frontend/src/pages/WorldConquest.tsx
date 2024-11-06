@@ -1,11 +1,24 @@
 import React from 'react';
-import { Typography } from '@mui/material';
+import { Box, styled, Typography } from '@mui/material';
+import CardContinent from '../components/card/CardContinent';
+
+const PageTitle = styled(Typography)(() => ({
+  paddingBottom: 25,
+  paddingTop: 60
+}));
 
 const WorldConquest = () => {
   return (
-    <div>
-      <Typography variant="h1">Conquête du monde</Typography>
-    </div>
+    <Box sx={{ paddingBottom: 10 }}>
+      <PageTitle variant="h1" sx={{ paddingTop: 0 }}>
+        Conquête du monde
+      </PageTitle>
+      <CardContinent
+        continentName="Europe"
+        countriesMasteredNumber={18}
+        countriesNumber={51}
+      />
+    </Box>
   );
 };
 export default WorldConquest;

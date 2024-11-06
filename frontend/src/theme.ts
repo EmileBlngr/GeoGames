@@ -6,7 +6,6 @@ export const black = '#3d3c3a';
 export const sidebarWidth = 56;
 export const red = '#D84E11';
 export const lightRed = '#FBEDE6';
-
 export const blue = '#2576B0';
 export const darkBlue = '#1C3557';
 export const white = '#ffffff';
@@ -27,6 +26,9 @@ export const lightOrange = '#FFEFD1';
 export const dividerGrey = '#E1E9F4';
 export const avatarBackground = '#0033A0';
 export const darkgray = 'darkgray';
+
+//Continents
+export const europeBlue = 'rgba(22, 96, 191, 0.5)';
 
 export const headerHeight = 80;
 export const navIndicatorHeight = 30;

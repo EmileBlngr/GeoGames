@@ -14,40 +14,46 @@ import { earthIcon } from '../../assets/_export';
 import { totalCountriesNumber } from '../../utils/constants';
 import ProgressBar from '../bars/ProgressBar';
 
-interface ICardCDMProps {
+interface ICardWorldConquestProps {
   countriesMasteredNumber: number;
 }
 
-const CDMTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
-  color: theme.palette.text.secondary,
-  letterSpacing: 2,
-  flex: 1,
-  [theme.breakpoints.up('lg')]: {
-    fontSize: '1.75rem'
-  },
-  [theme.breakpoints.down('xs')]: {
-    fontSize: '1rem'
-  }
-}));
+const WorldConquestTitle = styled(Typography)(
+  ({ theme }: { theme: Theme }) => ({
+    color: theme.palette.text.secondary,
+    letterSpacing: 2,
+    flex: 1,
+    [theme.breakpoints.up('lg')]: {
+      fontSize: '1.75rem'
+    },
+    [theme.breakpoints.down('xs')]: {
+      fontSize: '1rem'
+    }
+  })
+);
 
-const CDMSubtitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
-  color: theme.palette.text.secondary,
-  letterSpacing: 1,
-  flex: 1,
-  paddingBlock: 0,
-  [theme.breakpoints.down('xs')]: {
-    fontSize: '0.8rem'
-  }
-}));
+const WorldConquestSubtitle = styled(Typography)(
+  ({ theme }: { theme: Theme }) => ({
+    color: theme.palette.text.secondary,
+    letterSpacing: 1,
+    flex: 1,
+    paddingBlock: 0,
+    [theme.breakpoints.down('xs')]: {
+      fontSize: '0.8rem'
+    }
+  })
+);
 
-const CDMCardContent = styled(CardContent)(({ theme }: { theme: Theme }) => ({
-  backgroundImage: theme.palette.card.gradient,
-  minWidth: 275,
-  height: 200,
-  padding: 30,
-  display: 'flex',
-  flexDirection: 'row'
-}));
+const WorldConquestCardContent = styled(CardContent)(
+  ({ theme }: { theme: Theme }) => ({
+    backgroundImage: theme.palette.card.gradient,
+    minWidth: 275,
+    height: 200,
+    padding: 30,
+    display: 'flex',
+    flexDirection: 'row'
+  })
+);
 
 const CardLeftSection = styled(Box)(() => ({
   flex: 1,
@@ -71,7 +77,7 @@ const CardProgressionSection = styled(Box)(() => ({
   alignItems: 'flex-end'
 }));
 
-const CDMCard = styled(Card)(({ theme }: { theme: Theme }) => ({
+const WorldConquestCard = styled(Card)(({ theme }: { theme: Theme }) => ({
   boxShadow: theme.shadows[3]
 }));
 
@@ -88,9 +94,11 @@ const EarthIcon = styled('img')(({ theme }: { theme: Theme }) => ({
   }
 }));
 
-const CardCDM = ({ countriesMasteredNumber }: ICardCDMProps) => {
+const CardWorldConquest = ({
+  countriesMasteredNumber
+}: ICardWorldConquestProps) => {
   const navigate = useNavigate();
-  const handleCDMclick = () => {
+  const handleWorldConquestclick = () => {
     navigate('/conquete-du-monde');
   };
 
@@ -101,11 +109,13 @@ const CardCDM = ({ countriesMasteredNumber }: ICardCDMProps) => {
   };
 
   const card = (
-    <CDMCardContent>
+    <WorldConquestCardContent>
       <CardLeftSection>
-        <CDMTitle variant="h1">Conquête du monde !</CDMTitle>
+        <WorldConquestTitle variant="h1">
+          Conquête du monde !
+        </WorldConquestTitle>
         <CardActions>
-          <SecondaryButton onClick={handleCDMclick} size="large">
+          <SecondaryButton onClick={handleWorldConquestclick} size="large">
             C&apos;est parti !
           </SecondaryButton>
         </CardActions>
@@ -113,22 +123,22 @@ const CardCDM = ({ countriesMasteredNumber }: ICardCDMProps) => {
       <CardRightSection>
         <EarthIcon src={earthIcon} alt="earth_icon" />
         <CardProgressionSection>
-          <CDMSubtitle variant="h2">
+          <WorldConquestSubtitle variant="h2">
             Vous maitrisez {countriesMasteredNumber.toString()} pays
-          </CDMSubtitle>
-          <CDMSubtitle>
+          </WorldConquestSubtitle>
+          <WorldConquestSubtitle>
             {progressionPercentage().toString()}% du monde
-          </CDMSubtitle>
+          </WorldConquestSubtitle>
           <ProgressBar progressValue={progressionPercentage()} />
         </CardProgressionSection>
       </CardRightSection>
-    </CDMCardContent>
+    </WorldConquestCardContent>
   );
 
   return (
     <Box>
-      <CDMCard>{card}</CDMCard>
+      <WorldConquestCard>{card}</WorldConquestCard>
     </Box>
   );
 };
-export default CardCDM;
+export default CardWorldConquest;
