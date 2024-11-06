@@ -28,7 +28,11 @@ export const avatarBackground = '#0033A0';
 export const darkgray = 'darkgray';
 
 //Continents
+export const africaOrange = 'rgba(249, 141, 0, 0.5)';
+export const americaGreen = 'rgba(0, 133, 7, 0.5)';
+export const asiaRed = 'rgba(238, 48, 0, 0.5)';
 export const europeBlue = 'rgba(22, 96, 191, 0.5)';
+export const oceaniaPurple = 'rgba(90, 14, 164, 0.5)';
 
 export const headerHeight = 80;
 export const navIndicatorHeight = 30;

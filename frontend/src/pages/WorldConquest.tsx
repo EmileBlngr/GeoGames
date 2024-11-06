@@ -20,8 +20,10 @@ const WorldConquest = () => {
           <CardContinent
             key={continent.continentName}
             continentName={continent.continentName}
-            countriesMasteredNumber={18}
+            countriesMastered={18}
             totalCountries={continent.totalCountries}
+            picture={continent.picture}
+            layerColor={continent.layerColor}
           />
         );
       })}

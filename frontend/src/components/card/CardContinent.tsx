@@ -8,15 +8,8 @@ import {
   Typography
 } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
-import { europeBlue } from '../../theme';
-import { europeBanner } from '../../assets/_export';
 import ProgressBar from '../bars/ProgressBar';
-
-interface ICardContinentProps {
-  continentName: string;
-  countriesMasteredNumber: number;
-  totalCountries: number;
-}
+import { IContinentMapping } from '../../types/geography';
 
 const ContinentTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: theme.palette.text.secondary,
@@ -40,7 +33,10 @@ const ContinentSubtitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   }
 }));
 
-const ContinentCardContent = styled(CardContent)(() => ({
+const ContinentCardContent = styled(CardContent)<{
+  picture: string;
+  layerColor: string;
+}>(({ picture, layerColor }) => ({
   position: 'relative',
   minWidth: 275,
   height: 275,
@@ -57,7 +53,7 @@ const ContinentCardContent = styled(CardContent)(() => ({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundImage: `url(${europeBanner})`,
+    backgroundImage: `url(${picture})`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     zIndex: 1
@@ -71,7 +67,7 @@ const ContinentCardContent = styled(CardContent)(() => ({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: europeBlue,
+    backgroundColor: layerColor,
     zIndex: 2
   },
 
@@ -111,29 +107,29 @@ const ContinentCard = styled(Card)(({ theme }: { theme: Theme }) => ({
 
 const CardContinent = ({
   continentName,
-  countriesMasteredNumber,
-  totalCountries
-}: ICardContinentProps) => {
+  countriesMastered,
+  totalCountries,
+  picture,
+  layerColor
+}: IContinentMapping) => {
   const navigate = useNavigate();
   const handleContinentclick = () => {
     navigate('/conquete-du-monde');
   };
 
   const progressionPercentage = () => {
-    return parseFloat(
-      ((countriesMasteredNumber * 100) / totalCountries).toFixed(1)
-    );
+    return parseFloat(((countriesMastered * 100) / totalCountries).toFixed(1));
   };
 
   const card = (
-    <ContinentCardContent>
+    <ContinentCardContent picture={picture} layerColor={layerColor}>
       <CardTopSection>
         <ContinentTitle variant="h1">{continentName}</ContinentTitle>
       </CardTopSection>
       <CardBottomSection>
         <CardProgressionSection>
           <ContinentSubtitle variant="h2">
-            Vous maitrisez {countriesMasteredNumber.toString()}/
+            Vous maitrisez {countriesMastered.toString()}/
             {totalCountries.toString()} pays
           </ContinentSubtitle>
           <ContinentSubtitle>
