@@ -1,6 +1,8 @@
 import React from 'react';
 import { Box, styled, Typography } from '@mui/material';
 import CardContinent from '../components/card/CardContinent';
+import { continentsAbstract } from '../utils/geography';
+import { IContinentMapping } from '../types/geography';
 
 const PageTitle = styled(Typography)(() => ({
   paddingBottom: 25,
@@ -13,11 +15,16 @@ const WorldConquest = () => {
       <PageTitle variant="h1" sx={{ paddingTop: 0 }}>
         Conquête du monde
       </PageTitle>
-      <CardContinent
-        continentName="Europe"
-        countriesMasteredNumber={18}
-        countriesNumber={51}
-      />
+      {continentsAbstract.map((continent: IContinentMapping) => {
+        return (
+          <CardContinent
+            key={continent.continentName}
+            continentName={continent.continentName}
+            countriesMasteredNumber={18}
+            totalCountries={continent.totalCountries}
+          />
+        );
+      })}
     </Box>
   );
 };

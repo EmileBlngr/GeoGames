@@ -10,13 +10,12 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { europeBlue } from '../../theme';
 import { europeBanner } from '../../assets/_export';
-import { totalCountriesNumber } from '../../utils/constants';
 import ProgressBar from '../bars/ProgressBar';
 
 interface ICardContinentProps {
   continentName: string;
   countriesMasteredNumber: number;
-  countriesNumber: number;
+  totalCountries: number;
 }
 
 const ContinentTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
@@ -106,13 +105,14 @@ const CardProgressionSection = styled(Box)(() => ({
 }));
 
 const ContinentCard = styled(Card)(({ theme }: { theme: Theme }) => ({
-  boxShadow: theme.shadows[3]
+  boxShadow: theme.shadows[3],
+  marginBottom: 35
 }));
 
 const CardContinent = ({
   continentName,
   countriesMasteredNumber,
-  countriesNumber
+  totalCountries
 }: ICardContinentProps) => {
   const navigate = useNavigate();
   const handleContinentclick = () => {
@@ -121,7 +121,7 @@ const CardContinent = ({
 
   const progressionPercentage = () => {
     return parseFloat(
-      ((countriesMasteredNumber * 100) / totalCountriesNumber).toFixed(1)
+      ((countriesMasteredNumber * 100) / totalCountries).toFixed(1)
     );
   };
 
@@ -134,7 +134,7 @@ const CardContinent = ({
         <CardProgressionSection>
           <ContinentSubtitle variant="h2">
             Vous maitrisez {countriesMasteredNumber.toString()}/
-            {countriesNumber.toString()} pays
+            {totalCountries.toString()} pays
           </ContinentSubtitle>
           <ContinentSubtitle>
             {progressionPercentage().toString()}% du continent
