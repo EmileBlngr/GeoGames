@@ -13,9 +13,9 @@ import geogamesTheme from './theme';
 import Screen from './pages/Screen';
 import AllQuizzes from './pages/AllQuizzes';
 import MyQuizzes from './pages/MyQuizzes';
-
 import WorldConquest from './pages/WorldConquest';
 import GlobalSnackbar from './snackBar/GlobalSnackBar';
+import Continent from './pages/Continent';
 
 const AppContainer = styled('div')(() => ({
   height: '100%'
@@ -114,6 +114,14 @@ function App() {
               element={
                 <Screen>
                   <WorldConquest />
+                </Screen>
+              }
+            />
+            <Route
+              path="/conquete-du-monde/:continent"
+              element={
+                <Screen>
+                  <Continent />
                 </Screen>
               }
             />

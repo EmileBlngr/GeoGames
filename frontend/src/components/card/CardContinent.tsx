@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Box,
+  Button,
   Card,
   CardContent,
   styled,
@@ -15,6 +16,8 @@ const ContinentTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: theme.palette.text.secondary,
   letterSpacing: 2,
   flex: 1,
+  WebkitTextStrokeWidth: 0.5,
+  WebkitTextStrokeColor: 'black',
   [theme.breakpoints.up('lg')]: {
     fontSize: '1.75rem'
   },
@@ -26,8 +29,10 @@ const ContinentTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
 const ContinentSubtitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: theme.palette.text.secondary,
   letterSpacing: 1,
+  lineHeight: 2,
   flex: 1,
   paddingBlock: 0,
+  fontWeight: 900,
   [theme.breakpoints.down('xs')]: {
     fontSize: '0.8rem'
   }
@@ -84,6 +89,13 @@ const CardTopSection = styled(Box)(() => ({
   flexDirection: 'row'
 }));
 
+const ClickableBox = styled(Box)(() => ({
+  '&:hover': {
+    cursor: 'pointer',
+    opacity: '0.9'
+  }
+}));
+
 const CardBottomSection = styled(Box)(() => ({
   flex: 1,
   display: 'flex',
@@ -97,7 +109,9 @@ const CardProgressionSection = styled(Box)(() => ({
   paddingTop: 10,
   display: 'flex',
   flexDirection: 'column',
-  alignItems: 'flex-end'
+  alignItems: 'center',
+  WebkitTextStrokeWidth: 0.5,
+  WebkitTextStrokeColor: 'black'
 }));
 
 const ContinentCard = styled(Card)(({ theme }: { theme: Theme }) => ({
@@ -110,11 +124,13 @@ const CardContinent = ({
   countriesMastered,
   totalCountries,
   picture,
-  layerColor
+  layerColor,
+  navigation
 }: IContinentMapping) => {
   const navigate = useNavigate();
+
   const handleContinentclick = () => {
-    navigate('/conquete-du-monde');
+    navigate(`/conquete-du-monde${navigation}`);
   };
 
   const progressionPercentage = () => {
@@ -142,9 +158,9 @@ const CardContinent = ({
   );
 
   return (
-    <Box>
+    <ClickableBox onClick={handleContinentclick}>
       <ContinentCard>{card}</ContinentCard>
-    </Box>
+    </ClickableBox>
   );
 };
 export default CardContinent;

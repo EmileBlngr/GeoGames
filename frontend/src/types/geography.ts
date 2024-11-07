@@ -4,4 +4,5 @@ export type IContinentMapping = {
   totalCountries: number;
   picture: string;
   layerColor: string;
+  navigation: string;
 };

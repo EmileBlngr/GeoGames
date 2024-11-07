@@ -23,38 +23,43 @@ import {
 
 export const continentsAbstract: IContinentMapping[] = [
   {
-    continentName: 'Afrique',
-    totalCountries: africaCountriesNumber,
+    continentName: 'Europe',
+    totalCountries: europeCountriesNumber,
     countriesMastered: 0,
-    picture: africaBanner,
-    layerColor: africaOrange
-  },
-  {
-    continentName: 'Amérique',
-    totalCountries: americaCountriesNumber,
-    countriesMastered: 0,
-    picture: americaBanner,
-    layerColor: americaGreen
+    picture: europeBanner,
+    layerColor: europeBlue,
+    navigation: '/europe'
   },
   {
     continentName: 'Asie',
     totalCountries: asiaCountriesNumber,
     countriesMastered: 0,
     picture: asiaBanner,
-    layerColor: asiaRed
+    layerColor: asiaRed,
+    navigation: '/asie'
   },
   {
-    continentName: 'Europe',
-    totalCountries: europeCountriesNumber,
+    continentName: 'Amérique',
+    totalCountries: americaCountriesNumber,
     countriesMastered: 0,
-    picture: europeBanner,
-    layerColor: europeBlue
+    picture: americaBanner,
+    layerColor: americaGreen,
+    navigation: '/amerique'
+  },
+  {
+    continentName: 'Afrique',
+    totalCountries: africaCountriesNumber,
+    countriesMastered: 0,
+    picture: africaBanner,
+    layerColor: africaOrange,
+    navigation: '/afrique'
   },
   {
     continentName: 'Océanie',
     totalCountries: oceaniaCountriesNumber,
     countriesMastered: 0,
     picture: oceaniaBanner,
-    layerColor: oceaniaPurple
+    layerColor: oceaniaPurple,
+    navigation: '/oceanie'
   }
 ];

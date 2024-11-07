@@ -24,6 +24,7 @@ const WorldConquest = () => {
             totalCountries={continent.totalCountries}
             picture={continent.picture}
             layerColor={continent.layerColor}
+            navigation={continent.navigation}
           />
         );
       })}
