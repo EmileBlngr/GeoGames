@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   Box,
-  Button,
   Card,
   CardContent,
   styled,
@@ -22,7 +21,7 @@ const ContinentTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
     fontSize: '1.75rem'
   },
   [theme.breakpoints.down('xs')]: {
-    fontSize: '1rem'
+    fontSize: '1.4rem'
   }
 }));
 
@@ -34,14 +33,13 @@ const ContinentSubtitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   paddingBlock: 0,
   fontWeight: 900,
   [theme.breakpoints.down('xs')]: {
-    fontSize: '0.8rem'
+    fontSize: '1.1rem'
   }
 }));
 
 const ContinentCardContent = styled(CardContent)<{
   picture: string;
-  layerColor: string;
-}>(({ picture, layerColor }) => ({
+}>(({ picture }) => ({
   position: 'relative',
   minWidth: 275,
   height: 275,
@@ -72,7 +70,6 @@ const ContinentCardContent = styled(CardContent)<{
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: layerColor,
     zIndex: 2
   },
 
@@ -138,7 +135,10 @@ const CardContinent = ({
   };
 
   const card = (
-    <ContinentCardContent picture={picture} layerColor={layerColor}>
+    <ContinentCardContent
+      picture={picture}
+      sx={{ '&::after': { backgroundColor: layerColor } }}
+    >
       <CardTopSection>
         <ContinentTitle variant="h1">{continentName}</ContinentTitle>
       </CardTopSection>
