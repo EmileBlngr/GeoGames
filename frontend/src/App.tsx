@@ -13,9 +13,9 @@ import geogamesTheme from './theme';
 import Screen from './pages/Screen';
 import AllQuizzes from './pages/AllQuizzes';
 import MyQuizzes from './pages/MyQuizzes';
-import WorldConquest from './pages/WorldConquest';
+import WorldConquest from './pages/World Conquest/WorldConquest';
 import GlobalSnackbar from './snackBar/GlobalSnackBar';
-import Continent from './pages/Continent';
+import Continent from './pages/World Conquest/Continent';
 
 const AppContainer = styled('div')(() => ({
   height: '100%'

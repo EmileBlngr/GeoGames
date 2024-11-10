@@ -7,9 +7,7 @@ import {
   Theme,
   Typography
 } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
 import ProgressBar from '../bars/ProgressBar';
-import { IContinentMapping } from '../../types/geography';
 
 const ContinentTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: theme.palette.text.secondary,
@@ -86,11 +84,15 @@ const CardTopSection = styled(Box)(() => ({
   flexDirection: 'row'
 }));
 
-const ClickableBox = styled(Box)(() => ({
-  '&:hover': {
-    cursor: 'pointer',
-    opacity: '0.9'
-  }
+const ClickableBox = styled(Box, {
+  shouldForwardProp: prop => prop !== 'isClickable'
+})<{ isClickable: boolean }>(({ isClickable }) => ({
+  ...(isClickable && {
+    '&:hover': {
+      cursor: 'pointer',
+      opacity: '0.9'
+    }
+  })
 }));
 
 const CardBottomSection = styled(Box)(() => ({
@@ -116,20 +118,23 @@ const ContinentCard = styled(Card)(({ theme }: { theme: Theme }) => ({
   marginBottom: 35
 }));
 
+interface IContinentProps {
+  continentName: string;
+  countriesMastered: number;
+  totalCountries: number;
+  picture: string;
+  layerColor: string;
+  handleClick?: () => void;
+}
+
 const CardContinent = ({
   continentName,
   countriesMastered,
   totalCountries,
   picture,
   layerColor,
-  navigation
-}: IContinentMapping) => {
-  const navigate = useNavigate();
-
-  const handleContinentclick = () => {
-    navigate(`/conquete-du-monde${navigation}`);
-  };
-
+  handleClick
+}: IContinentProps) => {
   const progressionPercentage = () => {
     return parseFloat(((countriesMastered * 100) / totalCountries).toFixed(1));
   };
@@ -158,7 +163,7 @@ const CardContinent = ({
   );
 
   return (
-    <ClickableBox onClick={handleContinentclick}>
+    <ClickableBox onClick={handleClick} isClickable={Boolean(handleClick)}>
       <ContinentCard>{card}</ContinentCard>
     </ClickableBox>
   );

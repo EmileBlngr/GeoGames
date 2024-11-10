@@ -26,13 +26,17 @@ const pathNamesMap: { [key: string]: string } = {
   'informations-generales': 'Informations générales'
 };
 
+const capitalizeFirstLetter = (string: string) => {
+  return string.charAt(0).toUpperCase() + string.slice(1);
+};
+
 const formatPath = (path: string) => {
   const segments: string[] = path.split('/').filter(Boolean);
   let formattedPath: string;
   if (!segments.length) formattedPath = 'Accueil';
   else {
     formattedPath = segments
-      .map(segment => pathNamesMap[segment] || segment)
+      .map(segment => pathNamesMap[segment] || capitalizeFirstLetter(segment))
       .join(' > ');
   }
   formattedPath += ' > ';
