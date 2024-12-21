@@ -12,6 +12,8 @@ import {
   Typography
 } from '@mui/material';
 import SecondaryButton from '../button/SecondaryButton';
+import { emptyBadge, filledBadge } from '../../assets/_export';
+import DetailedProgressBar from '../bars/DetailedProgressBar';
 
 interface ICardCountryProps {
   idCountry: string;
@@ -26,6 +28,7 @@ interface ICardCountryProps {
 //#region Styled components
 const CountryTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   flex: 4,
+  paddingLeft: 10,
   color: theme.palette.text.secondary,
   overflow: 'hidden',
   display: '-webkit-box',
@@ -37,7 +40,7 @@ const CountryTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
 
 const CardSubtitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: theme.palette.text.secondary,
-  fontSize: '0.8rem',
+  fontSize: '1rem',
   overflow: 'hidden',
   display: '-webkit-box',
   WebkitBoxOrient: 'vertical',
@@ -45,14 +48,16 @@ const CardSubtitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   lineClamp: 1
 }));
 
-const CardCountryContent = styled(CardContent)(
-  ({ theme }: { theme: Theme }) => ({
-    backgroundImage: theme.palette.card.gradient,
+const CardCountryContent = styled(CardContent)<{ isCountryMastered: boolean }>(
+  ({ theme, isCountryMastered }) => ({
+    backgroundImage: !isCountryMastered ? theme.palette.card.gradient : 'none',
+    backgroundColor: isCountryMastered
+      ? theme.palette.success.main
+      : 'transparent',
     opacity: 0.9,
     width: '100%',
     height: '100%',
     padding: 10,
-
     display: 'flex',
     flexDirection: 'column'
   })
@@ -60,6 +65,7 @@ const CardCountryContent = styled(CardContent)(
 
 const CountryCard = styled(Card)(({ theme }: { theme: Theme }) => ({
   boxShadow: theme.shadows[3],
+  justifySelf: 'center',
   width: 300,
   height: 325,
   [theme.breakpoints.down('xs')]: {
@@ -70,8 +76,12 @@ const CountryCard = styled(Card)(({ theme }: { theme: Theme }) => ({
 
 const FlagIcon = styled('img')(() => ({
   objectFit: 'contain',
-  width: 30,
   maxHeight: 30
+}));
+
+const BadgeIcon = styled('img')(() => ({
+  objectFit: 'contain',
+  maxHeight: 40
 }));
 
 const CountryIcon = styled('img')(() => ({
@@ -93,12 +103,11 @@ const BoxIcon = styled(Box)(({ theme }: { theme: Theme }) => ({
   boxShadow: theme.shadows[1]
 }));
 
-const BoxFlagIcon = styled(Box)(() => ({
+const BoxSmallIcon = styled(Box)(() => ({
   flex: 1,
   display: 'flex',
   alignItems: 'center',
-  justifyContent: 'center',
-  height: 20
+  justifyContent: 'center'
 }));
 
 const BoxHeader = styled(Box)(() => ({
@@ -112,7 +121,8 @@ const BoxDetail = styled(Box)(() => ({
   flex: 2,
   display: 'flex',
   flexDirection: 'column',
-  justifyContent: 'center'
+  justifyContent: 'center',
+  alignItems: 'center'
 }));
 
 const CardCountryActions = styled(CardActions)(() => ({
@@ -143,15 +153,24 @@ const CardCountry = ({
   handleClick
 }: ICardCountryProps) => {
   const card = (
-    <CardCountryContent>
+    <CardCountryContent isCountryMastered={quizMastered === totalQuizzes}>
       <BoxHeader>
-        <BoxFlagIcon>
+        <BoxSmallIcon>
           <FlagIcon src={flag} alt="flag_icon" />
-        </BoxFlagIcon>
-
-        <LightTooltip disableFocusListener disableTouchListener title="France">
+        </BoxSmallIcon>
+        <LightTooltip
+          disableFocusListener
+          disableTouchListener
+          title={countryName}
+        >
           <CountryTitle variant="h1">{countryName}</CountryTitle>
         </LightTooltip>
+        <BoxSmallIcon>
+          <BadgeIcon
+            src={quizMastered === totalQuizzes ? filledBadge : emptyBadge}
+            alt="badge_icon"
+          />
+        </BoxSmallIcon>
       </BoxHeader>
       <BoxIcon>
         <CountryIcon src={picture} alt="country_icon" />
@@ -160,6 +179,9 @@ const CardCountry = ({
         <CardSubtitle variant="h3" sx={{ paddingBottom: 1 }}>
           {quizMastered}/{totalQuizzes} quiz réussis
         </CardSubtitle>
+        <DetailedProgressBar
+          progressValue={(quizMastered / totalQuizzes) * 100}
+        />
       </BoxDetail>
 
       <CardCountryActions>

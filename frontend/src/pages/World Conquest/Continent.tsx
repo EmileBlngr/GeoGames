@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box } from '@mui/material';
+import { Box, styled } from '@mui/material';
 import { useLocation, useNavigate } from 'react-router-dom';
 import CardContinent from '../../components/card/CardContinent';
 import { continentsSummary } from '../../utils/geography';
@@ -11,6 +11,15 @@ import { IContinentMapping } from '../../types/geography';
 import CardCountry from '../../components/card/CardCountry';
 import { QuizTypeEnum, QuizTagEnum } from '../../types/quiz';
 import { europeBanner, franceFlag } from '../../assets/_export';
+
+const BoxCountryList = styled(Box)(() => ({
+  display: 'flex',
+  flexDirection: 'row',
+  flexWrap: 'wrap',
+  gap: 30,
+  paddingBottom: 30,
+  justifyContent: 'center'
+}));
 
 const Continent = () => {
   const location = useLocation();
@@ -39,7 +48,24 @@ const Continent = () => {
             image: 'url/to/image',
             quizType: QuizTypeEnum.Classic,
             quizTag: QuizTagEnum.Geography,
-            playerBestScore: 80,
+            playerBestScore: 100,
+            targetScore: 100
+          }
+        ]
+      },
+      {
+        idCountry: 'ALL',
+        countryName: 'Allemagne',
+        picture: europeBanner,
+        flag: franceFlag,
+        quizzes: [
+          {
+            idQuiz: 'quiz1',
+            title: 'Capitals of France',
+            image: 'url/to/image',
+            quizType: QuizTypeEnum.Classic,
+            quizTag: QuizTagEnum.Geography,
+            playerBestScore: 10,
             targetScore: 100
           }
         ]
@@ -85,22 +111,24 @@ const Continent = () => {
         picture={selectedContinentMapping.picture}
         layerColor={selectedContinentMapping.layerColor}
       />
-      {continent.countries.map(country => {
-        return (
-          <CardCountry
-            key={country.idCountry}
-            idCountry={country.idCountry}
-            countryName={country.countryName}
-            quizMastered={getMasteredQuizzesNumber(country.quizzes)}
-            totalQuizzes={getTotalQuizzesNumber(country.quizzes)}
-            picture={country.picture}
-            flag={country.flag}
-            handleClick={() =>
-              handleCountryclick(country.countryName.toLowerCase())
-            }
-          />
-        );
-      })}
+      <BoxCountryList>
+        {continent.countries.map(country => {
+          return (
+            <CardCountry
+              key={country.idCountry}
+              idCountry={country.idCountry}
+              countryName={country.countryName}
+              quizMastered={getMasteredQuizzesNumber(country.quizzes)}
+              totalQuizzes={getTotalQuizzesNumber(country.quizzes)}
+              picture={country.picture}
+              flag={country.flag}
+              handleClick={() =>
+                handleCountryclick(country.countryName.toLowerCase())
+              }
+            />
+          );
+        })}
+      </BoxCountryList>
     </Box>
   );
 };
