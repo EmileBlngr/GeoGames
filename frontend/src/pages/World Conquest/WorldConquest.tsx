@@ -6,6 +6,7 @@ import { continentsSummary } from '../../utils/geography';
 import { IContinentMapping } from '../../types/geography';
 import { QuizTagEnum, QuizTypeEnum } from '../../types/quiz';
 import { IWorldConquest } from '../../types/worldConquest';
+import { europeBanner, franceFlag } from '../../assets/_export';
 
 const PageTitle = styled(Typography)(() => ({
   paddingBottom: 25,
@@ -22,6 +23,8 @@ const worldConquest: IWorldConquest = {
         {
           idCountry: 'FR',
           countryName: 'France',
+          picture: europeBanner,
+          flag: franceFlag,
           quizzes: [
             {
               idQuiz: 'quiz1',

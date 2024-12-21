@@ -7,13 +7,15 @@ export interface IQuizWorldConquestSummary {
   quizType: QuizTypeEnum;
   quizTag: QuizTagEnum;
   playerBestScore?: number;
-  targetScore?: number;
+  targetScore: number;
 }
 
 export interface ICountryConquest {
   idCountry: string;
   countryName: string;
   quizzes: IQuizWorldConquestSummary[];
+  picture: string;
+  flag: string;
 }
 
 export interface IContinentConquest {

@@ -12,7 +12,6 @@ import {
   Typography
 } from '@mui/material';
 import SecondaryButton from '../button/SecondaryButton';
-import { earthIcon } from '../../assets/_export';
 
 interface ICardCountryProps {
   idCountry: string;
@@ -20,19 +19,20 @@ interface ICardCountryProps {
   quizMastered: number;
   totalQuizzes: number;
   picture: string;
+  flag: string;
   handleClick?: () => void;
 }
 
 //#region Styled components
 const CountryTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
+  flex: 4,
   color: theme.palette.text.secondary,
-  fontSize: '1rem',
-  paddingTop: 10,
   overflow: 'hidden',
   display: '-webkit-box',
   WebkitBoxOrient: 'vertical',
   WebkitLineClamp: 2,
-  lineClamp: 2
+  lineClamp: 2,
+  letterSpacing: 1
 }));
 
 const CardSubtitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
@@ -60,7 +60,7 @@ const CardCountryContent = styled(CardContent)(
 
 const CountryCard = styled(Card)(({ theme }: { theme: Theme }) => ({
   boxShadow: theme.shadows[3],
-  width: 225,
+  width: 300,
   height: 325,
   [theme.breakpoints.down('xs')]: {
     width: 300,
@@ -68,10 +68,17 @@ const CountryCard = styled(Card)(({ theme }: { theme: Theme }) => ({
   }
 }));
 
+const FlagIcon = styled('img')(() => ({
+  objectFit: 'contain',
+  width: 30,
+  maxHeight: 30
+}));
+
 const CountryIcon = styled('img')(() => ({
   width: '100%',
-  height: '95%',
-  objectFit: 'contain'
+  height: '100%',
+  borderRadius: 20,
+  objectFit: 'cover'
 }));
 
 const BoxIcon = styled(Box)(({ theme }: { theme: Theme }) => ({
@@ -79,11 +86,26 @@ const BoxIcon = styled(Box)(({ theme }: { theme: Theme }) => ({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  maxHeight: 100,
+  height: 120,
   width: '100%',
   borderRadius: 20,
   backgroundColor: theme.palette.background.default,
   boxShadow: theme.shadows[1]
+}));
+
+const BoxFlagIcon = styled(Box)(() => ({
+  flex: 1,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  height: 20
+}));
+
+const BoxHeader = styled(Box)(() => ({
+  flex: 1,
+  display: 'flex',
+  flexDirection: 'row',
+  alignItems: 'center'
 }));
 
 const BoxDetail = styled(Box)(() => ({
@@ -117,21 +139,26 @@ const CardCountry = ({
   quizMastered,
   totalQuizzes,
   picture,
+  flag,
   handleClick
 }: ICardCountryProps) => {
   const card = (
     <CardCountryContent>
+      <BoxHeader>
+        <BoxFlagIcon>
+          <FlagIcon src={flag} alt="flag_icon" />
+        </BoxFlagIcon>
+
+        <LightTooltip disableFocusListener disableTouchListener title="France">
+          <CountryTitle variant="h1">{countryName}</CountryTitle>
+        </LightTooltip>
+      </BoxHeader>
       <BoxIcon>
-        <CountryIcon src={earthIcon} alt="country_icon" />
+        <CountryIcon src={picture} alt="country_icon" />
       </BoxIcon>
       <BoxDetail>
-        <LightTooltip disableFocusListener disableTouchListener title="France">
-          <CountryTitle variant="h3">France</CountryTitle>
-        </LightTooltip>
-      </BoxDetail>
-      <BoxDetail>
         <CardSubtitle variant="h3" sx={{ paddingBottom: 1 }}>
-          6/6 quiz réussis
+          {quizMastered}/{totalQuizzes} quiz réussis
         </CardSubtitle>
       </BoxDetail>
 
