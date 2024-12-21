@@ -1,15 +1,11 @@
 import React from 'react';
-import { Box, styled, Typography } from '@mui/material';
-import { useLocation } from 'react-router-dom';
+import { Box, styled } from '@mui/material';
+import { useLocation, useNavigate } from 'react-router-dom';
 import CardContinent from '../../components/card/CardContinent';
 import { continentsAbstract } from '../../utils/geography';
 import { IContinentConquest } from '../../types/worldConquest';
 import { IContinentMapping } from '../../types/geography';
-
-const PageTitle = styled(Typography)(() => ({
-  paddingBottom: 25,
-  paddingTop: 60
-}));
+import CardCountry from '../../components/card/CardCountry';
 
 const Continent = () => {
   const location = useLocation();
@@ -18,6 +14,18 @@ const Continent = () => {
     continentsAbstract.find(continent => {
       return continent.continentName === selectedContinent.continentName;
     }) || continentsAbstract[0];
+
+  const navigate = useNavigate();
+
+  const handleCountryclick = (navigation: string) => {
+    navigate(
+      `/conquete-du-monde${selectedContinentMapping.navigation}${navigation}`,
+      {
+        state: selectedContinent.countries.find
+      }
+    );
+  };
+
   return (
     <Box sx={{ paddingBottom: 10 }}>
       <CardContinent
@@ -27,6 +35,14 @@ const Continent = () => {
         totalCountries={selectedContinentMapping.totalCountries}
         picture={selectedContinentMapping.picture}
         layerColor={selectedContinentMapping.layerColor}
+      />
+      <CardCountry
+        idCountry=""
+        countryName=""
+        quizMastered={0}
+        totalQuizzes={0}
+        picture=""
+        handleClick={() => handleCountryclick('france')}
       />
     </Box>
   );

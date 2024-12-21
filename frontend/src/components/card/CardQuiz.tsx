@@ -32,7 +32,7 @@ const QuizTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   overflow: 'hidden',
   display: '-webkit-box',
   WebkitBoxOrient: 'vertical',
-  WebkitLineClamp: 2, // Limite à 2 lignes
+  WebkitLineClamp: 2,
   lineClamp: 2
 }));
 
