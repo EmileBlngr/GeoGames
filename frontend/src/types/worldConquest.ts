@@ -1,6 +1,6 @@
 import { QuizTagEnum, QuizTypeEnum } from './quiz';
 
-export interface IQuizWorldConquestAbstract {
+export interface IQuizWorldConquestSummary {
   idQuiz: string;
   title: string;
   image: string;
@@ -13,7 +13,7 @@ export interface IQuizWorldConquestAbstract {
 export interface ICountryConquest {
   idCountry: string;
   countryName: string;
-  quizzes: IQuizWorldConquestAbstract[];
+  quizzes: IQuizWorldConquestSummary[];
 }
 
 export interface IContinentConquest {

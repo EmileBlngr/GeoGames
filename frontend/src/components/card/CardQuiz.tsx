@@ -14,13 +14,13 @@ import {
 import { useNavigate } from 'react-router-dom';
 import SecondaryButton from '../button/SecondaryButton';
 import { earthIcon } from '../../assets/_export';
-import { IQuizAbstract, QuizLabelActionEnum } from '../../types/quiz';
+import { IQuizSummary, QuizLabelActionEnum } from '../../types/quiz';
 import TagChip from '../label/TagChip';
 import QuizTypeChip from '../label/QuizTypeChip';
 import RankPercentageLabel from '../label/RankPercentageLabel';
 
 interface ICardQuizProps {
-  quiz: IQuizAbstract;
+  quiz: IQuizSummary;
   actionName: QuizLabelActionEnum;
 }
 

@@ -2,7 +2,7 @@ import React from 'react';
 import { Box, styled } from '@mui/material';
 import { useLocation, useNavigate } from 'react-router-dom';
 import CardContinent from '../../components/card/CardContinent';
-import { continentsAbstract } from '../../utils/geography';
+import { continentsSummary } from '../../utils/geography';
 import { IContinentConquest } from '../../types/worldConquest';
 import { IContinentMapping } from '../../types/geography';
 import CardCountry from '../../components/card/CardCountry';
@@ -11,9 +11,9 @@ const Continent = () => {
   const location = useLocation();
   const selectedContinent = location.state as IContinentConquest;
   const selectedContinentMapping: IContinentMapping =
-    continentsAbstract.find(continent => {
+    continentsSummary.find(continent => {
       return continent.continentName === selectedContinent.continentName;
-    }) || continentsAbstract[0];
+    }) || continentsSummary[0];
 
   const navigate = useNavigate();
 

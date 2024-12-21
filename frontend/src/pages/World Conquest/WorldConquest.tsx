@@ -2,7 +2,7 @@ import React from 'react';
 import { Box, styled, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import CardContinent from '../../components/card/CardContinent';
-import { continentsAbstract } from '../../utils/geography';
+import { continentsSummary } from '../../utils/geography';
 import { IContinentMapping } from '../../types/geography';
 import { QuizTagEnum, QuizTypeEnum } from '../../types/quiz';
 import { IWorldConquest } from '../../types/worldConquest';
@@ -53,7 +53,7 @@ const WorldConquest = () => {
       <PageTitle variant="h1" sx={{ paddingTop: 0 }}>
         Conquête du monde
       </PageTitle>
-      {continentsAbstract.map((continent: IContinentMapping) => {
+      {continentsSummary.map((continent: IContinentMapping) => {
         return (
           <CardContinent
             key={continent.continentName}

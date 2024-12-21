@@ -1,10 +1,10 @@
 import React, { JSX } from 'react';
 import { Box, styled } from '@mui/material';
-import { IQuizAbstract, QuizLabelActionEnum } from '../types/quiz';
+import { IQuizSummary, QuizLabelActionEnum } from '../types/quiz';
 import CardQuiz from './card/CardQuiz';
 
 interface IQuizListProps {
-  quizs: IQuizAbstract[];
+  quizs: IQuizSummary[];
   limit?: number;
   actionName: QuizLabelActionEnum;
   additionalCards?: JSX.Element[];

@@ -21,7 +21,7 @@ import {
   oceaniaPurple
 } from '../theme';
 
-export const continentsAbstract: IContinentMapping[] = [
+export const continentsSummary: IContinentMapping[] = [
   {
     continentName: 'Europe',
     totalCountries: europeCountriesNumber,
