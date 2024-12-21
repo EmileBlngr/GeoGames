@@ -1,11 +1,15 @@
 import React from 'react';
 import { Box, styled } from '@mui/material';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { darkgray, grey, navIndicatorHeight } from '../theme';
+import BackArrowButton from '../components/button/BackArrowButton';
 
 const NavigationBox = styled(Box)(() => ({
+  display: 'flex',
+  justifyContent: 'space-between',
+  alignItems: 'center',
   paddingBlock: navIndicatorHeight / 2,
-  paddingLeft: '2%',
+  paddingInline: '2%',
   alignContent: 'center',
   borderBottom: '1px solid',
   borderColor: grey
@@ -45,10 +49,16 @@ const formatPath = (path: string) => {
 
 const NavIndicator = () => {
   const currentLocation = useLocation();
+  const navigate = useNavigate();
+
+  const handleBackClick = () => {
+    navigate(-1);
+  };
 
   return (
     <NavigationBox>
       <NavigationPath>{formatPath(currentLocation.pathname)}</NavigationPath>
+      <BackArrowButton onClick={handleBackClick} />
     </NavigationBox>
   );
 };

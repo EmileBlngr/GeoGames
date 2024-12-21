@@ -75,9 +75,9 @@ const Continent = () => {
 
   const handleCountryclick = (navigation: string) => {
     navigate(
-      `/conquete-du-monde${selectedContinentMapping.navigation}${navigation}`,
+      `/conquete-du-monde${selectedContinentMapping.navigation}/${navigation}`,
       {
-        state: selectedContinent.countries.find
+        state: navigation
       }
     );
   };
@@ -116,7 +116,6 @@ const Continent = () => {
           return (
             <CardCountry
               key={country.idCountry}
-              idCountry={country.idCountry}
               countryName={country.countryName}
               quizMastered={getMasteredQuizzesNumber(country.quizzes)}
               totalQuizzes={getTotalQuizzesNumber(country.quizzes)}

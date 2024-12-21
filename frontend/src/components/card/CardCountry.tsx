@@ -16,7 +16,6 @@ import { emptyBadge, filledBadge } from '../../assets/_export';
 import DetailedProgressBar from '../bars/DetailedProgressBar';
 
 interface ICardCountryProps {
-  idCountry: string;
   countryName: string;
   quizMastered: number;
   totalQuizzes: number;
@@ -144,7 +143,6 @@ const LightTooltip = styled(({ className, ...props }: TooltipProps) => (
 //#endregion
 
 const CardCountry = ({
-  idCountry,
   countryName,
   quizMastered,
   totalQuizzes,

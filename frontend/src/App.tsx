@@ -16,6 +16,7 @@ import MyQuizzes from './pages/MyQuizzes';
 import WorldConquest from './pages/World Conquest/WorldConquest';
 import GlobalSnackbar from './snackBar/GlobalSnackBar';
 import Continent from './pages/World Conquest/Continent';
+import Country from './pages/World Conquest/Country';
 
 const AppContainer = styled('div')(() => ({
   height: '100%'
@@ -122,6 +123,14 @@ function App() {
               element={
                 <Screen>
                   <Continent />
+                </Screen>
+              }
+            />
+            <Route
+              path="/conquete-du-monde/:continent/:country"
+              element={
+                <Screen>
+                  <Country />
                 </Screen>
               }
             />
