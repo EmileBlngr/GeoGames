@@ -47,20 +47,20 @@ const CardSubtitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   lineClamp: 1
 }));
 
-const CardCountryContent = styled(CardContent)<{ isCountryMastered: boolean }>(
-  ({ theme, isCountryMastered }) => ({
-    backgroundImage: !isCountryMastered ? theme.palette.card.gradient : 'none',
-    backgroundColor: isCountryMastered
-      ? theme.palette.success.main
-      : 'transparent',
-    opacity: 0.9,
-    width: '100%',
-    height: '100%',
-    padding: 10,
-    display: 'flex',
-    flexDirection: 'column'
-  })
-);
+const CardCountryContent = styled(CardContent, {
+  shouldForwardProp: prop => prop !== 'isCountryMastered'
+})<{ isCountryMastered: boolean }>(({ theme, isCountryMastered }) => ({
+  backgroundImage: !isCountryMastered ? theme.palette.card.gradient : 'none',
+  backgroundColor: isCountryMastered
+    ? theme.palette.success.main
+    : 'transparent',
+  opacity: 0.9,
+  width: '100%',
+  height: '100%',
+  padding: 10,
+  display: 'flex',
+  flexDirection: 'column'
+}));
 
 const CountryCard = styled(Card)(({ theme }: { theme: Theme }) => ({
   boxShadow: theme.shadows[3],

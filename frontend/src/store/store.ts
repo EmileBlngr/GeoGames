@@ -1,10 +1,12 @@
 import { configureStore } from '@reduxjs/toolkit';
 import quizReducer from './slices/quizSlice';
+import worldConquestReducer from './slices/worldConquestSlice';
 import notificationReducer from './slices/notificationSlice';
 
 const store = configureStore({
   reducer: {
     quizzes: quizReducer,
+    worldConquest: worldConquestReducer,
     notification: notificationReducer
   },
   middleware: getDefaultMiddleware => getDefaultMiddleware()

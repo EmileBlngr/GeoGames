@@ -1,16 +1,19 @@
-import React from 'react';
-import { Box, styled } from '@mui/material';
+import React, { useEffect } from 'react';
+import { Box, LinearProgress, styled } from '@mui/material';
 import { useLocation, useNavigate } from 'react-router-dom';
-import CardContinent from '../../components/card/CardContinent';
-import { continentsSummary } from '../../utils/geography';
-import {
-  IContinentConquest,
-  IQuizWorldConquestSummary
-} from '../../types/worldConquest';
-import { IContinentMapping } from '../../types/geography';
+import { useDispatch, useSelector } from 'react-redux';
+import CardContinent from '../../components/banner/BannerContinent';
+import { continentBase } from '../../utils/worldConquest';
+import { IContinentDetailedMapping } from '../../types/worldConquest';
 import CardCountry from '../../components/card/CardCountry';
-import { QuizTypeEnum, QuizTagEnum } from '../../types/quiz';
-import { europeBanner, franceFlag } from '../../assets/_export';
+import { AppDispatch } from '../../store/store';
+import {
+  fetchContinent,
+  worldConquest
+} from '../../store/slices/worldConquestSlice';
+import { enrichContinentMapping } from './worldConquestHelper';
+import { backgroundGeoGames } from '../../assets/_export';
+import { blue } from '../../theme';
 
 const BoxCountryList = styled(Box)(() => ({
   display: 'flex',
@@ -23,110 +26,99 @@ const BoxCountryList = styled(Box)(() => ({
 
 const Continent = () => {
   const location = useLocation();
-  const selectedContinent = location.state as IContinentConquest;
-  const selectedContinentMapping: IContinentMapping =
-    continentsSummary.find(continent => {
-      return continent.continentName === selectedContinent.continentName;
-    }) || continentsSummary[0];
+  const continentName = location.pathname.split('/').pop() || '';
 
   const navigate = useNavigate();
+  const dispatch: AppDispatch = useDispatch();
 
-  const continent: IContinentConquest = {
-    idContinent: '1',
-    continentName: 'Europe',
-    countriesMastered: 5,
-    countries: [
-      {
-        idCountry: 'FR',
-        countryName: 'France',
-        picture: europeBanner,
-        flag: franceFlag,
-        quizzes: [
-          {
-            idQuiz: 'quiz1',
-            title: 'Capitals of France',
-            image: 'url/to/image',
-            quizType: QuizTypeEnum.Classic,
-            quizTag: QuizTagEnum.Geography,
-            playerBestScore: 100,
-            targetScore: 100
-          }
-        ]
-      },
-      {
-        idCountry: 'ALL',
-        countryName: 'Allemagne',
-        picture: europeBanner,
-        flag: franceFlag,
-        quizzes: [
-          {
-            idQuiz: 'quiz1',
-            title: 'Capitals of France',
-            image: 'url/to/image',
-            quizType: QuizTypeEnum.Classic,
-            quizTag: QuizTagEnum.Geography,
-            playerBestScore: 10,
-            targetScore: 100
-          }
-        ]
-      }
-    ]
-  };
-
-  const handleCountryclick = (navigation: string) => {
-    navigate(
-      `/conquete-du-monde${selectedContinentMapping.navigation}/${navigation}`,
-      {
-        state: navigation
-      }
+  useEffect(() => {
+    dispatch(
+      fetchContinent({
+        idUser: 'tempId',
+        continentName: continentName
+      })
     );
+  }, [dispatch]);
+
+  const { continent } = useSelector(worldConquest);
+  const selectedContinentMapping = continentBase.find(
+    c => c.continentName.toLowerCase() === continentName
+  );
+
+  const enrichedContinent: IContinentDetailedMapping | null =
+    selectedContinentMapping && continent
+      ? enrichContinentMapping(selectedContinentMapping, continent)
+      : null;
+  const handleCountryclick = (navigation: string) => {
+    navigate(`/conquete-du-monde/${continentName}/${navigation}`);
   };
-
-  const getMasteredQuizzesNumber = (quizzes: IQuizWorldConquestSummary[]) => {
-    if (!quizzes || quizzes.length === 0) return 0;
-
-    return quizzes.reduce((count, quiz) => {
-      if (
-        quiz.playerBestScore !== undefined &&
-        quiz.playerBestScore >= quiz.targetScore
-      ) {
-        return count + 1;
-      }
-      return count;
-    }, 0);
-  };
-
-  const getTotalQuizzesNumber = (quizzes: IQuizWorldConquestSummary[]) => {
-    if (!quizzes || quizzes.length === 0) return 0;
-    return quizzes.length;
-  };
-
   return (
     <Box sx={{ paddingBottom: 10 }}>
+      {!enrichedContinent && (
+        <Box paddingBlock={2}>
+          <LinearProgress />
+        </Box>
+      )}
+
       <CardContinent
-        key={selectedContinentMapping.continentName}
-        continentName={selectedContinentMapping.continentName}
-        countriesMastered={18}
-        totalCountries={selectedContinentMapping.totalCountries}
-        picture={selectedContinentMapping.picture}
-        layerColor={selectedContinentMapping.layerColor}
+        key={
+          enrichedContinent?.continentName ??
+          selectedContinentMapping?.continentName
+        }
+        continentName={
+          enrichedContinent?.continentName ||
+          selectedContinentMapping?.continentName ||
+          continentName
+        }
+        countriesMastered={enrichedContinent?.countriesMastered ?? 0}
+        totalCountries={
+          enrichedContinent?.totalCountries ||
+          selectedContinentMapping?.totalCountries ||
+          0
+        }
+        picture={
+          enrichedContinent?.picture ||
+          selectedContinentMapping?.picture ||
+          backgroundGeoGames
+        }
+        layerColor={
+          enrichedContinent?.layerColor ||
+          selectedContinentMapping?.layerColor ||
+          blue
+        }
       />
       <BoxCountryList>
-        {continent.countries.map(country => {
-          return (
-            <CardCountry
-              key={country.idCountry}
-              countryName={country.countryName}
-              quizMastered={getMasteredQuizzesNumber(country.quizzes)}
-              totalQuizzes={getTotalQuizzesNumber(country.quizzes)}
-              picture={country.picture}
-              flag={country.flag}
-              handleClick={() =>
-                handleCountryclick(country.countryName.toLowerCase())
-              }
-            />
-          );
-        })}
+        {enrichedContinent
+          ? enrichedContinent?.countries.map(country => {
+              return (
+                <CardCountry
+                  key={country.idCountry}
+                  countryName={country.countryName}
+                  quizMastered={country.quizzesMastered}
+                  totalQuizzes={country.totalQuizzes}
+                  picture={country.picture}
+                  flag={country.flag}
+                  handleClick={() =>
+                    handleCountryclick(country.countryName.toLowerCase())
+                  }
+                />
+              );
+            })
+          : selectedContinentMapping?.countries.map(country => {
+              return (
+                <CardCountry
+                  key={country.idCountry}
+                  countryName={country.countryName}
+                  quizMastered={country.quizzesMastered}
+                  totalQuizzes={country.totalQuizzes}
+                  picture={country.picture}
+                  flag={country.flag}
+                  handleClick={() =>
+                    handleCountryclick(country.countryName.toLowerCase())
+                  }
+                />
+              );
+            })}
       </BoxCountryList>
     </Box>
   );

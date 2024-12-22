@@ -1,24 +1,39 @@
 import React from 'react';
-import { useParams, useLocation } from 'react-router-dom';
+import { Box } from '@mui/material';
+import BannerCountry from '../../components/banner/BannerCountry';
+// import CardQuiz from '../../components/card/CardQuiz';
+// import { useParams, useLocation } from 'react-router-dom';
+
+// const BoxQuizList = styled(Box)(() => ({
+//   display: 'flex',
+//   flexDirection: 'row',
+//   flexWrap: 'wrap',
+//   gap: 30,
+//   paddingBottom: 30,
+//   justifyContent: 'center'
+// }));
 
 const Country = () => {
-  const { continent, country } = useParams();
-  const location = useLocation();
+  //   const { continent, country } = useParams();
+  //   const location = useLocation();
 
-  const countryData = location.state?.country;
+  //   const countryName = location.state?.country;
 
   return (
-    <div>
-      <h1>Page du Pays</h1>
-      <p>Continent : {continent}</p>
-      <p>Pays : {country}</p>
-      {countryData && (
-        <div>
-          <h2>Détails du Pays</h2>
-          <pre>{JSON.stringify(countryData, null, 2)}</pre>
-        </div>
-      )}
-    </div>
+    <Box sx={{ paddingBottom: 10 }}>
+      <BannerCountry
+        countryName=""
+        quizzesMastered={0}
+        totalQuizzes={0}
+        picture=""
+        layerColor=""
+      />
+      {/* <BoxQuizList>
+        {quizzes.map(quiz => {
+          return <CardQuiz />;
+        })}
+      </BoxQuizList> */}
+    </Box>
   );
 };
 

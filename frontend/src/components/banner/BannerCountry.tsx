@@ -118,25 +118,25 @@ const ContinentCard = styled(Card)(({ theme }: { theme: Theme }) => ({
   marginBottom: 35
 }));
 
-interface IContinentProps {
-  continentName: string;
-  countriesMastered: number;
-  totalCountries: number;
+interface ICountryProps {
+  countryName: string;
+  quizzesMastered: number;
+  totalQuizzes: number;
   picture: string;
   layerColor: string;
   handleClick?: () => void;
 }
 
-const CardContinent = ({
-  continentName,
-  countriesMastered,
-  totalCountries,
+const BannerCountry = ({
+  countryName,
+  quizzesMastered,
+  totalQuizzes,
   picture,
   layerColor,
   handleClick
-}: IContinentProps) => {
+}: ICountryProps) => {
   const progressionPercentage = () => {
-    return parseFloat(((countriesMastered * 100) / totalCountries).toFixed(1));
+    return parseFloat(((quizzesMastered * 100) / totalQuizzes).toFixed(1));
   };
 
   const card = (
@@ -145,16 +145,12 @@ const CardContinent = ({
       sx={{ '&::after': { backgroundColor: layerColor } }}
     >
       <CardTopSection>
-        <ContinentTitle variant="h1">{continentName}</ContinentTitle>
+        <ContinentTitle variant="h1">{countryName}</ContinentTitle>
       </CardTopSection>
       <CardBottomSection>
         <CardProgressionSection>
           <ContinentSubtitle variant="h2">
-            Vous maitrisez {countriesMastered.toString()}/
-            {totalCountries.toString()} pays
-          </ContinentSubtitle>
-          <ContinentSubtitle>
-            {progressionPercentage().toString()}% du continent
+            Vous maitrisez {progressionPercentage().toString()}% du pays
           </ContinentSubtitle>
           <ProgressBar progressValue={progressionPercentage()} />
         </CardProgressionSection>
@@ -168,4 +164,4 @@ const CardContinent = ({
     </ClickableBox>
   );
 };
-export default CardContinent;
+export default BannerCountry;
