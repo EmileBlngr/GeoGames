@@ -12,11 +12,7 @@ import TuneIcon from '@mui/icons-material/Tune';
 import { useDispatch, useSelector } from 'react-redux';
 import { useForm } from 'react-hook-form';
 import QuizList from '../components/QuizList';
-import {
-  IFiltersQuiz,
-  IQuizAbstract,
-  QuizLabelActionEnum
-} from '../types/quiz';
+import { IFiltersQuiz, IQuizSummary, QuizLabelActionEnum } from '../types/quiz';
 import {
   fetchMostPopularQuizzes,
   fetchNewQuizzes,
@@ -67,7 +63,7 @@ const MyQuizzes = () => {
   const [page, setPage] = useState<number>(0);
   const [pageSize, setPageSize] = useState<number>(20);
   const [quizzesAmount, setQuizzesAmount] = useState(0);
-  const [quizzesFiltered, setQuizzesFiltered] = useState<IQuizAbstract[]>([]);
+  const [quizzesFiltered, setQuizzesFiltered] = useState<IQuizSummary[]>([]);
 
   useEffect(() => {
     dispatch(fetchMostPopularQuizzes({ idUser, limit: 8 }));

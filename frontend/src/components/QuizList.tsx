@@ -1,10 +1,10 @@
 import React, { JSX } from 'react';
 import { Box, styled } from '@mui/material';
-import { IQuizAbstract, QuizLabelActionEnum } from '../types/quiz';
+import { IQuizSummary, QuizLabelActionEnum } from '../types/quiz';
 import CardQuiz from './card/CardQuiz';
 
 interface IQuizListProps {
-  quizs: IQuizAbstract[];
+  quizs: IQuizSummary[];
   limit?: number;
   actionName: QuizLabelActionEnum;
   additionalCards?: JSX.Element[];
@@ -31,7 +31,12 @@ const QuizList = ({
     <BoxQuizList>
       {displayedQuizzes.map(quiz => {
         return (
-          <CardQuiz quiz={quiz} key={quiz.idQuiz} actionName={actionName} />
+          <CardQuiz
+            key={quiz.idQuiz}
+            quizWorldConquest={undefined}
+            quiz={quiz}
+            actionName={actionName}
+          />
         );
       })}
       {additionalCards}
