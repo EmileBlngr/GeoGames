@@ -136,6 +136,7 @@ const BannerCountry = ({
   handleClick
 }: ICountryProps) => {
   const progressionPercentage = () => {
+    if (!quizzesMastered && !totalQuizzes) return 0;
     return parseFloat(((quizzesMastered * 100) / totalQuizzes).toFixed(1));
   };
 

@@ -4,30 +4,39 @@ import { API_GEOGAMES_URL, AppDispatch, RootState } from '../store';
 import { showNotification } from './notificationSlice';
 import {
   IContinentConquest,
-  IContinentSummaryConquest
+  IContinentSummaryConquest,
+  ICountryConquest
 } from '../../types/worldConquest';
 
 interface WorldConquestState {
   continents: IContinentSummaryConquest[];
   continent: IContinentConquest | null;
+  country: ICountryConquest | null;
+
   loadingContinents: boolean;
   loadingContinent: boolean;
+  loadingCountry: boolean;
+
   error: string | null;
 }
 
 interface FetchArgs {
   idUser: string;
 }
-
 interface FetchContinentArgs extends FetchArgs {
   continentName: string;
+}
+interface FetchCountryArgs extends FetchArgs {
+  countryName: string;
 }
 
 const initialState: WorldConquestState = {
   continents: [],
   continent: null,
+  country: null,
   loadingContinents: false,
   loadingContinent: false,
+  loadingCountry: false,
   error: null
 };
 //#region fetch methods
@@ -76,10 +85,34 @@ export const fetchContinent = createAsyncThunk<
     }
   }
 );
+
+// Country Detailed
+export const fetchCountry = createAsyncThunk<
+  ICountryConquest,
+  FetchCountryArgs,
+  { dispatch: AppDispatch }
+>(
+  'worldConquest/fetchCountry',
+  async ({ idUser, countryName }, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axios.get(
+        `${API_GEOGAMES_URL}/world-conquest/country`,
+        {
+          params: { idUser, countryName }
+        }
+      );
+      console.log(response.data.country);
+      return response.data.country;
+    } catch (error: any) {
+      dispatch(showNotification('Erreur lors du chargement du pays.'));
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
 //#endregion
 //#region createSlice
 const worldConquestSlice = createSlice({
-  name: 'quizzes',
+  name: 'worldConquest',
   initialState,
   reducers: {},
   extraReducers: builder => {
@@ -108,6 +141,19 @@ const worldConquestSlice = createSlice({
       })
       .addCase(fetchContinent.rejected, (state, action) => {
         state.loadingContinent = false;
+        state.error = action.payload as string;
+      })
+      // Country Detailed
+      .addCase(fetchCountry.pending, state => {
+        state.loadingCountry = true;
+        state.error = null;
+      })
+      .addCase(fetchCountry.fulfilled, (state, action) => {
+        state.loadingCountry = false;
+        state.country = action.payload;
+      })
+      .addCase(fetchCountry.rejected, (state, action) => {
+        state.loadingCountry = false;
         state.error = action.payload as string;
       });
   }

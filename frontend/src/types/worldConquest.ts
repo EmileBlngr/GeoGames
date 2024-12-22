@@ -13,9 +13,9 @@ export interface IQuizWorldConquestSummary {
 export interface ICountryConquest {
   idCountry: number;
   countryName: string;
+  quizzesMastered: number;
+  totalQuizzes: number;
   quizzes: IQuizWorldConquestSummary[];
-  picture: string;
-  flag: string;
 }
 
 export interface ICountrySummaryConquest {
@@ -44,6 +44,15 @@ export interface IWorldConquest {
 
 //#region mapping types
 
+export type IQuizSummaryMapping = {
+  idQuiz: number;
+  countryName: string;
+  quizzesMastered: number;
+  totalQuizzes: number;
+  picture: string;
+  flag: string;
+};
+
 export type ICountrySummaryMapping = {
   idCountry: number;
   countryName: string;
@@ -51,6 +60,16 @@ export type ICountrySummaryMapping = {
   totalQuizzes: number;
   picture: string;
   flag: string;
+};
+
+export type ICountryDetailedMapping = {
+  idCountry: number;
+  countryName: string;
+  quizzesMastered: number;
+  totalQuizzes: number;
+  picture: string;
+  flag: string;
+  quizzes: IQuizSummaryMapping[];
 };
 
 export type IContinentMapping = {

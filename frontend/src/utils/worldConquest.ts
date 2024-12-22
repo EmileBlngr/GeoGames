@@ -1,6 +1,10 @@
 import {
   africaBanner,
+  algerieBanner,
+  algerieFlag,
   americaBanner,
+  angolaBanner,
+  angolaFlag,
   asiaBanner,
   europeBanner,
   franceFlag,
@@ -69,7 +73,7 @@ export const continentsSummary: IContinentMapping[] = [
   }
 ];
 
-export const continentBase: IContinentDetailedMapping[] = [
+export const continentsBase: IContinentDetailedMapping[] = [
   {
     idContinent: 1,
     continentName: 'Afrique',
@@ -83,16 +87,16 @@ export const continentBase: IContinentDetailedMapping[] = [
         countryName: 'Algérie',
         quizzesMastered: 0,
         totalQuizzes: 0,
-        picture: africaBanner,
-        flag: franceFlag
+        picture: algerieBanner,
+        flag: algerieFlag
       },
       {
         idCountry: 2,
         countryName: 'Angola',
         quizzesMastered: 0,
         totalQuizzes: 0,
-        picture: africaBanner,
-        flag: franceFlag
+        picture: angolaBanner,
+        flag: angolaFlag
       }
     ]
   },

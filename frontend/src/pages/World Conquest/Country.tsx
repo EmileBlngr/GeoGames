@@ -1,38 +1,77 @@
-import React from 'react';
-import { Box } from '@mui/material';
+import React, { useEffect } from 'react';
+import { Box, LinearProgress, styled } from '@mui/material';
+import { useDispatch, useSelector } from 'react-redux';
+import { useLocation } from 'react-router-dom';
 import BannerCountry from '../../components/banner/BannerCountry';
+import {
+  fetchCountry,
+  worldConquest
+} from '../../store/slices/worldConquestSlice';
+import { AppDispatch } from '../../store/store';
+import { continentsBase } from '../../utils/worldConquest';
+import { backgroundGeoGames } from '../../assets/_export';
+import { blue } from '../../theme';
 // import CardQuiz from '../../components/card/CardQuiz';
 // import { useParams, useLocation } from 'react-router-dom';
 
-// const BoxQuizList = styled(Box)(() => ({
-//   display: 'flex',
-//   flexDirection: 'row',
-//   flexWrap: 'wrap',
-//   gap: 30,
-//   paddingBottom: 30,
-//   justifyContent: 'center'
-// }));
+const BoxQuizList = styled(Box)(() => ({
+  display: 'flex',
+  flexDirection: 'row',
+  flexWrap: 'wrap',
+  gap: 30,
+  paddingBottom: 30,
+  justifyContent: 'center'
+}));
 
 const Country = () => {
-  //   const { continent, country } = useParams();
-  //   const location = useLocation();
+  const location = useLocation();
 
-  //   const countryName = location.state?.country;
+  const segments = location.pathname.split('/');
+  const continentName = decodeURIComponent(segments[segments.length - 2] || '');
+  const countryName = decodeURIComponent(segments[segments.length - 1] || '');
+  const dispatch: AppDispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(
+      fetchCountry({
+        idUser: 'tempId',
+        countryName: countryName
+      })
+    );
+  }, [dispatch]);
+
+  const { country } = useSelector(worldConquest);
+
+  const countryBase = continentsBase
+    .find(c => c.continentName.toLowerCase() === continentName.toLowerCase())
+    ?.countries.find(
+      c => c.countryName.toLowerCase() === countryName.toLowerCase()
+    );
+  const continentBase = continentsBase.find(
+    c => c.continentName.toLowerCase() === continentName
+  );
 
   return (
     <Box sx={{ paddingBottom: 10 }}>
+      {!country && (
+        <Box paddingBlock={2}>
+          <LinearProgress />
+        </Box>
+      )}
       <BannerCountry
-        countryName=""
-        quizzesMastered={0}
-        totalQuizzes={0}
-        picture=""
-        layerColor=""
+        countryName={
+          country?.countryName || countryBase?.countryName || countryName
+        }
+        quizzesMastered={country?.quizzesMastered || 0}
+        totalQuizzes={country?.totalQuizzes || 0}
+        picture={countryBase?.picture || backgroundGeoGames}
+        layerColor={continentBase?.layerColor || blue}
       />
-      {/* <BoxQuizList>
-        {quizzes.map(quiz => {
+      <BoxQuizList>
+        {/* {quizzes.map(quiz => {
           return <CardQuiz />;
-        })}
-      </BoxQuizList> */}
+        })} */}
+      </BoxQuizList>
     </Box>
   );
 };

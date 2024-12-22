@@ -178,7 +178,9 @@ const CardCountry = ({
           {quizMastered}/{totalQuizzes} quiz réussis
         </CardSubtitle>
         <DetailedProgressBar
-          progressValue={(quizMastered / totalQuizzes) * 100}
+          progressValue={parseFloat(
+            ((quizMastered / totalQuizzes) * 100).toFixed(1)
+          )}
         />
       </BoxDetail>
 

@@ -3,7 +3,7 @@ import { Box, LinearProgress, styled } from '@mui/material';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import CardContinent from '../../components/banner/BannerContinent';
-import { continentBase } from '../../utils/worldConquest';
+import { continentsBase } from '../../utils/worldConquest';
 import { IContinentDetailedMapping } from '../../types/worldConquest';
 import CardCountry from '../../components/card/CardCountry';
 import { AppDispatch } from '../../store/store';
@@ -42,7 +42,7 @@ const Continent = () => {
   }, [dispatch]);
 
   const { continent } = useSelector(worldConquest);
-  const selectedContinentMapping = continentBase.find(
+  const selectedContinentMapping = continentsBase.find(
     c => c.continentName.toLowerCase() === continentName
   );
 
