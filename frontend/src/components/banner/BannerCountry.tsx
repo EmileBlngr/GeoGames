@@ -12,14 +12,14 @@ import ProgressBar from '../bars/ProgressBar';
 const ContinentTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: theme.palette.text.secondary,
   letterSpacing: 2,
-  flex: 1,
+  flex: 9,
   WebkitTextStrokeWidth: 0.5,
   WebkitTextStrokeColor: 'black',
   [theme.breakpoints.up('lg')]: {
     fontSize: '1.75rem'
   },
   [theme.breakpoints.down('xs')]: {
-    fontSize: '1.4rem'
+    fontSize: '1.3rem'
   }
 }));
 
@@ -30,6 +30,9 @@ const ContinentSubtitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   flex: 1,
   paddingBlock: 0,
   fontWeight: 900,
+  [theme.breakpoints.up('lg')]: {
+    fontSize: '1.4rem'
+  },
   [theme.breakpoints.down('xs')]: {
     fontSize: '1.1rem'
   }
@@ -78,10 +81,23 @@ const ContinentCardContent = styled(CardContent)<{
   }
 }));
 
+const BoxSmallIcon = styled(Box)(() => ({
+  flex: 1,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center'
+}));
+
+const FlagIcon = styled('img')(() => ({
+  objectFit: 'contain',
+  maxHeight: 80
+}));
+
 const CardTopSection = styled(Box)(() => ({
   flex: 1,
   display: 'flex',
-  flexDirection: 'row'
+  flexDirection: 'row',
+  alignItems: 'center'
 }));
 
 const ClickableBox = styled(Box, {
@@ -120,19 +136,23 @@ const ContinentCard = styled(Card)(({ theme }: { theme: Theme }) => ({
 
 interface ICountryProps {
   countryName: string;
+  continentName: string;
   quizzesMastered: number;
   totalQuizzes: number;
   picture: string;
   layerColor: string;
+  flag?: string;
   handleClick?: () => void;
 }
 
 const BannerCountry = ({
   countryName,
+  continentName,
   quizzesMastered,
   totalQuizzes,
   picture,
   layerColor,
+  flag,
   handleClick
 }: ICountryProps) => {
   const progressionPercentage = () => {
@@ -146,7 +166,14 @@ const BannerCountry = ({
       sx={{ '&::after': { backgroundColor: layerColor } }}
     >
       <CardTopSection>
-        <ContinentTitle variant="h1">{countryName}</ContinentTitle>
+        {!!flag && (
+          <BoxSmallIcon>
+            <FlagIcon src={flag} alt="flag_icon" />
+          </BoxSmallIcon>
+        )}
+        <ContinentTitle variant="h1">
+          {countryName.toUpperCase()} ({continentName.toUpperCase()})
+        </ContinentTitle>
       </CardTopSection>
       <CardBottomSection>
         <CardProgressionSection>

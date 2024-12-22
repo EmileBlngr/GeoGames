@@ -62,10 +62,12 @@ const Country = () => {
         countryName={
           country?.countryName || countryBase?.countryName || countryName
         }
+        continentName={continentName}
         quizzesMastered={country?.quizzesMastered || 0}
         totalQuizzes={country?.totalQuizzes || 0}
         picture={countryBase?.picture || backgroundGeoGames}
         layerColor={continentBase?.layerColor || blue}
+        flag={countryBase?.flag}
       />
       <BoxQuizList>
         {country &&
