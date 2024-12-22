@@ -26,8 +26,9 @@ const BoxCountryList = styled(Box)(() => ({
 
 const Continent = () => {
   const location = useLocation();
-  const continentName = location.pathname.split('/').pop() || '';
-
+  const continentName = decodeURIComponent(
+    location.pathname.split('/').pop() || ''
+  );
   const navigate = useNavigate();
   const dispatch: AppDispatch = useDispatch();
 

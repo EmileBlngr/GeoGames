@@ -30,7 +30,7 @@ const initialState: WorldConquestState = {
   loadingContinent: false,
   error: null
 };
-
+//#region fetch methods
 // Continents Summary
 export const fetchContinentsSummary = createAsyncThunk<
   IContinentSummaryConquest[],
@@ -76,14 +76,15 @@ export const fetchContinent = createAsyncThunk<
     }
   }
 );
-
+//#endregion
+//#region createSlice
 const worldConquestSlice = createSlice({
   name: 'quizzes',
   initialState,
   reducers: {},
   extraReducers: builder => {
     builder
-      //All Quizzes matching filters
+      // Continents Summary
       .addCase(fetchContinentsSummary.pending, state => {
         state.loadingContinents = true;
         state.error = null;
@@ -96,7 +97,7 @@ const worldConquestSlice = createSlice({
         state.loadingContinents = false;
         state.error = action.payload as string;
       })
-      //All Quizzes matching filters
+      // Continent Detailed
       .addCase(fetchContinent.pending, state => {
         state.loadingContinent = true;
         state.error = null;
@@ -111,6 +112,6 @@ const worldConquestSlice = createSlice({
       });
   }
 });
-
+//#endregion
 export const worldConquest = (state: RootState) => state.worldConquest;
 export default worldConquestSlice.reducer;

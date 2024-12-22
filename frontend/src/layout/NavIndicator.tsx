@@ -39,10 +39,13 @@ const formatPath = (path: string) => {
   let formattedPath: string;
   if (!segments.length) formattedPath = 'Accueil';
   else {
-    formattedPath = segments
-      .map(segment => pathNamesMap[segment] || capitalizeFirstLetter(segment))
-      .join(' > ');
+    formattedPath = decodeURIComponent(
+      segments
+        .map(segment => pathNamesMap[segment] || capitalizeFirstLetter(segment))
+        .join(' > ')
+    );
   }
+
   formattedPath += ' > ';
   return formattedPath;
 };
