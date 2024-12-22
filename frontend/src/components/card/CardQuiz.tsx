@@ -13,14 +13,16 @@ import {
 } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import SecondaryButton from '../button/SecondaryButton';
-import { earthIcon } from '../../assets/_export';
+import { earthIcon, emptyBadge, filledBadge } from '../../assets/_export';
 import { IQuizSummary, QuizLabelActionEnum } from '../../types/quiz';
 import TagChip from '../label/TagChip';
 import QuizTypeChip from '../label/QuizTypeChip';
 import RankPercentageLabel from '../label/RankPercentageLabel';
+import { IQuizWorldConquestSummary } from '../../types/worldConquest';
 
 interface ICardQuizProps {
-  quiz: IQuizSummary;
+  quiz: IQuizSummary | undefined;
+  quizWorldConquest: IQuizWorldConquestSummary | undefined;
   actionName: QuizLabelActionEnum;
 }
 
@@ -46,16 +48,24 @@ const CardSubtitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   lineClamp: 1
 }));
 
-const CardQuizContent = styled(CardContent)(({ theme }: { theme: Theme }) => ({
-  backgroundImage: theme.palette.card.gradient,
-  opacity: 0.9,
-  width: '100%',
-  height: '100%',
-  padding: 10,
-
-  display: 'flex',
-  flexDirection: 'column'
-}));
+const CardQuizContent = styled(CardContent, {
+  shouldForwardProp: prop => prop !== 'isWorldConquestQuizFinished'
+})<{ isWorldConquestQuizFinished: boolean }>(
+  ({ theme, isWorldConquestQuizFinished }) => ({
+    backgroundImage: !isWorldConquestQuizFinished
+      ? theme.palette.card.gradient
+      : 'none',
+    backgroundColor: isWorldConquestQuizFinished
+      ? theme.palette.success.main
+      : 'transparent',
+    opacity: 0.9,
+    width: '100%',
+    height: '100%',
+    padding: 10,
+    display: 'flex',
+    flexDirection: 'column'
+  })
+);
 
 const QuizCard = styled(Card)(({ theme }: { theme: Theme }) => ({
   boxShadow: theme.shadows[3],
@@ -83,6 +93,18 @@ const BoxIcon = styled(Box)(({ theme }: { theme: Theme }) => ({
   borderRadius: 20,
   backgroundColor: theme.palette.background.default,
   boxShadow: theme.shadows[1]
+}));
+
+const BadgeIcon = styled('img')(() => ({
+  objectFit: 'contain',
+  maxHeight: 40
+}));
+
+const BoxSmallIcon = styled(Box)(() => ({
+  flex: 1,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'left'
 }));
 
 const BoxDetail = styled(Box)(() => ({
@@ -117,7 +139,7 @@ const LightTooltip = styled(({ className, ...props }: TooltipProps) => (
 }));
 //#endregion
 
-const CardQuiz = ({ quiz, actionName }: ICardQuizProps) => {
+const CardQuiz = ({ quiz, actionName, quizWorldConquest }: ICardQuizProps) => {
   const navigate = useNavigate();
   const handleQuizAction = () => {
     switch (actionName) {
@@ -134,11 +156,11 @@ const CardQuiz = ({ quiz, actionName }: ICardQuizProps) => {
   };
 
   const showRankSection = () => {
-    return !!quiz.playerRank && !!quiz.playersAmount;
+    return !!quiz?.playerRank && !!quiz.playersAmount;
   };
 
   const rankPercentage = () => {
-    if (quiz.playerRank && quiz.playersAmount) {
+    if (quiz?.playerRank && quiz.playersAmount) {
       const percentage = (quiz.playerRank * 100) / quiz.playersAmount;
       if (percentage < 5) return Number(percentage.toFixed(1));
       return Number(percentage.toFixed(0));
@@ -146,39 +168,85 @@ const CardQuiz = ({ quiz, actionName }: ICardQuizProps) => {
     return 100;
   };
 
+  const quizType = quiz?.quizType || quizWorldConquest?.quizType;
+  const quizTag = quiz?.quizTag || quizWorldConquest?.quizTag;
+
   const card = (
-    <CardQuizContent>
+    <CardQuizContent
+      isWorldConquestQuizFinished={
+        !!quizWorldConquest &&
+        (quizWorldConquest.playerBestScore || 0) > quizWorldConquest.targetScore
+      }
+    >
       <BoxIcon>
-        <QuizIcon src={quiz.image ? quiz.image : earthIcon} alt="quiz_icon" />
+        <QuizIcon
+          src={
+            quiz?.image
+              ? quiz.image
+              : quizWorldConquest?.image
+                ? quizWorldConquest?.image
+                : earthIcon
+          }
+          alt="quiz_icon"
+        />
       </BoxIcon>
       <BoxDetail>
         <LightTooltip
           disableFocusListener
           disableTouchListener
-          title={quiz.title}
+          title={quiz?.title || quizWorldConquest?.title}
         >
-          <QuizTitle variant="h3">{quiz.title}</QuizTitle>
+          <QuizTitle variant="h3">
+            {quiz?.title || quizWorldConquest?.title}
+          </QuizTitle>
         </LightTooltip>
-        <CardSubtitle variant="h3">Par {quiz.author}</CardSubtitle>
+        {!!quiz && <CardSubtitle variant="h3">Par {quiz.author}</CardSubtitle>}
       </BoxDetail>
       <ChipsBox>
-        <QuizTypeChip quizType={quiz.quizType} />
-        <TagChip tag={quiz.quizTag} />
+        {!!quizType && <QuizTypeChip quizType={quizType} />}
+        {!!quizTag && <TagChip tag={quizTag} />}
       </ChipsBox>
       <BoxDetail>
         {showRankSection() && (
           <>
             <CardSubtitle variant="h3" sx={{ paddingBottom: 1 }}>
-              Classement : #{quiz.playerRank}/{quiz.playersAmount}
+              Classement : #{quiz?.playerRank}/{quiz?.playersAmount}
             </CardSubtitle>
             <CardSubtitle variant="h3" sx={{ fontSize: '0.8rem' }}>
               <RankPercentageLabel percentage={rankPercentage()} />
             </CardSubtitle>
           </>
         )}
+        {!!quizWorldConquest && (
+          <>
+            <CardSubtitle variant="h3" sx={{ paddingBottom: 1 }}>
+              Meilleur score :{' '}
+              {quizWorldConquest.playerBestScore
+                ? quizWorldConquest.playerBestScore
+                : 0}
+            </CardSubtitle>
+            <CardSubtitle variant="h3" sx={{ paddingBottom: 1 }}>
+              Score à atteindre : {quizWorldConquest.targetScore}
+            </CardSubtitle>
+          </>
+        )}
       </BoxDetail>
 
       <CardQuizActions>
+        {!!quizWorldConquest && (
+          <BoxSmallIcon>
+            <BadgeIcon
+              src={
+                (quizWorldConquest.playerBestScore || 0) >
+                quizWorldConquest.targetScore
+                  ? filledBadge
+                  : emptyBadge
+              }
+              alt="badge_icon"
+            />
+          </BoxSmallIcon>
+        )}
+
         <SecondaryButton onClick={handleQuizAction} size="small">
           {actionName}
         </SecondaryButton>

@@ -11,8 +11,8 @@ import { AppDispatch } from '../../store/store';
 import { continentsBase } from '../../utils/worldConquest';
 import { backgroundGeoGames } from '../../assets/_export';
 import { blue } from '../../theme';
-// import CardQuiz from '../../components/card/CardQuiz';
-// import { useParams, useLocation } from 'react-router-dom';
+import CardQuiz from '../../components/card/CardQuiz';
+import { QuizLabelActionEnum } from '../../types/quiz';
 
 const BoxQuizList = styled(Box)(() => ({
   display: 'flex',
@@ -68,9 +68,17 @@ const Country = () => {
         layerColor={continentBase?.layerColor || blue}
       />
       <BoxQuizList>
-        {/* {quizzes.map(quiz => {
-          return <CardQuiz />;
-        })} */}
+        {country &&
+          country.quizzes.map(quiz => {
+            return (
+              <CardQuiz
+                key={quiz.idQuiz}
+                quizWorldConquest={quiz}
+                quiz={undefined}
+                actionName={QuizLabelActionEnum.Play}
+              />
+            );
+          })}
       </BoxQuizList>
     </Box>
   );

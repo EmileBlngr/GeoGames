@@ -101,7 +101,6 @@ export const fetchCountry = createAsyncThunk<
           params: { idUser, countryName }
         }
       );
-      console.log(response.data.country);
       return response.data.country;
     } catch (error: any) {
       dispatch(showNotification('Erreur lors du chargement du pays.'));

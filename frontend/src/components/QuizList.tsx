@@ -31,7 +31,12 @@ const QuizList = ({
     <BoxQuizList>
       {displayedQuizzes.map(quiz => {
         return (
-          <CardQuiz quiz={quiz} key={quiz.idQuiz} actionName={actionName} />
+          <CardQuiz
+            key={quiz.idQuiz}
+            quizWorldConquest={undefined}
+            quiz={quiz}
+            actionName={actionName}
+          />
         );
       })}
       {additionalCards}
