@@ -48,12 +48,18 @@ const BoxIcon = styled(Box)(({ theme }: { theme: Theme }) => ({
 const BoxTopThreeLine = styled(Box)(() => ({
   display: 'flex',
   alignItems: 'center',
-  paddingBottom: 10
+  paddingBlock: 10
+}));
+
+const BoxTop10Line = styled(Box)(() => ({
+  display: 'flex',
+  alignItems: 'center'
 }));
 
 const ScoreTopThree = styled(Typography)(() => ({
   marginLeft: 'auto',
-  pr: 5
+  paddingRight: 15,
+  fontWeight: 'bold'
 }));
 
 interface QuizDetailDialogProps extends DialogProps {
@@ -157,7 +163,34 @@ const QuizDetailDialog: React.FC<QuizDetailDialogProps> = ({
               </ScoreTopThree>
             </BoxTopThreeLine>
           </Box>
-          <Box flex={1}>t</Box>
+          <Divider flexItem orientation="vertical" />
+          <Box flex={1}>
+            {quizDetail?.quizGlobalRankInformations?.top10
+              .slice(3)
+              .map((player, index) => (
+                <BoxTop10Line key={player.playerId}>
+                  <Typography
+                    variant="body2"
+                    marginLeft="1rem"
+                    width="2rem"
+                    textAlign="center"
+                    fontWeight="bold"
+                  >
+                    #{index + 4}
+                  </Typography>
+                  <Typography variant="body2" flex={1} marginLeft="2rem">
+                    {player.username}
+                  </Typography>
+                  <Typography
+                    variant="body2"
+                    fontWeight="bold"
+                    marginLeft="auto"
+                  >
+                    {player.bestScore}
+                  </Typography>
+                </BoxTop10Line>
+              ))}
+          </Box>
         </Box>
       </Box>
     </GeoGamesDialog>
