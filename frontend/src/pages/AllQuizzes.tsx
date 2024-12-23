@@ -17,7 +17,7 @@ import {
   fetchMostPopularQuizzes,
   fetchNewQuizzes,
   fetchQuizzes,
-  selectQuizzes
+  quizzesStore
 } from '../store/slices/quizSlice';
 import { AppDispatch } from '../store/store';
 import ControlledTextField from '../components/forms/ControlledTextField';
@@ -51,9 +51,9 @@ const MyQuizzes = () => {
   const dispatch: AppDispatch = useDispatch();
   const idUser = '19a8c642-3156-4c4e-a244-5384e4a6df69';
   const { mostPopularQuizzes, loadingMostPopularQuizzes } =
-    useSelector(selectQuizzes);
-  const { newQuizzes, loadingNewQuizzes } = useSelector(selectQuizzes);
-  const { quizzes, loadingQuizzes, totalQuizzes } = useSelector(selectQuizzes);
+    useSelector(quizzesStore);
+  const { newQuizzes, loadingNewQuizzes } = useSelector(quizzesStore);
+  const { quizzes, loadingQuizzes, totalQuizzes } = useSelector(quizzesStore);
 
   const { control, watch } = useForm();
   const [isOpenFiltersModal, setOpenFiltersModal] = useState<boolean>(false);

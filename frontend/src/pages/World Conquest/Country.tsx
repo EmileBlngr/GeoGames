@@ -78,6 +78,7 @@ const Country = () => {
                 quizWorldConquest={quiz}
                 quiz={undefined}
                 actionName={QuizLabelActionEnum.Play}
+                handleQuizAction={() => null}
               />
             );
           })}

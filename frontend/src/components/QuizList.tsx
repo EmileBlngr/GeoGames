@@ -1,7 +1,11 @@
-import React, { JSX } from 'react';
+import React, { JSX, useState } from 'react';
 import { Box, styled } from '@mui/material';
+import { useDispatch, useSelector } from 'react-redux';
 import { IQuizSummary, QuizLabelActionEnum } from '../types/quiz';
 import CardQuiz from './card/CardQuiz';
+import QuizDetailDialog from './dialog/QuizDetailDialog';
+import { fetchQuizDetail, quizzesStore } from '../store/slices/quizSlice';
+import { AppDispatch } from '../store/store';
 
 interface IQuizListProps {
   quizs: IQuizSummary[];
@@ -26,9 +30,28 @@ const QuizList = ({
   additionalCards
 }: IQuizListProps) => {
   const displayedQuizzes = limit ? quizs.slice(0, limit) : quizs;
+  const { quizDetail } = useSelector(quizzesStore);
 
+  const [modalDetailQuizOpen, setModalDetailQuizOpen] =
+    useState<boolean>(false);
+  const dispatch: AppDispatch = useDispatch();
+
+  const handleModalOpen = (idQuiz: string) => {
+    dispatch(fetchQuizDetail({ idUser: 'testUserId', idQuiz: idQuiz }));
+    setModalDetailQuizOpen(true);
+  };
+
+  const handleModalClose = () => {
+    setModalDetailQuizOpen(false);
+  };
+  console.log(quizDetail);
   return (
     <BoxQuizList>
+      <QuizDetailDialog
+        onClose={handleModalClose}
+        open={modalDetailQuizOpen}
+        quizDetail={quizDetail}
+      />
       {displayedQuizzes.map(quiz => {
         return (
           <CardQuiz
@@ -36,6 +59,7 @@ const QuizList = ({
             quizWorldConquest={undefined}
             quiz={quiz}
             actionName={actionName}
+            handleQuizAction={handleModalOpen}
           />
         );
       })}

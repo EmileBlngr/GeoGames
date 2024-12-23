@@ -4,6 +4,7 @@ import {
   Card,
   CardActions,
   CardContent,
+  Skeleton,
   styled,
   Theme,
   Tooltip,
@@ -11,7 +12,6 @@ import {
   TooltipProps,
   Typography
 } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
 import SecondaryButton from '../button/SecondaryButton';
 import { earthIcon, emptyBadge, filledBadge } from '../../assets/_export';
 import { IQuizSummary, QuizLabelActionEnum } from '../../types/quiz';
@@ -24,6 +24,8 @@ interface ICardQuizProps {
   quiz: IQuizSummary | undefined;
   quizWorldConquest: IQuizWorldConquestSummary | undefined;
   actionName: QuizLabelActionEnum;
+  // eslint-disable-next-line no-unused-vars
+  handleQuizAction: (idQuiz: string) => void;
 }
 
 //#region Styled components
@@ -139,22 +141,12 @@ const LightTooltip = styled(({ className, ...props }: TooltipProps) => (
 }));
 //#endregion
 
-const CardQuiz = ({ quiz, actionName, quizWorldConquest }: ICardQuizProps) => {
-  const navigate = useNavigate();
-  const handleQuizAction = () => {
-    switch (actionName) {
-      case QuizLabelActionEnum.Play:
-        break;
-      case QuizLabelActionEnum.PlayAgain:
-        break;
-      case QuizLabelActionEnum.ShowDetail:
-        break;
-      default:
-        break;
-    }
-    navigate('/conquete-du-monde');
-  };
-
+const CardQuiz = ({
+  quiz,
+  actionName,
+  handleQuizAction,
+  quizWorldConquest
+}: ICardQuizProps) => {
   const showRankSection = () => {
     return !!quiz?.playerRank && !!quiz.playersAmount;
   };
@@ -249,10 +241,16 @@ const CardQuiz = ({ quiz, actionName, quizWorldConquest }: ICardQuizProps) => {
             />
           </BoxSmallIcon>
         )}
-
-        <SecondaryButton onClick={handleQuizAction} size="small">
-          {actionName}
-        </SecondaryButton>
+        {quiz ? (
+          <SecondaryButton
+            onClick={() => handleQuizAction(quiz.idQuiz)}
+            size="small"
+          >
+            {actionName}
+          </SecondaryButton>
+        ) : (
+          <Skeleton sx={{ width: '80%', height: '2.5rem', marginBottom: 0 }} />
+        )}
       </CardQuizActions>
     </CardQuizContent>
   );
