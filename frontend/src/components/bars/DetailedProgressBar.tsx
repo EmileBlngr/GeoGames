@@ -43,7 +43,9 @@ const DetailedProgressBar = ({ progressValue }: ProgressBarProps) => {
       }}
     >
       <BorderLinearProgress variant="determinate" value={progressValue} />
-      <PercentageText>{progressValue}%</PercentageText>
+      <PercentageText>
+        {!Number.isNaN(progressValue) ? progressValue : 0}%
+      </PercentageText>
     </Box>
   );
 };

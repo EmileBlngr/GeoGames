@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import React, { ReactNode, useEffect, useRef } from 'react';
 import { styled, Theme } from '@mui/material/styles';
 import { useLocation } from 'react-router-dom';
 import { Box } from '@mui/material';
@@ -60,15 +60,27 @@ const PageContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
 
 const Screen = ({ children }: IScreenProps) => {
   const currentLocation = useLocation();
+  const globalContentRef = useRef<HTMLDivElement | null>(null);
+  const onlyContentRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (globalContentRef.current) {
+      globalContentRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    if (onlyContentRef.current) {
+      onlyContentRef.current.scrollTop = 0;
+    }
+  }, [currentLocation.pathname]);
   return (
     <PageContainer>
       <BackgroundImage />
       <HeaderNavBar />
-      <GlobalContentBox>
+      <GlobalContentBox ref={globalContentRef}>
         {!pagesWithoutNavIndicator.includes(currentLocation.pathname) && (
           <NavIndicator />
         )}
-        <OnlyContentBox>{children}</OnlyContentBox>
+        <OnlyContentBox ref={onlyContentRef}>{children}</OnlyContentBox>
       </GlobalContentBox>
     </PageContainer>
   );

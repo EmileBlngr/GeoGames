@@ -220,13 +220,16 @@ const CardQuiz = ({ quiz, actionName, quizWorldConquest }: ICardQuizProps) => {
         {!!quizWorldConquest && (
           <>
             <CardSubtitle variant="h3" sx={{ paddingBottom: 1 }}>
-              Meilleur score :{' '}
-              {quizWorldConquest.playerBestScore
-                ? quizWorldConquest.playerBestScore
-                : 0}
+              Meilleur score :
+              <b>
+                {' '}
+                {quizWorldConquest.playerBestScore
+                  ? quizWorldConquest.playerBestScore
+                  : 0}
+              </b>
             </CardSubtitle>
             <CardSubtitle variant="h3" sx={{ paddingBottom: 1 }}>
-              Score à atteindre : {quizWorldConquest.targetScore}
+              Score à atteindre : <b>{quizWorldConquest.targetScore}</b>
             </CardSubtitle>
           </>
         )}

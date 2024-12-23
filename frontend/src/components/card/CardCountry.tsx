@@ -4,6 +4,7 @@ import {
   Card,
   CardActions,
   CardContent,
+  Skeleton,
   styled,
   Theme,
   Tooltip,
@@ -151,7 +152,9 @@ const CardCountry = ({
   handleClick
 }: ICardCountryProps) => {
   const card = (
-    <CardCountryContent isCountryMastered={quizMastered === totalQuizzes}>
+    <CardCountryContent
+      isCountryMastered={quizMastered === totalQuizzes && !!totalQuizzes}
+    >
       <BoxHeader>
         <BoxSmallIcon>
           <FlagIcon src={flag} alt="flag_icon" />
@@ -164,24 +167,44 @@ const CardCountry = ({
           <CountryTitle variant="h1">{countryName}</CountryTitle>
         </LightTooltip>
         <BoxSmallIcon>
-          <BadgeIcon
-            src={quizMastered === totalQuizzes ? filledBadge : emptyBadge}
-            alt="badge_icon"
-          />
+          {totalQuizzes ? (
+            <BadgeIcon
+              src={quizMastered === totalQuizzes ? filledBadge : emptyBadge}
+              alt="badge_icon"
+            />
+          ) : (
+            <Skeleton
+              sx={{ width: '80%', height: '2.5rem', marginBottom: 0 }}
+            />
+          )}
         </BoxSmallIcon>
       </BoxHeader>
       <BoxIcon>
         <CountryIcon src={picture} alt="country_icon" />
       </BoxIcon>
       <BoxDetail>
-        <CardSubtitle variant="h3" sx={{ paddingBottom: 1 }}>
-          {quizMastered}/{totalQuizzes} quiz réussis
-        </CardSubtitle>
-        <DetailedProgressBar
-          progressValue={parseFloat(
-            ((quizMastered / totalQuizzes) * 100).toFixed(1)
-          )}
-        />
+        {totalQuizzes ? (
+          <>
+            <CardSubtitle variant="h3" sx={{ paddingBottom: 1 }}>
+              {quizMastered}/{totalQuizzes} quiz réussis
+            </CardSubtitle>
+            <DetailedProgressBar
+              progressValue={parseFloat(
+                ((quizMastered / totalQuizzes) * 100).toFixed(1)
+              )}
+            />
+          </>
+        ) : (
+          <>
+            <Skeleton
+              sx={{ width: '75%', height: '1.5rem', marginBottom: 0 }}
+            />
+            <Box display="flex" flexDirection="row" width="100%">
+              <Skeleton sx={{ flex: 4, height: '2rem' }} />
+              <Skeleton sx={{ flex: 1, height: '2rem' }} />
+            </Box>
+          </>
+        )}
       </BoxDetail>
 
       <CardCountryActions>
