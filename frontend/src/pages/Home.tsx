@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Box, LinearProgress, styled, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
-import CardCDM from '../components/card/CardCDM';
+import CardWorldConquest from '../components/card/CardWorldConquest';
 import QuizList from '../components/QuizList';
 import { QuizLabelActionEnum } from '../types/quiz';
 import {
@@ -39,7 +39,7 @@ const Home = () => {
       <CategoryTitle variant="h1" sx={{ paddingTop: 0 }}>
         Campagne solo
       </CategoryTitle>
-      <CardCDM countriesMasteredNumber={180} />
+      <CardWorldConquest countriesMasteredNumber={180} />
       <CategoryTitle variant="h1">Récemment joués</CategoryTitle>
       {!recentlyPlayedQuizzes || loadingRecentlyPlayedQuizzes ? (
         <LinearProgress />

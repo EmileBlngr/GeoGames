@@ -1,15 +1,15 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 import { API_GEOGAMES_URL, AppDispatch, RootState } from '../store';
-import { IFiltersQuiz, IQuizAbstract } from '../../types/quiz';
+import { IFiltersQuiz, IQuizSummary } from '../../types/quiz';
 import { showNotification } from './notificationSlice';
 
 interface QuizState {
-  quizzes: IQuizAbstract[];
-  recentlyPlayedQuizzes: IQuizAbstract[];
-  mostPopularQuizzes: IQuizAbstract[];
-  myQuizzes: IQuizAbstract[];
-  newQuizzes: IQuizAbstract[];
+  quizzes: IQuizSummary[];
+  recentlyPlayedQuizzes: IQuizSummary[];
+  mostPopularQuizzes: IQuizSummary[];
+  myQuizzes: IQuizSummary[];
+  newQuizzes: IQuizSummary[];
   loadingQuizzes: boolean;
   loadingRecentlyPlayedQuizzes: boolean;
   loadingMostPopularQuizzes: boolean;
@@ -48,7 +48,7 @@ const initialState: QuizState = {
 
 //All Quizzes matching filters
 export const fetchQuizzes = createAsyncThunk<
-  { quizzes: IQuizAbstract[]; total: number },
+  { quizzes: IQuizSummary[]; total: number },
   FetchFilteredQuizzesArgs,
   { dispatch: AppDispatch }
 >(
@@ -75,7 +75,7 @@ export const fetchQuizzes = createAsyncThunk<
 
 //Recently Played Quizzes
 export const fetchRecentlyPlayedQuizzes = createAsyncThunk<
-  IQuizAbstract[],
+  IQuizSummary[],
   FetchNotFilteredQuizzesArgs,
   { dispatch: AppDispatch }
 >(
@@ -100,7 +100,7 @@ export const fetchRecentlyPlayedQuizzes = createAsyncThunk<
 
 //Most Popular Quizzes
 export const fetchMostPopularQuizzes = createAsyncThunk<
-  IQuizAbstract[],
+  IQuizSummary[],
   FetchNotFilteredQuizzesArgs,
   { dispatch: AppDispatch }
 >(
@@ -127,7 +127,7 @@ export const fetchMostPopularQuizzes = createAsyncThunk<
 
 //My Quizzes
 export const fetchMyQuizzes = createAsyncThunk<
-  IQuizAbstract[],
+  IQuizSummary[],
   FetchNotFilteredQuizzesArgs,
   { dispatch: AppDispatch }
 >(
@@ -150,7 +150,7 @@ export const fetchMyQuizzes = createAsyncThunk<
 
 //New Quizzes
 export const fetchNewQuizzes = createAsyncThunk<
-  IQuizAbstract[],
+  IQuizSummary[],
   FetchNotFilteredQuizzesArgs,
   { dispatch: AppDispatch }
 >(
