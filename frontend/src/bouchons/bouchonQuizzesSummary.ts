@@ -1,7 +1,7 @@
 // quizListBouchons.ts
-import { IQuizAbstract, QuizTagEnum, QuizTypeEnum } from '../types/quiz';
+import { IQuizSummary, QuizTagEnum, QuizTypeEnum } from '../types/quiz';
 
-export const bouchonQuizzesAbstract: IQuizAbstract[] = [
+export const bouchonQuizzesSummary: IQuizSummary[] = [
   {
     idQuiz: 'c9b1b1e0-9b0f-4bba-8f0c-6f6a7f0e8332',
     title: "Les capitales du monde entier de l'univers de la planète terre",
@@ -103,4 +103,4 @@ export const bouchonQuizzesAbstract: IQuizAbstract[] = [
     quizTag: QuizTagEnum.Other
   }
 ];
-export default bouchonQuizzesAbstract;
+export default bouchonQuizzesSummary;

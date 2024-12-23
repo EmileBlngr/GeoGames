@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import QuizList from '../components/QuizList';
-import { IQuizAbstract, QuizLabelActionEnum } from '../types/quiz';
+import { IQuizSummary, QuizLabelActionEnum } from '../types/quiz';
 import { fetchMyQuizzes, selectQuizzes } from '../store/slices/quizSlice';
 import { AppDispatch } from '../store/store';
 import PrimaryButton from '../components/button/PrimaryButton';
@@ -33,7 +33,7 @@ const MyQuizzes = () => {
   const { myQuizzes, loadingMyQuizzes } = useSelector(selectQuizzes);
   const { control, watch } = useForm();
   const searchValue = watch('my-quizzes-search');
-  const [quizzesFiltered, setQuizzesFiltered] = useState<IQuizAbstract[]>([]);
+  const [quizzesFiltered, setQuizzesFiltered] = useState<IQuizSummary[]>([]);
 
   useEffect(() => {
     if (myQuizzes) {

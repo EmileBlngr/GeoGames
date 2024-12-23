@@ -4,7 +4,7 @@ import {
 } from '../utils/filters';
 
 /* eslint-disable no-unused-vars */
-export interface IQuizAbstract {
+export interface IQuizSummary {
   idQuiz: string;
   title: string;
   image: string;
