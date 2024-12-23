@@ -4,7 +4,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import { IQuizSummary, QuizLabelActionEnum } from '../types/quiz';
 import CardQuiz from './card/CardQuiz';
 import QuizDetailDialog from './dialog/QuizDetailDialog';
-import { fetchQuizDetail, quizzesStore } from '../store/slices/quizSlice';
+import {
+  clearQuizDetail,
+  fetchQuizDetail,
+  quizzesStore
+} from '../store/slices/quizSlice';
 import { AppDispatch } from '../store/store';
 
 interface IQuizListProps {
@@ -43,6 +47,7 @@ const QuizList = ({
 
   const handleModalClose = () => {
     setModalDetailQuizOpen(false);
+    dispatch(clearQuizDetail());
   };
   return (
     <BoxQuizList>

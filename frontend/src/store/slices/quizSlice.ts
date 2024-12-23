@@ -208,7 +208,11 @@ export const fetchQuizDetail = createAsyncThunk<
 const quizSlice = createSlice({
   name: 'quizzes',
   initialState,
-  reducers: {},
+  reducers: {
+    clearQuizDetail(state) {
+      state.quizDetail = null;
+    }
+  },
   extraReducers: builder => {
     builder
 
@@ -299,5 +303,8 @@ const quizSlice = createSlice({
   }
 });
 //#endregion
+
+export const { clearQuizDetail } = quizSlice.actions;
+
 export const quizzesStore = (state: RootState) => state.quizzes;
 export default quizSlice.reducer;
