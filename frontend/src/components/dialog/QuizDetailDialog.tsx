@@ -14,6 +14,12 @@ import {
   secondBadge,
   thirdBadge
 } from '../../assets/_export';
+import {
+  earthIcon,
+  firstBadge,
+  secondBadge,
+  thirdBadge
+} from '../../assets/_export';
 import GeoGamesDialog from './GeoGamesDialog';
 import PrimaryButton from '../button/PrimaryButton';
 import { IQuizDetail } from '../../types/quiz';
@@ -22,7 +28,16 @@ const QuizIcon = styled('img')(() => ({
   height: '100%',
   width: '95%',
   borderRadius: 13,
+  height: '100%',
+  width: '95%',
+  borderRadius: 13,
   objectFit: 'contain'
+}));
+
+const BadgeIcon = styled('img')(() => ({
+  objectFit: 'contain',
+  maxHeight: 30,
+  paddingRight: 10
 }));
 
 const BadgeIcon = styled('img')(() => ({
@@ -98,6 +113,7 @@ const QuizDetailDialog: React.FC<QuizDetailDialogProps> = ({
       }}
     >
       <Box display="flex" pb={2}>
+      <Box display="flex" pb={2}>
         <Box>
           <BoxIcon>
             <QuizIcon
@@ -110,12 +126,15 @@ const QuizDetailDialog: React.FC<QuizDetailDialogProps> = ({
           <Typography variant="h1">{quizDetail?.title}</Typography>
           <Typography variant="h3">par {quizDetail?.author}</Typography>
           <Typography variant="body2" mt={2}>
+          <Typography variant="body2" mt={2}>
             Quiz <b>{quizDetail?.quizType}</b> -{' '}
             <b>{quizDetail?.totalQuestions}</b> questions
           </Typography>
           <Typography variant="body2">
+          <Typography variant="body2">
             Tag : <b>{quizDetail?.quizTag}</b>
           </Typography>
+          <Typography variant="body2">
           <Typography variant="body2">
             Joué <b>{quizDetail?.quizGlobalRankInformations.totalPlays} </b>
             fois - Score moyen :{' '}
