@@ -8,15 +8,27 @@ import {
   Typography,
   useTheme
 } from '@mui/material';
-import { earthIcon } from '../../assets/_export';
+import {
+  earthIcon,
+  firstBadge,
+  secondBadge,
+  thirdBadge
+} from '../../assets/_export';
 import GeoGamesDialog from './GeoGamesDialog';
 import PrimaryButton from '../button/PrimaryButton';
 import { IQuizDetail } from '../../types/quiz';
 
 const QuizIcon = styled('img')(() => ({
-  height: '75%',
-  width: '75%',
+  height: '100%',
+  width: '95%',
+  borderRadius: 13,
   objectFit: 'contain'
+}));
+
+const BadgeIcon = styled('img')(() => ({
+  objectFit: 'contain',
+  maxHeight: 30,
+  paddingRight: 10
 }));
 
 const BoxIcon = styled(Box)(({ theme }: { theme: Theme }) => ({
@@ -31,6 +43,17 @@ const BoxIcon = styled(Box)(({ theme }: { theme: Theme }) => ({
   borderRadius: 20,
   backgroundColor: theme.palette.background.default,
   boxShadow: theme.shadows[1]
+}));
+
+const BoxTopThreeLine = styled(Box)(() => ({
+  display: 'flex',
+  alignItems: 'center',
+  paddingBottom: 10
+}));
+
+const ScoreTopThree = styled(Typography)(() => ({
+  marginLeft: 'auto',
+  pr: 5
 }));
 
 interface QuizDetailDialogProps extends DialogProps {
@@ -68,7 +91,7 @@ const QuizDetailDialog: React.FC<QuizDetailDialogProps> = ({
         }
       }}
     >
-      <Box display="flex">
+      <Box display="flex" pb={2}>
         <Box>
           <BoxIcon>
             <QuizIcon
@@ -80,23 +103,63 @@ const QuizDetailDialog: React.FC<QuizDetailDialogProps> = ({
         <Box pl={3}>
           <Typography variant="h1">{quizDetail?.title}</Typography>
           <Typography variant="h3">par {quizDetail?.author}</Typography>
-          <Typography mt={2}>
+          <Typography variant="body2" mt={2}>
             Quiz <b>{quizDetail?.quizType}</b> -{' '}
             <b>{quizDetail?.totalQuestions}</b> questions
           </Typography>
-          <Typography>
+          <Typography variant="body2">
             Tag : <b>{quizDetail?.quizTag}</b>
           </Typography>
-          <Typography>
+          <Typography variant="body2">
             Joué <b>{quizDetail?.quizGlobalRankInformations.totalPlays} </b>
             fois - Score moyen :{' '}
             <b>{quizDetail?.quizGlobalRankInformations.averageScore}</b>
           </Typography>
         </Box>
       </Box>
-
       <Divider />
-      <Box bgcolor="blue">Classement</Box>
+
+      <Box pt={2}>
+        <Typography variant="h1" mb={2}>
+          Classement
+        </Typography>
+        <Box display="flex">
+          <Box flex={1}>
+            <BoxTopThreeLine>
+              <BadgeIcon src={firstBadge} alt="first_badge_icon" />
+              <Typography variant="body1">
+                <b>
+                  {quizDetail?.quizGlobalRankInformations.top10[0].username}
+                </b>
+              </Typography>
+              <ScoreTopThree variant="body1">
+                <b>
+                  {quizDetail?.quizGlobalRankInformations.top10[0].bestScore}
+                </b>
+              </ScoreTopThree>
+            </BoxTopThreeLine>
+            <BoxTopThreeLine>
+              <BadgeIcon src={secondBadge} alt="second_badge_icon" />
+              <Typography variant="body2">
+                {quizDetail?.quizGlobalRankInformations.top10[1].username}
+              </Typography>
+              <ScoreTopThree variant="body2">
+                {quizDetail?.quizGlobalRankInformations.top10[1].bestScore}
+              </ScoreTopThree>
+            </BoxTopThreeLine>
+            <BoxTopThreeLine>
+              <BadgeIcon src={thirdBadge} alt="third_badge_icon" />
+              <Typography variant="body2">
+                {quizDetail?.quizGlobalRankInformations.top10[2].username}
+              </Typography>
+              <ScoreTopThree variant="body2">
+                {quizDetail?.quizGlobalRankInformations.top10[2].bestScore}
+              </ScoreTopThree>
+            </BoxTopThreeLine>
+          </Box>
+          <Box flex={1}>t</Box>
+        </Box>
+      </Box>
     </GeoGamesDialog>
   );
 };

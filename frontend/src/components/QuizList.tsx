@@ -44,7 +44,6 @@ const QuizList = ({
   const handleModalClose = () => {
     setModalDetailQuizOpen(false);
   };
-  console.log(quizDetail);
   return (
     <BoxQuizList>
       <QuizDetailDialog
