@@ -33,7 +33,6 @@ const PercentageText = styled(Typography)(({ theme }: { theme: Theme }) => ({
 }));
 
 const DetailedProgressBar = ({ progressValue }: ProgressBarProps) => {
-  console.log(progressValue);
   return (
     <Box
       sx={{
