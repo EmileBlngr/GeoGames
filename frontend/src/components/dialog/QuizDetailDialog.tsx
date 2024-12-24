@@ -9,6 +9,7 @@ import {
   Typography,
   useTheme
 } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
 import {
   earthIcon,
   firstBadge,
@@ -210,9 +211,15 @@ const QuizDetailDialog: React.FC<QuizDetailDialogProps> = ({
   ...dialogProps
 }) => {
   const theme = useTheme();
+  const navigate = useNavigate();
   const idPlayer = 'cddfa0b1-28e3-4bbe-8000-a799468c2712';
   const quizType = quizDetail?.quizType;
   const quizTag = quizDetail?.quizTag;
+
+  const handleStartQuizClick = (navigation?: string) => {
+    if (!navigation) return;
+    navigate(`/deroulement-quiz/${navigation}`);
+  };
 
   return (
     <GeoGamesDialog
@@ -231,7 +238,7 @@ const QuizDetailDialog: React.FC<QuizDetailDialogProps> = ({
           <PrimaryButton
             size="large"
             fullWidth
-            onClick={() => null}
+            onClick={() => handleStartQuizClick(quizDetail?.idQuiz)}
             disabled={!quizDetail}
           >
             <Typography variant="button">Démarrer le quiz</Typography>

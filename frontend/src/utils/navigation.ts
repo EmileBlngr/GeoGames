@@ -1,0 +1,9 @@
+export const shouldExcludeNavIndicator = (path: string) => {
+  return (
+    path === '/' ||
+    path === '/mes-quiz' ||
+    path === '/tous-les-quiz' ||
+    path === '/conquete-du-monde' ||
+    path.startsWith('/deroulement-quiz')
+  );
+};

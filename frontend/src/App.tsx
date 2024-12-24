@@ -17,6 +17,7 @@ import WorldConquest from './pages/World Conquest/WorldConquest';
 import GlobalSnackbar from './snackBar/GlobalSnackBar';
 import Continent from './pages/World Conquest/Continent';
 import Country from './pages/World Conquest/Country';
+import QuizFlow from './pages/Quiz Flow/QuizFlow';
 
 const AppContainer = styled('div')(() => ({
   height: '100%'
@@ -156,6 +157,14 @@ function App() {
               element={
                 <Screen>
                   <AllQuizzes />
+                </Screen>
+              }
+            />
+            <Route
+              path="/deroulement-quiz/:idQuiz"
+              element={
+                <Screen>
+                  <QuizFlow />
                 </Screen>
               }
             />

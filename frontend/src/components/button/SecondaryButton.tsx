@@ -1,10 +1,9 @@
 import React from 'react';
-import { Button } from '@mui/material';
+import { Button, ButtonProps } from '@mui/material';
 import { styled } from '@mui/material/styles';
-import { darkBlue, grey } from '../../theme';
+import { darkBlue, disabledGrey, grey } from '../../theme';
 
-interface PrimaryButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface SecondaryButtonProps extends ButtonProps {
   children: React.ReactNode;
   size: 'small' | 'medium' | 'large';
   fullWidth?: boolean;
@@ -38,6 +37,11 @@ const StyledButton = styled(Button)<{ size: 'small' | 'medium' | 'large' }>(({
     },
     '&:hover': {
       backgroundColor: grey
+    },
+    '&.Mui-disabled': {
+      backgroundImage: 'none',
+      backgroundColor: disabledGrey,
+      boxShadow: 'none'
     }
   };
 });
@@ -46,10 +50,16 @@ const SecondaryButton = ({
   children,
   size = 'medium',
   fullWidth,
-  onClick
-}: PrimaryButtonProps) => {
+  onClick,
+  ...buttonProps
+}: SecondaryButtonProps) => {
   return (
-    <StyledButton size={size} fullWidth={fullWidth} onClick={onClick}>
+    <StyledButton
+      size={size}
+      fullWidth={fullWidth}
+      onClick={onClick}
+      {...buttonProps}
+    >
       {children}
     </StyledButton>
   );
