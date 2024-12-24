@@ -71,11 +71,12 @@ function App() {
 
   useEffect(() => {
     const getRouteName = (path: string) => {
+      if (path.startsWith('/conquete-du-monde')) {
+        return 'Conquête du monde | GeoGames';
+      }
       switch (path) {
         case '/':
           return 'Accueil | GeoGames';
-        case '/conquete-du-monde':
-          return 'Conquête du monde | GeoGames';
         case '/mes-quiz':
           return 'Mes quiz | GeoGames';
         case '/tous-les-quiz':
