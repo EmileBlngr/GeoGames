@@ -19,11 +19,13 @@ export interface IQuizDetail {
   idQuiz: string;
   title: string;
   image: string;
+  idAuthor: string;
   author: string;
   quizType: QuizTypeEnum;
   quizTag: QuizTagEnum;
   playerRank?: number;
   playersAmount?: number;
+  playerBestScore?: number;
   totalQuestions: number;
   quizGlobalRankInformations: IQuizGlobalRankInformations;
 }

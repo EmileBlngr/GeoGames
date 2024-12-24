@@ -18,6 +18,8 @@ import {
 import GeoGamesDialog from './GeoGamesDialog';
 import PrimaryButton from '../button/PrimaryButton';
 import { IQuizDetail } from '../../types/quiz';
+import TagChip from '../label/TagChip';
+import QuizTypeChip from '../label/QuizTypeChip';
 
 //#region styled
 const QuizIcon = styled('img')(() => ({
@@ -130,9 +132,21 @@ const QuizRanking: React.FC<{ quizDetail: IQuizDetail | null }> = ({
 }) => {
   return (
     <Box pt={2}>
-      <Typography variant="h1" mb={2}>
-        Classement
-      </Typography>
+      <Box mb={1}>
+        <Typography variant="h1">Classement</Typography>
+        {quizDetail?.playerBestScore && (
+          <>
+            <Typography variant="body2">
+              Mon classement : #<b>{quizDetail?.playerRank}</b>/
+              {quizDetail?.playersAmount}
+            </Typography>
+            <Typography variant="body2">
+              Mon meilleur score : <b>{quizDetail?.playerBestScore}</b> points
+            </Typography>
+          </>
+        )}
+      </Box>
+
       <BoxContainerTop10>
         {/* Top 3 */}
         <Box flex={1}>
@@ -196,13 +210,33 @@ const QuizDetailDialog: React.FC<QuizDetailDialogProps> = ({
   ...dialogProps
 }) => {
   const theme = useTheme();
+  const idPlayer = 'cddfa0b1-28e3-4bbe-8000-a799468c2712';
+  const quizType = quizDetail?.quizType;
+  const quizTag = quizDetail?.quizTag;
 
   return (
     <GeoGamesDialog
       actions={
-        <PrimaryButton size="large" fullWidth onClick={() => null}>
-          <Typography variant="button">Démarrer le quiz</Typography>
-        </PrimaryButton>
+        <Box width="100%" display="flex" flexDirection="column" gap={1}>
+          {idPlayer === quizDetail?.idAuthor && (
+            <PrimaryButton
+              size="large"
+              fullWidth
+              onClick={() => null}
+              disabled={!quizDetail}
+            >
+              <Typography variant="button">Modifier le quiz</Typography>
+            </PrimaryButton>
+          )}
+          <PrimaryButton
+            size="large"
+            fullWidth
+            onClick={() => null}
+            disabled={!quizDetail}
+          >
+            <Typography variant="button">Démarrer le quiz</Typography>
+          </PrimaryButton>
+        </Box>
       }
       onClose={onClose}
       open={dialogProps.open}
@@ -233,15 +267,21 @@ const QuizDetailDialog: React.FC<QuizDetailDialogProps> = ({
           <Box pl={3}>
             <Typography variant="h1">{quizDetail?.title}</Typography>
             <Typography variant="h3">par {quizDetail?.author}</Typography>
-            <Typography variant="body2" mt={2}>
-              Quiz <b>{quizDetail?.quizType}</b> -{' '}
-              <b>{quizDetail?.totalQuestions}</b> questions
-            </Typography>
+            <Box display="flex" alignItems="center">
+              <Typography variant="body2" component="span" mr="4px">
+                Type de quiz :
+              </Typography>
+              {!!quizType && <QuizTypeChip quizType={quizType} />}
+            </Box>
+            <Box display="flex" alignItems="center">
+              <Typography variant="body2" component="span" mr="4px">
+                Tag :
+              </Typography>
+              {!!quizTag && <TagChip tag={quizTag} />}
+            </Box>
             <Typography variant="body2">
-              Tag : <b>{quizDetail?.quizTag}</b>
-            </Typography>
-            <Typography variant="body2">
-              Joué <b>{quizDetail?.quizGlobalRankInformations.totalPlays} </b>
+              <b>{quizDetail?.totalQuestions}</b> questions - Joué{' '}
+              <b>{quizDetail?.quizGlobalRankInformations.totalPlays} </b>
               fois - Score moyen :{' '}
               <b>{quizDetail?.quizGlobalRankInformations.averageScore}</b>
             </Typography>
