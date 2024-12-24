@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 import { API_GEOGAMES_URL, AppDispatch, RootState } from '../store';
-import { IFiltersQuiz, IQuizSummary } from '../../types/quiz';
+import { IFiltersQuiz, IQuizDetail, IQuizSummary } from '../../types/quiz';
 import { showNotification } from './notificationSlice';
 
 interface QuizState {
@@ -10,25 +10,31 @@ interface QuizState {
   mostPopularQuizzes: IQuizSummary[];
   myQuizzes: IQuizSummary[];
   newQuizzes: IQuizSummary[];
+  quizDetail: IQuizDetail | null;
   loadingQuizzes: boolean;
   loadingRecentlyPlayedQuizzes: boolean;
   loadingMostPopularQuizzes: boolean;
   loadingMyQuizzes: boolean;
   loadingNewQuizzes: boolean;
+  loadingQuizDetail: boolean;
   totalQuizzes: number;
   error: string | null;
 }
 
-interface FetchNotFilteredQuizzesArgs {
+interface FetchArgs {
   idUser: string;
+}
+interface FetchNotFilteredQuizzesArgs extends FetchArgs {
   limit?: number;
 }
 
-interface FetchFilteredQuizzesArgs {
-  idUser: string;
+interface FetchFilteredQuizzesArgs extends FetchArgs {
   page: number;
   pageSize: number;
   filters: IFiltersQuiz;
+}
+interface FetchQuizDetailArgs extends FetchArgs {
+  idQuiz: string;
 }
 
 const initialState: QuizState = {
@@ -37,15 +43,17 @@ const initialState: QuizState = {
   mostPopularQuizzes: [],
   myQuizzes: [],
   newQuizzes: [],
+  quizDetail: null,
   loadingQuizzes: false,
   loadingRecentlyPlayedQuizzes: false,
   loadingMostPopularQuizzes: false,
   loadingMyQuizzes: false,
   loadingNewQuizzes: false,
+  loadingQuizDetail: false,
   totalQuizzes: 0,
   error: null
 };
-
+//#region fetch methods
 //All Quizzes matching filters
 export const fetchQuizzes = createAsyncThunk<
   { quizzes: IQuizSummary[]; total: number },
@@ -171,10 +179,40 @@ export const fetchNewQuizzes = createAsyncThunk<
   }
 );
 
+//One Quiz Detail
+export const fetchQuizDetail = createAsyncThunk<
+  IQuizDetail,
+  FetchQuizDetailArgs,
+  { dispatch: AppDispatch }
+>(
+  'quizzes/fetchQuizDetail',
+  async ({ idUser, idQuiz }, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axios.get(
+        `${API_GEOGAMES_URL}/quizzes/quiz-detail`,
+        {
+          params: { idUser, idQuiz }
+        }
+      );
+      return response.data.quizDetail;
+    } catch (error: any) {
+      dispatch(
+        showNotification('Erreur lors du chargement du détail du quiz.')
+      );
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+//#endregion
+//#region createSlice
 const quizSlice = createSlice({
   name: 'quizzes',
   initialState,
-  reducers: {},
+  reducers: {
+    clearQuizDetail(state) {
+      state.quizDetail = null;
+    }
+  },
   extraReducers: builder => {
     builder
 
@@ -247,9 +285,26 @@ const quizSlice = createSlice({
       .addCase(fetchNewQuizzes.rejected, (state, action) => {
         state.loadingNewQuizzes = false;
         state.error = action.payload as string;
+      })
+
+      //Quiz Detail
+      .addCase(fetchQuizDetail.pending, state => {
+        state.loadingQuizDetail = true;
+        state.error = null;
+      })
+      .addCase(fetchQuizDetail.fulfilled, (state, action) => {
+        state.loadingQuizDetail = false;
+        state.quizDetail = action.payload;
+      })
+      .addCase(fetchQuizDetail.rejected, (state, action) => {
+        state.loadingQuizDetail = false;
+        state.error = action.payload as string;
       });
   }
 });
+//#endregion
 
-export const selectQuizzes = (state: RootState) => state.quizzes;
+export const { clearQuizDetail } = quizSlice.actions;
+
+export const quizzesStore = (state: RootState) => state.quizzes;
 export default quizSlice.reducer;

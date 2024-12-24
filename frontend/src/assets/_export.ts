@@ -7,6 +7,9 @@ export { default as backgroundGeoGames } from './img/background_image.jpg';
 //Badge
 export { default as emptyBadge } from './img/badge/empty_badge.png';
 export { default as filledBadge } from './img/badge/filled_badge.png';
+export { default as firstBadge } from './img/badge/first_badge.png';
+export { default as secondBadge } from './img/badge/second_badge.png';
+export { default as thirdBadge } from './img/badge/third_badge.png';
 
 //#region Banners
 

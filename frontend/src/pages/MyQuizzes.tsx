@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import QuizList from '../components/QuizList';
 import { IQuizSummary, QuizLabelActionEnum } from '../types/quiz';
-import { fetchMyQuizzes, selectQuizzes } from '../store/slices/quizSlice';
+import { fetchMyQuizzes, quizzesStore } from '../store/slices/quizSlice';
 import { AppDispatch } from '../store/store';
 import PrimaryButton from '../components/button/PrimaryButton';
 import ControlledTextField from '../components/forms/ControlledTextField';
@@ -30,7 +30,7 @@ const MyQuizzes = () => {
   const dispatch: AppDispatch = useDispatch();
   const navigate = useNavigate();
   const idUser = '19a8c642-3156-4c4e-a244-5384e4a6df69';
-  const { myQuizzes, loadingMyQuizzes } = useSelector(selectQuizzes);
+  const { myQuizzes, loadingMyQuizzes } = useSelector(quizzesStore);
   const { control, watch } = useForm();
   const searchValue = watch('my-quizzes-search');
   const [quizzesFiltered, setQuizzesFiltered] = useState<IQuizSummary[]>([]);

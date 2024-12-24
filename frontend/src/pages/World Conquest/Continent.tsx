@@ -9,7 +9,7 @@ import CardCountry from '../../components/card/CardCountry';
 import { AppDispatch } from '../../store/store';
 import {
   fetchContinent,
-  worldConquest
+  worldConquestStore
 } from '../../store/slices/worldConquestSlice';
 import { enrichContinentMapping } from './worldConquestHelper';
 import { backgroundGeoGames } from '../../assets/_export';
@@ -41,7 +41,7 @@ const Continent = () => {
     );
   }, [dispatch]);
 
-  const { continent } = useSelector(worldConquest);
+  const { continent } = useSelector(worldConquestStore);
   const selectedContinentMapping = continentsBase.find(
     c => c.continentName.toLowerCase() === continentName
   );
