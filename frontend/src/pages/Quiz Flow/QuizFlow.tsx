@@ -1,12 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, styled, Theme, Typography, useTheme } from '@mui/material';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import InsightsIcon from '@mui/icons-material/Insights';
 import BackArrowButton from '../../components/button/BackArrowButton';
 import GeoGamesDialog from '../../components/dialog/GeoGamesDialog';
 import PrimaryButton from '../../components/button/PrimaryButton';
 import SecondaryButton from '../../components/button/SecondaryButton';
+import { IQuestionClassic } from '../../types/question';
+import {
+  quizFlowStore,
+  fetchQuestionsClassic
+} from '../../store/slices/quizFlowSlice';
+import { AppDispatch } from '../../store/store';
 
 const BoxHeaderTitle = styled(Box)(({ theme }: { theme: Theme }) => ({
   flex: 8,
@@ -75,6 +81,7 @@ const QuizFlow = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const theme = useTheme();
+  const dispatch: AppDispatch = useDispatch();
 
   const idQuiz = decodeURIComponent(location.pathname.split('/').pop() || '');
   const playerBestScore = 5000;
@@ -83,7 +90,7 @@ const QuizFlow = () => {
   const totalQuestion = 10;
   const scoreComparedToBestScore =
     currentScore - (playerBestScore / totalQuestion) * (currentQuestion - 1);
-  //   const { quizQuestions } = useSelector(quizFlowStore);
+  const { classicQuestions } = useSelector(quizFlowStore);
   const [modalLeaveQuiz, setModalLeaveQuiz] = useState<boolean>(false);
 
   //#region handle methods
@@ -103,6 +110,15 @@ const QuizFlow = () => {
     else if (scoreComparedToBestScore < 0) return 'orange';
     else return 'grey';
   };
+
+  useEffect(() => {
+    dispatch(
+      fetchQuestionsClassic({
+        idUser: 'tempId',
+        idQuiz: idQuiz
+      })
+    );
+  }, [dispatch]);
   //#region RenderComponents
 
   const renderModalLeaveQuiz = () => {
