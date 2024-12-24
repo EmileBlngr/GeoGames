@@ -19,6 +19,7 @@ import GeoGamesDialog from './GeoGamesDialog';
 import PrimaryButton from '../button/PrimaryButton';
 import { IQuizDetail } from '../../types/quiz';
 
+//#region styled
 const QuizIcon = styled('img')(() => ({
   height: '100%',
   width: '95%',
@@ -46,10 +47,30 @@ const BoxIcon = styled(Box)(({ theme }: { theme: Theme }) => ({
   boxShadow: theme.shadows[1]
 }));
 
-const BoxTopThreeLine = styled(Box)(() => ({
+const BoxContainerTop = styled(Box)(({ theme }: { theme: Theme }) => ({
+  display: 'flex',
+  paddingBottom: 20,
+  [theme.breakpoints.down('sm')]: {
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: 10
+  }
+}));
+
+const BoxContainerTop10 = styled(Box)(({ theme }: { theme: Theme }) => ({
+  display: 'flex',
+  [theme.breakpoints.down('sm')]: {
+    flexDirection: 'column'
+  }
+}));
+
+const BoxTopThreeLine = styled(Box)(({ theme }: { theme: Theme }) => ({
   display: 'flex',
   alignItems: 'center',
-  paddingBlock: 10
+  paddingBlock: 10,
+  [theme.breakpoints.down('sm')]: {
+    paddingBlock: 7
+  }
 }));
 
 const BoxTop10Line = styled(Box)(() => ({
@@ -57,16 +78,30 @@ const BoxTop10Line = styled(Box)(() => ({
   alignItems: 'center'
 }));
 
-const UserTopTen = styled(Typography)(() => ({
+const RankTopTen = styled(Typography)(({ theme }: { theme: Theme }) => ({
   marginLeft: '1rem',
   width: '2rem',
   textAlign: 'center',
-  fontWeight: 'bold'
+  fontWeight: 'bold',
+  [theme.breakpoints.down('sm')]: {
+    marginLeft: '0rem'
+  }
 }));
 
-const ScoreTopTen = styled(Typography)(() => ({
+const UserTopTen = styled(Typography)(({ theme }: { theme: Theme }) => ({
+  flex: 1,
+  marginLeft: '2rem',
+  [theme.breakpoints.down('sm')]: {
+    marginLeft: '0.7rem'
+  }
+}));
+
+const ScoreTopTen = styled(Typography)(({ theme }: { theme: Theme }) => ({
   fontWeight: 'bold',
-  marginLeft: 'auto'
+  marginLeft: 'auto',
+  [theme.breakpoints.down('sm')]: {
+    marginRight: '0.8rem'
+  }
 }));
 
 const ScoreTopThree = styled(Typography)(() => ({
@@ -87,11 +122,74 @@ const SkeletonTopTen = styled(Skeleton)(() => ({
   marginLeft: '1rem',
   marginBlock: 3
 }));
+//#endregion
+
+//#region QuizRanking
+const QuizRanking: React.FC<{ quizDetail: IQuizDetail | null }> = ({
+  quizDetail
+}) => {
+  return (
+    <Box pt={2}>
+      <Typography variant="h1" mb={2}>
+        Classement
+      </Typography>
+      <BoxContainerTop10>
+        {/* Top 3 */}
+        <Box flex={1}>
+          {[firstBadge, secondBadge, thirdBadge].map((badge, index) => (
+            <BoxTopThreeLine key={Math.random()}>
+              <BadgeIcon src={badge} alt={`badge_${index + 1}_icon`} />
+              {quizDetail ? (
+                <>
+                  <Typography variant="body2">
+                    {
+                      quizDetail?.quizGlobalRankInformations?.top10[index]
+                        ?.username
+                    }
+                  </Typography>
+                  <ScoreTopThree variant="body2">
+                    {
+                      quizDetail?.quizGlobalRankInformations?.top10[index]
+                        ?.bestScore
+                    }
+                  </ScoreTopThree>
+                </>
+              ) : (
+                <SkeletonTopThree />
+              )}
+            </BoxTopThreeLine>
+          ))}
+        </Box>
+        <Divider flexItem orientation="vertical" />
+        {/* Top 4 to 10 */}
+        <Box flex={1}>
+          {quizDetail
+            ? quizDetail.quizGlobalRankInformations.top10
+                .slice(3)
+                .map((player, index) => (
+                  <BoxTop10Line key={player.playerId}>
+                    <RankTopTen variant="body2">#{index + 4}</RankTopTen>
+                    <UserTopTen variant="body2">{player.username}</UserTopTen>
+                    <ScoreTopTen variant="body2">
+                      {player.bestScore}
+                    </ScoreTopTen>
+                  </BoxTop10Line>
+                ))
+            : Array.from({ length: 7 }).map(() => (
+                <SkeletonTopTen key={Math.random()} />
+              ))}
+        </Box>
+      </BoxContainerTop10>
+    </Box>
+  );
+};
+//#endregion
+
 interface QuizDetailDialogProps extends DialogProps {
   onClose: () => void;
   quizDetail: IQuizDetail | null;
 }
-
+//#region QuizDetailDialog
 const QuizDetailDialog: React.FC<QuizDetailDialogProps> = ({
   onClose,
   quizDetail,
@@ -122,7 +220,7 @@ const QuizDetailDialog: React.FC<QuizDetailDialogProps> = ({
         }
       }}
     >
-      <Box display="flex" pb={2}>
+      <BoxContainerTop>
         <Box>
           <BoxIcon>
             <QuizIcon
@@ -159,111 +257,14 @@ const QuizDetailDialog: React.FC<QuizDetailDialogProps> = ({
             <Skeleton sx={{ width: '30%', height: '1.2rem' }} />
           </Box>
         )}
-      </Box>
+      </BoxContainerTop>
 
       <Divider />
 
-      <Box pt={2}>
-        <Typography variant="h1" mb={2}>
-          Classement
-        </Typography>
-        <Box display="flex">
-          <Box flex={1}>
-            <BoxTopThreeLine>
-              <BadgeIcon src={firstBadge} alt="first_badge_icon" />
-              {quizDetail ? (
-                <>
-                  <Typography variant="body1">
-                    <b>
-                      {
-                        quizDetail?.quizGlobalRankInformations?.top10[0]
-                          ?.username
-                      }
-                    </b>
-                  </Typography>
-                  <ScoreTopThree variant="body1">
-                    <b>
-                      {
-                        quizDetail?.quizGlobalRankInformations?.top10[0]
-                          .bestScore
-                      }
-                    </b>
-                  </ScoreTopThree>
-                </>
-              ) : (
-                <SkeletonTopThree />
-              )}
-            </BoxTopThreeLine>
-
-            <BoxTopThreeLine>
-              <BadgeIcon src={secondBadge} alt="second_badge_icon" />
-              {quizDetail ? (
-                <>
-                  <Typography variant="body2">
-                    {quizDetail?.quizGlobalRankInformations?.top10[1]?.username}
-                  </Typography>
-                  <ScoreTopThree variant="body2">
-                    {
-                      quizDetail?.quizGlobalRankInformations?.top10[1]
-                        ?.bestScore
-                    }
-                  </ScoreTopThree>
-                </>
-              ) : (
-                <SkeletonTopThree />
-              )}
-            </BoxTopThreeLine>
-            <BoxTopThreeLine>
-              <BadgeIcon src={thirdBadge} alt="third_badge_icon" />
-              {quizDetail ? (
-                <>
-                  <Typography variant="body2">
-                    {quizDetail?.quizGlobalRankInformations?.top10[2]?.username}
-                  </Typography>
-                  <ScoreTopThree variant="body2">
-                    {
-                      quizDetail?.quizGlobalRankInformations?.top10[2]
-                        ?.bestScore
-                    }
-                  </ScoreTopThree>
-                </>
-              ) : (
-                <SkeletonTopThree />
-              )}
-            </BoxTopThreeLine>
-          </Box>
-          <Divider flexItem orientation="vertical" />
-          <Box flex={1}>
-            {quizDetail ? (
-              quizDetail?.quizGlobalRankInformations?.top10
-                .slice(3)
-                .map((player, index) => (
-                  <BoxTop10Line key={player.playerId}>
-                    <UserTopTen variant="body2">#{index + 4}</UserTopTen>
-                    <Typography variant="body2" flex={1} marginLeft="2rem">
-                      {player.username}
-                    </Typography>
-                    <ScoreTopTen variant="body2">
-                      {player.bestScore}
-                    </ScoreTopTen>
-                  </BoxTop10Line>
-                ))
-            ) : (
-              <>
-                <SkeletonTopTen />
-                <SkeletonTopTen />
-                <SkeletonTopTen />
-                <SkeletonTopTen />
-                <SkeletonTopTen />
-                <SkeletonTopTen />
-                <SkeletonTopTen />
-              </>
-            )}
-          </Box>
-        </Box>
-      </Box>
+      <QuizRanking quizDetail={quizDetail} />
     </GeoGamesDialog>
   );
 };
+//#endregion
 
 export default QuizDetailDialog;
