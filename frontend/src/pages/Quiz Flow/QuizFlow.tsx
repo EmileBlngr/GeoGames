@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, styled, Typography, useTheme } from '@mui/material';
+import { Box, styled, Theme, Typography, useTheme } from '@mui/material';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import InsightsIcon from '@mui/icons-material/Insights';
@@ -8,19 +8,67 @@ import GeoGamesDialog from '../../components/dialog/GeoGamesDialog';
 import PrimaryButton from '../../components/button/PrimaryButton';
 import SecondaryButton from '../../components/button/SecondaryButton';
 
-const BoxHeaderTitle = styled(Box)(() => ({
+const BoxHeaderTitle = styled(Box)(({ theme }: { theme: Theme }) => ({
   flex: 8,
   display: 'flex',
   flexDirection: 'column',
-  alignItems: 'center'
+  alignItems: 'center',
+  [theme.breakpoints.down('sm')]: {
+    fontSize: '1rem',
+    flex: 6
+  }
 }));
 
-const ScoreIcon = styled(InsightsIcon)(() => ({
+const ScoreIcon = styled(InsightsIcon)(({ theme }: { theme: Theme }) => ({
   fontSize: '1.4rem',
   borderRadius: 5,
   justifySelf: 'end',
   alignSelf: 'end',
-  padding: 2
+  padding: 2,
+  [theme.breakpoints.down('sm')]: {
+    fontSize: '1.1rem',
+    padding: 2
+  }
+}));
+
+const BoxScore = styled(Box)(({ theme }: { theme: Theme }) => ({
+  flex: 2,
+  display: 'flex',
+  flexDirection: 'row',
+  [theme.breakpoints.down('sm')]: {
+    flexDirection: 'column'
+  }
+}));
+
+const TotalScore = styled(Typography)(({ theme }: { theme: Theme }) => ({
+  flex: 1,
+  justifySelf: 'center',
+  [theme.breakpoints.down('sm')]: {
+    fontSize: '1rem'
+  }
+}));
+
+const ComparedScore = styled(Typography)(({ theme }: { theme: Theme }) => ({
+  justifySelf: 'center',
+  fontWeight: 'bold',
+  marginLeft: '3px',
+  [theme.breakpoints.down('sm')]: {
+    fontSize: '0.8rem'
+  }
+}));
+
+const HeaderTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
+  justifySelf: 'center',
+  [theme.breakpoints.down('sm')]: {
+    fontSize: '1rem'
+  }
+}));
+
+const HeaderSubtitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
+  justifySelf: 'center',
+  [theme.breakpoints.down('sm')]: {
+    fontSize: '0.9rem'
+  }
 }));
 
 const QuizFlow = () => {
@@ -30,8 +78,8 @@ const QuizFlow = () => {
 
   const idQuiz = decodeURIComponent(location.pathname.split('/').pop() || '');
   const playerBestScore = 5000;
-  const currentScore = 0;
-  const currentQuestion = 1;
+  const currentScore = 100000;
+  const currentQuestion = 2;
   const totalQuestion = 10;
   const scoreComparedToBestScore =
     currentScore - (playerBestScore / totalQuestion) * (currentQuestion - 1);
@@ -110,32 +158,25 @@ const QuizFlow = () => {
           <BackArrowButton onClick={handleBackClick} />
         </Box>
         <BoxHeaderTitle>
-          <Typography variant="h2" justifySelf="center">
-            Capitales du monde
-          </Typography>
-          <Typography variant="h3" justifySelf="center">
-            Question 1/8
-          </Typography>
+          <HeaderTitle variant="h2">Capitales du monde</HeaderTitle>
+          <HeaderSubtitle variant="h3">Question 1/8</HeaderSubtitle>
         </BoxHeaderTitle>
-        <Box alignItems="end" flex={1} display="flex">
-          <ScoreIcon color="secondary" sx={{ backgroundColor: scoreColor() }} />
-          <Typography
-            variant="body1"
-            justifySelf="center"
-            color={scoreColor()}
-            fontWeight="bold"
-            marginLeft="3px"
-          >
-            {scoreComparedToBestScore > 0
-              ? `+${scoreComparedToBestScore}`
-              : scoreComparedToBestScore}{' '}
-          </Typography>
-        </Box>
-        <Box alignContent="end" flex={1}>
-          <Typography variant="h1" flex={1} justifySelf="center">
-            75467
-          </Typography>{' '}
-        </Box>
+        <BoxScore>
+          <Box alignItems="end" flex={1} display="flex">
+            <ScoreIcon
+              color="secondary"
+              sx={{ backgroundColor: scoreColor() }}
+            />
+            <ComparedScore variant="body1" sx={{ color: scoreColor() }}>
+              {scoreComparedToBestScore > 0
+                ? `+${scoreComparedToBestScore}`
+                : scoreComparedToBestScore}{' '}
+            </ComparedScore>
+          </Box>
+          <Box alignContent="end" flex={1}>
+            <TotalScore variant="h1">75467</TotalScore>
+          </Box>
+        </BoxScore>
       </Box>
       {renderModalLeaveQuiz()}
     </Box>

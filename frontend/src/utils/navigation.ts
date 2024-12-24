@@ -7,3 +7,7 @@ export const shouldExcludeNavIndicator = (path: string) => {
     path.startsWith('/deroulement-quiz')
   );
 };
+
+export const shouldExcludeNavBar = (path: string) => {
+  return path.startsWith('/deroulement-quiz');
+};

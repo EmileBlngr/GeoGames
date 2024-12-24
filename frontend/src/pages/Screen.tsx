@@ -5,7 +5,10 @@ import { Box } from '@mui/material';
 import HeaderNavBar from '../layout/HeaderNavBar';
 import { backgroundGeoGames } from '../assets/_export';
 import NavIndicator from '../layout/NavIndicator';
-import { shouldExcludeNavIndicator } from '../utils/navigation';
+import {
+  shouldExcludeNavBar,
+  shouldExcludeNavIndicator
+} from '../utils/navigation';
 
 interface IScreenProps {
   children: ReactNode;
@@ -69,7 +72,7 @@ const Screen = ({ children }: IScreenProps) => {
   return (
     <PageContainer>
       <BackgroundImage />
-      <HeaderNavBar />
+      {!shouldExcludeNavBar(currentLocation.pathname) && <HeaderNavBar />}
       <GlobalContentBox ref={globalContentRef}>
         {!shouldExcludeNavIndicator(currentLocation.pathname) && (
           <NavIndicator />
