@@ -162,6 +162,7 @@ const CardQuiz = ({
 
   const quizType = quiz?.quizType || quizWorldConquest?.quizType;
   const quizTag = quiz?.quizTag || quizWorldConquest?.quizTag;
+  const idQuiz = quiz?.idQuiz || quizWorldConquest?.idQuiz;
 
   const card = (
     <CardQuizContent
@@ -241,9 +242,11 @@ const CardQuiz = ({
             />
           </BoxSmallIcon>
         )}
-        {quiz ? (
+        {idQuiz ? (
           <SecondaryButton
-            onClick={() => handleQuizAction(quiz.idQuiz)}
+            onClick={() => {
+              handleQuizAction(idQuiz);
+            }}
             size="small"
           >
             {actionName}

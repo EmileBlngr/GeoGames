@@ -7,7 +7,7 @@ import { continentsSummary } from '../../utils/worldConquest';
 import { IContinentMapping } from '../../types/worldConquest';
 import {
   fetchContinentsSummary,
-  worldConquest
+  worldConquestStore
 } from '../../store/slices/worldConquestSlice';
 import { AppDispatch } from '../../store/store';
 import { enrichContinentsMapping } from './worldConquestHelper';
@@ -29,7 +29,7 @@ const WorldConquest = () => {
     navigate(`/conquete-du-monde/${navigation}`);
   };
 
-  const { continents } = useSelector(worldConquest);
+  const { continents } = useSelector(worldConquestStore);
   const enrichedContinents = enrichContinentsMapping(
     continentsSummary,
     continents
