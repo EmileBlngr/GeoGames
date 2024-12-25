@@ -26,28 +26,28 @@ const CountdownBox = styled(Box)(() => ({
   justifyContent: 'center'
 }));
 
-const CountdownNumber = styled(Typography)<{ animate: boolean }>(
-  ({ animate }) => ({
-    fontSize: '2rem',
-    fontWeight: 'bold',
-    position: 'relative',
+const CountdownNumber = styled(Typography, {
+  shouldForwardProp: prop => prop !== 'animate'
+})<{ animate: boolean }>(({ animate }) => ({
+  fontSize: '2rem',
+  fontWeight: 'bold',
+  position: 'relative',
+  opacity: 1,
+  transition: animate
+    ? 'opacity 1.1s ease-in-out, transform 1s ease-in-out'
+    : 'none',
+  transform: animate ? 'scale(3)' : 'scale(0)',
+
+  '&.fadeOut': {
+    opacity: 0,
+    transform: 'scale(2)'
+  },
+
+  '&.fadeIn': {
     opacity: 1,
-    transition: animate
-      ? 'opacity 1.1s ease-in-out, transform 1s ease-in-out'
-      : 'none',
-    transform: animate ? 'scale(3)' : 'scale(0)',
-
-    '&.fadeOut': {
-      opacity: 0,
-      transform: 'scale(2)'
-    },
-
-    '&.fadeIn': {
-      opacity: 1,
-      transform: 'scale(4)'
-    }
-  })
-);
+    transform: 'scale(4)'
+  }
+}));
 
 const CountdownTimer: React.FC<CountdownTimerProps> = ({
   seconds,
@@ -57,17 +57,14 @@ const CountdownTimer: React.FC<CountdownTimerProps> = ({
   const [displayNumber, setDisplayNumber] = useState<number>(
     Math.ceil(seconds + 0.1)
   );
-  const [animate, setAnimate] = useState<boolean>(false); // Pour contrôler l'animation
+  const [animate, setAnimate] = useState<boolean>(false);
 
   useEffect(() => {
-    if (timeLeft <= 0) {
-      if (onComplete) onComplete();
-      return;
-    }
+    if (timeLeft < -1) return;
 
     const interval = setInterval(() => {
       setTimeLeft(prev => {
-        const newTime = Math.max(prev - 0.1, 0);
+        const newTime = prev - 0.1;
         const newDisplay = Math.ceil(newTime);
 
         if (newDisplay !== displayNumber) {
@@ -75,10 +72,13 @@ const CountdownTimer: React.FC<CountdownTimerProps> = ({
           setDisplayNumber(newDisplay);
         }
 
+        if (newTime <= -1 && onComplete) {
+          onComplete();
+        }
+
         return newTime;
       });
     }, 100);
-
     return () => clearInterval(interval);
   }, [timeLeft, onComplete, displayNumber]);
 
@@ -88,9 +88,9 @@ const CountdownTimer: React.FC<CountdownTimerProps> = ({
         <CountdownNumber
           animate={animate}
           className={animate ? 'fadeIn' : ''}
-          onTransitionEnd={() => setAnimate(false)} // Désactive l'animation après sa fin
+          onTransitionEnd={() => setAnimate(false)}
         >
-          {displayNumber}
+          {displayNumber > 0 ? displayNumber : 'GO'}
         </CountdownNumber>
       </CountdownBox>
     </CountdownGlobalBox>
