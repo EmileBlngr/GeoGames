@@ -9,6 +9,7 @@ import {
 } from '@mui/material';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import InsightsIcon from '@mui/icons-material/Insights';
 import BackArrowButton from '../../components/button/BackArrowButton';
 import GeoGamesDialog from '../../components/dialog/GeoGamesDialog';
