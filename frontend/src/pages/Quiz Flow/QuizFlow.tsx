@@ -4,16 +4,12 @@ import {
   CircularProgress,
   styled,
   Theme,
-  Typography,
-  useTheme
+  Typography
 } from '@mui/material';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import InsightsIcon from '@mui/icons-material/Insights';
 import BackArrowButton from '../../components/button/BackArrowButton';
-import GeoGamesDialog from '../../components/dialog/GeoGamesDialog';
-import PrimaryButton from '../../components/button/PrimaryButton';
-import SecondaryButton from '../../components/button/SecondaryButton';
 import {
   quizFlowStore,
   fetchQuestionsClassic,
@@ -21,6 +17,9 @@ import {
 } from '../../store/slices/quizFlowSlice';
 import { AppDispatch } from '../../store/store';
 import CountdownTimer from '../../components/timer/CountdownTimer';
+import LeaveQuizDialog from '../../components/dialog/LeaveQuizDialog';
+import { darkBlue, paleBlue } from '../../theme';
+import { earthIcon } from '../../assets/_export';
 
 const BoxHeaderTitle = styled(Box)(({ theme }: { theme: Theme }) => ({
   flex: 8,
@@ -52,6 +51,45 @@ const BoxScore = styled(Box)(({ theme }: { theme: Theme }) => ({
   [theme.breakpoints.down('sm')]: {
     flexDirection: 'column'
   }
+}));
+
+const BoxQuestion = styled(Box)(() => ({
+  display: 'flex',
+  alignItems: 'center',
+  flexDirection: 'column',
+  marginTop: 5,
+  paddingBlock: 10,
+  borderRadius: 10,
+  minHeight: 250,
+  backgroundColor: paleBlue
+}));
+
+const BoxQuestionSentence = styled(Box)(() => ({
+  backgroundColor: darkBlue,
+  width: '90%',
+  justifyItems: 'center',
+  marginBottom: 5,
+  marginTop: 10,
+  paddingBlock: 10,
+  borderRadius: 10
+}));
+
+const BoxIcon = styled(Box)(({ theme }: { theme: Theme }) => ({
+  flex: 1,
+  alignItems: 'center',
+  justifyContent: 'center',
+  maxHeight: 200,
+  width: '60%',
+  borderRadius: 20,
+  backgroundColor: theme.palette.background.default,
+  boxShadow: theme.shadows[1],
+  marginBottom: 5
+}));
+
+const QuestionIcon = styled('img')(() => ({
+  width: '100%',
+  maxHeight: 200,
+  objectFit: 'contain'
 }));
 
 const TotalScore = styled(Typography)(({ theme }: { theme: Theme }) => ({
@@ -88,7 +126,6 @@ const HeaderSubtitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
 const QuizFlow = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const theme = useTheme();
   const dispatch: AppDispatch = useDispatch();
 
   const idQuiz = decodeURIComponent(location.pathname.split('/').pop() || '');
@@ -101,20 +138,20 @@ const QuizFlow = () => {
   const { classicQuestions } = useSelector(quizFlowStore);
 
   //#region useStates
-  const [modalLeaveQuiz, setModalLeaveQuiz] = useState<boolean>(false);
+  const [modalLeaveQuizOpen, setModalLeaveQuizOpen] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState(true);
   const [countdown, setCountdown] = useState<number | null>(null);
 
   //#region handle methods
   const handleBackClick = () => {
-    setModalLeaveQuiz(true);
+    setModalLeaveQuizOpen(true);
   };
-  const handleModalLeaveQuiz = () => {
+  const handleLeaveQuiz = () => {
     dispatch(clearQuestions());
     navigate(-1);
   };
-  const handleModalStayQuiz = () => {
-    setModalLeaveQuiz(false);
+  const handleContinueQuiz = () => {
+    setModalLeaveQuizOpen(false);
   };
   const handleTimerComplete = () => {
     setTimeout(() => {
@@ -141,57 +178,13 @@ const QuizFlow = () => {
   useEffect(() => {
     if (classicQuestions.length > 0) {
       setIsLoading(false);
-      const counter = 5;
+      const counter = 0;
       setCountdown(counter);
     }
   }, [classicQuestions]);
 
   //#region RenderComponents
 
-  const renderModalLeaveQuiz = () => {
-    return (
-      <GeoGamesDialog
-        open={modalLeaveQuiz}
-        onClose={handleModalStayQuiz}
-        title="Avertissement"
-        PaperProps={{
-          sx: {
-            width: '400px',
-            minHeight: '150px',
-            [theme.breakpoints.down('sm')]: {
-              width: '95%',
-              minHeight: '150px',
-              margin: 0,
-              padding: 0
-            }
-          }
-        }}
-        actions={
-          <Box width="100%" display="flex" flexDirection="row" gap={1}>
-            <PrimaryButton size="large" fullWidth onClick={handleModalStayQuiz}>
-              <Typography variant="button">Revenir au quiz</Typography>
-            </PrimaryButton>
-            <SecondaryButton
-              size="large"
-              fullWidth
-              onClick={handleModalLeaveQuiz}
-              sx={{ borderRadius: 30, boxShadow: 'none' }}
-              variant="outlined"
-            >
-              <Typography variant="button">Quitter le quiz</Typography>
-            </SecondaryButton>
-          </Box>
-        }
-      >
-        <Typography variant="body1">
-          Voulez-vous vraiment quitter le quiz ?
-        </Typography>
-        <Typography variant="body1">
-          Vous allez perdre toute votre progression.
-        </Typography>
-      </GeoGamesDialog>
-    );
-  };
   //#endregion
   if (isLoading) {
     return (
@@ -213,6 +206,7 @@ const QuizFlow = () => {
   }
   return (
     <Box>
+      {/*Header*/}
       <Box display="flex" alignContent="center">
         <Box alignContent="center" flex={2}>
           <BackArrowButton onClick={handleBackClick} />
@@ -238,7 +232,32 @@ const QuizFlow = () => {
           </Box>
         </BoxScore>
       </Box>
-      {renderModalLeaveQuiz()}
+      {/*Question part*/}
+      <BoxQuestion>
+        <BoxIcon>
+          <QuestionIcon src={earthIcon} alt="question_icon" />
+        </BoxIcon>
+        <BoxQuestionSentence>
+          <Typography variant="h3" color="secondary">
+            Quelle est la capitale de la France ?
+          </Typography>
+        </BoxQuestionSentence>
+        <Typography
+          color="primary"
+          variant="body2"
+          fontWeight="bold"
+          sx={{ textDecoration: 'underline' }}
+        >
+          Réponse unique
+        </Typography>
+      </BoxQuestion>
+      {/*Answers part*/}
+
+      <LeaveQuizDialog
+        open={modalLeaveQuizOpen}
+        onClose={handleContinueQuiz}
+        onLeaveQuiz={handleLeaveQuiz}
+      />
     </Box>
   );
 };
