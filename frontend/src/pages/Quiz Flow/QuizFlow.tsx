@@ -20,6 +20,8 @@ import CountdownTimer from '../../components/timer/CountdownTimer';
 import LeaveQuizDialog from '../../components/dialog/LeaveQuizDialog';
 import { darkBlue, paleBlue } from '../../theme';
 import { earthIcon } from '../../assets/_export';
+import PrimaryButton from '../../components/button/PrimaryButton';
+import PossibleAnswers from './PossibleAnswers';
 
 const BoxHeaderTitle = styled(Box)(({ theme }: { theme: Theme }) => ({
   flex: 8,
@@ -127,37 +129,50 @@ const QuizFlow = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const dispatch: AppDispatch = useDispatch();
-
-  const idQuiz = decodeURIComponent(location.pathname.split('/').pop() || '');
-  const playerBestScore = 5000;
-  const currentScore = 100000;
-  const currentQuestion = 2;
-  const totalQuestion = 10;
-  const scoreComparedToBestScore =
-    currentScore - (playerBestScore / totalQuestion) * (currentQuestion - 1);
-  const { classicQuestions } = useSelector(quizFlowStore);
+  // const theme = useTheme();
 
   //#region useStates
   const [modalLeaveQuizOpen, setModalLeaveQuizOpen] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState(true);
   const [countdown, setCountdown] = useState<number | null>(null);
+  const [currentQuestionNumber, setCurrentQuestionNumber] = useState<number>(0);
+  const [currentScore, setCurrentScore] = useState<number>(0);
+
+  //#endregion
+
+  const idQuiz = decodeURIComponent(location.pathname.split('/').pop() || '');
+  const playerBestScore = 5000;
+  const totalQuestion = 10;
+  const scoreComparedToBestScore =
+    currentScore -
+    (playerBestScore / totalQuestion) * (currentQuestionNumber - 1);
+  const { classicQuestions } = useSelector(quizFlowStore);
 
   //#region handle methods
   const handleBackClick = () => {
     setModalLeaveQuizOpen(true);
   };
+
   const handleLeaveQuiz = () => {
     dispatch(clearQuestions());
     navigate(-1);
   };
+
   const handleContinueQuiz = () => {
     setModalLeaveQuizOpen(false);
   };
+
   const handleTimerComplete = () => {
     setTimeout(() => {
       setCountdown(null);
     }, 0);
+    setCurrentQuestionNumber(1);
   };
+
+  const handleAnswerSelect = (idAnswer: string) => {
+    console.log('Selected answer index:', idAnswer);
+  };
+
   //#endregion
   const scoreColor = () => {
     if (scoreComparedToBestScore > 0) return 'green';
@@ -213,7 +228,9 @@ const QuizFlow = () => {
         </Box>
         <BoxHeaderTitle>
           <HeaderTitle variant="h2">Capitales du monde</HeaderTitle>
-          <HeaderSubtitle variant="h3">Question 1/8</HeaderSubtitle>
+          <HeaderSubtitle variant="h3">
+            Question {currentQuestionNumber}/{totalQuestion}
+          </HeaderSubtitle>
         </BoxHeaderTitle>
         <BoxScore>
           <Box alignItems="end" flex={1} display="flex">
@@ -228,7 +245,7 @@ const QuizFlow = () => {
             </ComparedScore>
           </Box>
           <Box alignContent="end" flex={1}>
-            <TotalScore variant="h1">75467</TotalScore>
+            <TotalScore variant="h1">{currentScore}</TotalScore>
           </Box>
         </BoxScore>
       </Box>
@@ -239,7 +256,7 @@ const QuizFlow = () => {
         </BoxIcon>
         <BoxQuestionSentence>
           <Typography variant="h3" color="secondary">
-            Quelle est la capitale de la France ?
+            {classicQuestions[currentQuestionNumber].statement}
           </Typography>
         </BoxQuestionSentence>
         <Typography
@@ -248,11 +265,23 @@ const QuizFlow = () => {
           fontWeight="bold"
           sx={{ textDecoration: 'underline' }}
         >
-          Réponse unique
+          {classicQuestions[currentQuestionNumber].questionType}
         </Typography>
       </BoxQuestion>
       {/*Answers part*/}
-
+      <PossibleAnswers
+        classicQuestions={classicQuestions}
+        currentQuestionNumber={currentQuestionNumber}
+        onAnswerSelect={handleAnswerSelect}
+      />
+      {/*Validation part*/}
+      <PrimaryButton
+        size="large"
+        fullWidth
+        onClick={() => setCurrentQuestionNumber(currentQuestionNumber + 1)}
+      >
+        <Typography variant="button">Valider la réponse</Typography>
+      </PrimaryButton>
       <LeaveQuizDialog
         open={modalLeaveQuizOpen}
         onClose={handleContinueQuiz}
