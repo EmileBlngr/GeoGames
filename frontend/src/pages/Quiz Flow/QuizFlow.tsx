@@ -1,12 +1,26 @@
-import React, { useState } from 'react';
-import { Box, styled, Theme, Typography, useTheme } from '@mui/material';
+import React, { useEffect, useState } from 'react';
+import {
+  Box,
+  CircularProgress,
+  styled,
+  Theme,
+  Typography,
+  useTheme
+} from '@mui/material';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import InsightsIcon from '@mui/icons-material/Insights';
 import BackArrowButton from '../../components/button/BackArrowButton';
 import GeoGamesDialog from '../../components/dialog/GeoGamesDialog';
 import PrimaryButton from '../../components/button/PrimaryButton';
 import SecondaryButton from '../../components/button/SecondaryButton';
+import {
+  quizFlowStore,
+  fetchQuestionsClassic,
+  clearQuestions
+} from '../../store/slices/quizFlowSlice';
+import { AppDispatch } from '../../store/store';
+import CountdownTimer from '../../components/timer/CountdownTimer';
 
 const BoxHeaderTitle = styled(Box)(({ theme }: { theme: Theme }) => ({
   flex: 8,
@@ -21,7 +35,7 @@ const BoxHeaderTitle = styled(Box)(({ theme }: { theme: Theme }) => ({
 
 const ScoreIcon = styled(InsightsIcon)(({ theme }: { theme: Theme }) => ({
   fontSize: '1.4rem',
-  borderRadius: 5,
+  borderRadius: 10,
   justifySelf: 'end',
   alignSelf: 'end',
   padding: 2,
@@ -75,6 +89,7 @@ const QuizFlow = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const theme = useTheme();
+  const dispatch: AppDispatch = useDispatch();
 
   const idQuiz = decodeURIComponent(location.pathname.split('/').pop() || '');
   const playerBestScore = 5000;
@@ -83,18 +98,28 @@ const QuizFlow = () => {
   const totalQuestion = 10;
   const scoreComparedToBestScore =
     currentScore - (playerBestScore / totalQuestion) * (currentQuestion - 1);
-  //   const { quizQuestions } = useSelector(quizFlowStore);
+  const { classicQuestions } = useSelector(quizFlowStore);
+
+  //#region useStates
   const [modalLeaveQuiz, setModalLeaveQuiz] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [countdown, setCountdown] = useState<number | null>(null);
 
   //#region handle methods
   const handleBackClick = () => {
     setModalLeaveQuiz(true);
   };
   const handleModalLeaveQuiz = () => {
+    dispatch(clearQuestions());
     navigate(-1);
   };
   const handleModalStayQuiz = () => {
     setModalLeaveQuiz(false);
+  };
+
+  const handleTimerComplete = () => {
+    setCountdown(null);
+    console.log('Timer terminé !');
   };
   //#endregion
   const scoreColor = () => {
@@ -103,6 +128,24 @@ const QuizFlow = () => {
     else if (scoreComparedToBestScore < 0) return 'orange';
     else return 'grey';
   };
+
+  useEffect(() => {
+    dispatch(
+      fetchQuestionsClassic({
+        idUser: 'tempId',
+        idQuiz: idQuiz
+      })
+    );
+  }, [dispatch]);
+
+  useEffect(() => {
+    if (classicQuestions.length > 0) {
+      setIsLoading(false);
+      const counter = 5;
+      setCountdown(counter);
+    }
+  }, [classicQuestions]);
+
   //#region RenderComponents
 
   const renderModalLeaveQuiz = () => {
@@ -150,7 +193,24 @@ const QuizFlow = () => {
     );
   };
   //#endregion
+  if (isLoading) {
+    return (
+      <Box
+        display="flex"
+        justifyContent="center"
+        alignItems="center"
+        height="100vh"
+      >
+        <CircularProgress size={80} />
+      </Box>
+    );
+  }
 
+  if (countdown !== null) {
+    return (
+      <CountdownTimer seconds={countdown} onComplete={handleTimerComplete} />
+    );
+  }
   return (
     <Box>
       <Box display="flex" alignContent="center">

@@ -11,6 +11,7 @@ export const darkBlue = '#1C3557';
 export const white = '#ffffff';
 export const placeholderGrey = '#9BA7B7';
 export const paleBlue = '#D3E0F2';
+export const geogamesBlue = '#0033A0';
 export const warning = '#F89B2D';
 export const grey = '#E4EBF4';
 export const lightGrey = '#F5F8FC';
