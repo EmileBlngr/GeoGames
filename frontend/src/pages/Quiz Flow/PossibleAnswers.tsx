@@ -1,4 +1,4 @@
-import { Box, styled, Typography } from '@mui/material';
+import { Box, Radio, styled, Typography } from '@mui/material';
 import React, { useState } from 'react';
 import { IPossibleAnswer } from '../../types/question';
 
@@ -13,16 +13,18 @@ const BoxAnswer = styled(Box)(() => ({
 const BoxAnswerCard = styled(Box, {
   shouldForwardProp: prop => prop !== 'isSelected'
 })<{ isSelected: boolean }>(({ theme, isSelected }) => ({
+  position: 'relative',
   justifyItems: 'center',
   alignContent: 'center',
-  marginTop: 10,
+  marginTop: 2,
   padding: 5,
   width: 'calc(40% - 10px)',
   height: 80,
   borderRadius: 10,
-  boxShadow: theme.shadows[3],
-  backgroundImage: theme.palette.card.gradient,
-  opacity: isSelected ? 1 : 0.7,
+  boxShadow: theme.shadows[1],
+  backgroundImage: isSelected ? theme.palette.card.gradient : 'none',
+  border: '1px solid',
+  opacity: isSelected ? 1 : 0.8,
   cursor: 'pointer',
   transition: 'opacity 0.3s ease',
   '&:hover': {
@@ -30,6 +32,15 @@ const BoxAnswerCard = styled(Box, {
   }
 }));
 
+const StyledRadio = styled(Radio)(({ theme }) => ({
+  position: 'absolute',
+  top: 5,
+  right: 5,
+  color: theme.palette.grey[500],
+  '&.Mui-checked': {
+    color: theme.palette.secondary.main
+  }
+}));
 const PossibleAnswers = ({
   classicQuestions,
   currentQuestionNumber,
@@ -56,7 +67,7 @@ const PossibleAnswers = ({
         display="flex"
         justifyContent="center"
         flexWrap="wrap"
-        gap={5}
+        gap={3}
         width="100%"
       >
         {possibleAnswers.map((answer: IPossibleAnswer) => (
@@ -65,7 +76,15 @@ const PossibleAnswers = ({
             isSelected={selectedAnswer === answer.idAnswer}
             onClick={() => handleAnswerClick(answer.idAnswer)}
           >
-            <Typography variant="h3" color="secondary">
+            <StyledRadio
+              checked={selectedAnswer === answer.idAnswer}
+              onChange={() => handleAnswerClick(answer.idAnswer)}
+            />
+            <Typography
+              variant="h3"
+              color={selectedAnswer === answer.idAnswer ? 'secondary' : 'black'}
+              fontWeight="bold"
+            >
               {answer.answer || '<Vide>'}
             </Typography>
           </BoxAnswerCard>

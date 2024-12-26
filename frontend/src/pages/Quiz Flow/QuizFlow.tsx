@@ -19,7 +19,7 @@ import { AppDispatch } from '../../store/store';
 import CountdownTimer from '../../components/timer/CountdownTimer';
 import LeaveQuizDialog from '../../components/dialog/LeaveQuizDialog';
 import { darkBlue, paleBlue } from '../../theme';
-import { earthIcon } from '../../assets/_export';
+import { earthIcon, europeBanner } from '../../assets/_export';
 import PrimaryButton from '../../components/button/PrimaryButton';
 import PossibleAnswers from './PossibleAnswers';
 
@@ -55,7 +55,7 @@ const BoxScore = styled(Box)(({ theme }: { theme: Theme }) => ({
   }
 }));
 
-const BoxQuestion = styled(Box)(() => ({
+const BoxQuestion = styled(Box)(({ theme }: { theme: Theme }) => ({
   display: 'flex',
   alignItems: 'center',
   flexDirection: 'column',
@@ -63,7 +63,8 @@ const BoxQuestion = styled(Box)(() => ({
   paddingBlock: 10,
   borderRadius: 10,
   minHeight: 250,
-  backgroundColor: paleBlue
+  backgroundColor: paleBlue,
+  boxShadow: theme.shadows[2]
 }));
 
 const BoxQuestionSentence = styled(Box)(() => ({
@@ -169,9 +170,7 @@ const QuizFlow = () => {
     setCurrentQuestionNumber(1);
   };
 
-  const handleAnswerSelect = (idAnswer: string) => {
-    console.log('Selected answer index:', idAnswer);
-  };
+  const handleAnswerSelect = (idAnswer: string) => {};
 
   //#endregion
   const scoreColor = () => {
@@ -251,9 +250,15 @@ const QuizFlow = () => {
       </Box>
       {/*Question part*/}
       <BoxQuestion>
+        {/* {classicQuestions[currentQuestionNumber].image && ( */}
         <BoxIcon>
-          <QuestionIcon src={earthIcon} alt="question_icon" />
+          <QuestionIcon
+            src={classicQuestions[currentQuestionNumber].image || europeBanner}
+            alt="question_icon"
+          />
         </BoxIcon>
+        {/* )} */}
+
         <BoxQuestionSentence>
           <Typography variant="h3" color="secondary">
             {classicQuestions[currentQuestionNumber].statement}
