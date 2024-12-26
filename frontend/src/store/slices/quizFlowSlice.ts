@@ -6,7 +6,9 @@ import { IQuestionClassic } from '../../types/question';
 
 interface QuizFlowState {
   classicQuestions: IQuestionClassic[];
+  classicAnswerIds: string[];
   loadingQuestions: boolean;
+  loadingAnswer: boolean;
   error: string | null;
 }
 
@@ -17,9 +19,16 @@ interface FetchQuestionsArgs extends FetchArgs {
   idQuiz: string;
 }
 
+interface FetchAnswerClassicArgs extends FetchArgs {
+  idQuiz: string;
+  idQuestion: string;
+}
+
 const initialState: QuizFlowState = {
   classicQuestions: [],
+  classicAnswerIds: [],
   loadingQuestions: false,
+  loadingAnswer: false,
   error: null
 };
 //#region fetch methods
@@ -29,7 +38,7 @@ export const fetchQuestionsClassic = createAsyncThunk<
   FetchQuestionsArgs,
   { dispatch: AppDispatch }
 >(
-  'quizFlow/fetchQuestions',
+  'quizFlow/fetchQuestionsClassic',
   async ({ idUser, idQuiz }, { dispatch, rejectWithValue }) => {
     try {
       const response = await axios.get(
@@ -46,6 +55,29 @@ export const fetchQuestionsClassic = createAsyncThunk<
   }
 );
 
+// Specific Answer
+export const fetchAnswerClassic = createAsyncThunk<
+  string[],
+  FetchAnswerClassicArgs,
+  { dispatch: AppDispatch }
+>(
+  'quizFlow/fetchAnswerClassic',
+  async ({ idUser, idQuiz, idQuestion }, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axios.get(
+        `${API_GEOGAMES_URL}/quiz-flow/classic/${idQuiz}/answer/${idQuestion}`,
+        {
+          params: { idUser }
+        }
+      );
+      return response.data.answer;
+    } catch (error: any) {
+      dispatch(showNotification('Erreur lors du chargement de la réponse.'));
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 //#endregion
 //#region createSlice
 const quizFlowSlice = createSlice({
@@ -54,11 +86,14 @@ const quizFlowSlice = createSlice({
   reducers: {
     clearQuestions(state) {
       state.classicQuestions = [];
+    },
+    clearAnswerIds(state) {
+      state.classicAnswerIds = [];
     }
   },
   extraReducers: builder => {
     builder
-      // Continents Summary
+      // Questions Classic Quiz
       .addCase(fetchQuestionsClassic.pending, state => {
         state.loadingQuestions = true;
         state.error = null;
@@ -70,12 +105,26 @@ const quizFlowSlice = createSlice({
       .addCase(fetchQuestionsClassic.rejected, (state, action) => {
         state.loadingQuestions = false;
         state.error = action.payload as string;
+      })
+      // Answer Classic Quiz
+      .addCase(fetchAnswerClassic.pending, state => {
+        state.loadingAnswer = true;
+        state.error = null;
+      })
+      .addCase(fetchAnswerClassic.fulfilled, (state, action) => {
+        state.loadingAnswer = false;
+        state.classicAnswerIds = action.payload;
+      })
+      .addCase(fetchAnswerClassic.rejected, (state, action) => {
+        state.loadingAnswer = false;
+        state.error = action.payload as string;
       });
   }
 });
 //#endregion
 
 export const { clearQuestions } = quizFlowSlice.actions;
+export const { clearAnswerIds } = quizFlowSlice.actions;
 
 export const quizFlowStore = (state: RootState) => state.quizFlow;
 export default quizFlowSlice.reducer;

@@ -13,15 +13,18 @@ import BackArrowButton from '../../components/button/BackArrowButton';
 import {
   quizFlowStore,
   fetchQuestionsClassic,
-  clearQuestions
+  clearQuestions,
+  fetchAnswerClassic,
+  clearAnswerIds
 } from '../../store/slices/quizFlowSlice';
 import { AppDispatch } from '../../store/store';
 import CountdownTimer from '../../components/timer/CountdownTimer';
 import LeaveQuizDialog from '../../components/dialog/LeaveQuizDialog';
-import { darkBlue, paleBlue } from '../../theme';
-import { earthIcon, europeBanner } from '../../assets/_export';
+import { paleBlue } from '../../theme';
+import { europeBanner } from '../../assets/_export';
 import PrimaryButton from '../../components/button/PrimaryButton';
-import PossibleAnswers from './PossibleAnswers';
+import SingleOrMultipleAnswers from './SingleOrMultipleAnswers';
+import { getScoreEarnedOnQuestion } from './quizFlowHelper';
 
 const BoxHeaderTitle = styled(Box)(({ theme }: { theme: Theme }) => ({
   flex: 8,
@@ -67,14 +70,26 @@ const BoxQuestion = styled(Box)(({ theme }: { theme: Theme }) => ({
   boxShadow: theme.shadows[2]
 }));
 
-const BoxQuestionSentence = styled(Box)(() => ({
-  backgroundColor: darkBlue,
+const BoxQuestionSentence = styled(Box)(({ theme }: { theme: Theme }) => ({
+  backgroundColor: theme.palette.background.default,
   width: '90%',
   justifyItems: 'center',
   marginBottom: 5,
   marginTop: 10,
-  paddingBlock: 10,
-  borderRadius: 10
+  paddingBlock: 20,
+  borderRadius: 10,
+  border: '1px solid',
+  [theme.breakpoints.down('sm')]: {
+    paddingInline: 10
+  }
+}));
+
+const QuestionSentence = styled(Typography)(({ theme }: { theme: Theme }) => ({
+  color: theme.palette.primary.main,
+  fontWeight: 'bold',
+  [theme.breakpoints.down('sm')]: {
+    fontSize: '0.8rem'
+  }
 }));
 
 const BoxIcon = styled(Box)(({ theme }: { theme: Theme }) => ({
@@ -138,6 +153,7 @@ const QuizFlow = () => {
   const [countdown, setCountdown] = useState<number | null>(null);
   const [currentQuestionNumber, setCurrentQuestionNumber] = useState<number>(0);
   const [currentScore, setCurrentScore] = useState<number>(0);
+  const [answerIdsSelected, setAnswerIdsSelected] = useState<string[]>([]);
 
   //#endregion
 
@@ -148,6 +164,7 @@ const QuizFlow = () => {
     currentScore -
     (playerBestScore / totalQuestion) * (currentQuestionNumber - 1);
   const { classicQuestions } = useSelector(quizFlowStore);
+  const { classicAnswerIds } = useSelector(quizFlowStore);
 
   //#region handle methods
   const handleBackClick = () => {
@@ -170,8 +187,25 @@ const QuizFlow = () => {
     setCurrentQuestionNumber(1);
   };
 
-  const handleAnswerSelect = (idAnswer: string) => {};
+  const handleAnswerSelect = (answerIds: string[]) => {
+    console.log(answerIds);
+    setAnswerIdsSelected(answerIds);
+  };
 
+  const handleNextQuestion = () => {
+    dispatch(clearAnswerIds());
+    setCurrentQuestionNumber(currentQuestionNumber + 1);
+  };
+
+  const handleValidateAnswer = () => {
+    dispatch(
+      fetchAnswerClassic({
+        idUser: 'testId',
+        idQuiz: idQuiz,
+        idQuestion: classicQuestions[currentQuestionNumber].idQuestion
+      })
+    );
+  };
   //#endregion
   const scoreColor = () => {
     if (scoreComparedToBestScore > 0) return 'green';
@@ -179,7 +213,7 @@ const QuizFlow = () => {
     else if (scoreComparedToBestScore < 0) return 'orange';
     else return 'grey';
   };
-
+  //#region uesEffects
   useEffect(() => {
     dispatch(
       fetchQuestionsClassic({
@@ -197,6 +231,23 @@ const QuizFlow = () => {
     }
   }, [classicQuestions]);
 
+  useEffect(() => {
+    console.log(classicAnswerIds, answerIdsSelected);
+    if (classicAnswerIds.length > 0) {
+      setCurrentScore(
+        currentScore +
+          getScoreEarnedOnQuestion({
+            questionType: classicQuestions[currentQuestionNumber].questionType,
+            isTimer: classicQuestions[currentQuestionNumber].timerEnabled,
+            timerDuration: classicQuestions[currentQuestionNumber].timerSeconds,
+            // timeUsed: classicQuestions[currentQuestionNumber].timerEnabled ? 10 : ,
+            correctAnswerIds: classicAnswerIds,
+            selectedAnswerIds: answerIdsSelected
+          })
+      );
+    }
+  }, [classicAnswerIds]);
+  //#endregion
   //#region RenderComponents
 
   //#endregion
@@ -260,9 +311,9 @@ const QuizFlow = () => {
         {/* )} */}
 
         <BoxQuestionSentence>
-          <Typography variant="h3" color="secondary">
+          <QuestionSentence variant="h3">
             {classicQuestions[currentQuestionNumber].statement}
-          </Typography>
+          </QuestionSentence>
         </BoxQuestionSentence>
         <Typography
           color="primary"
@@ -274,18 +325,29 @@ const QuizFlow = () => {
         </Typography>
       </BoxQuestion>
       {/*Answers part*/}
-      <PossibleAnswers
+      <SingleOrMultipleAnswers
         classicQuestions={classicQuestions}
         currentQuestionNumber={currentQuestionNumber}
         onAnswerSelect={handleAnswerSelect}
+        questionType={classicQuestions[currentQuestionNumber].questionType}
+        rightAnswerIds={classicAnswerIds ?? []}
       />
       {/*Validation part*/}
       <PrimaryButton
         size="large"
         fullWidth
-        onClick={() => setCurrentQuestionNumber(currentQuestionNumber + 1)}
+        onClick={
+          classicAnswerIds.length === 0
+            ? handleValidateAnswer
+            : handleNextQuestion
+        }
+        sx={{ paddingBlock: 2 }}
       >
-        <Typography variant="button">Valider la réponse</Typography>
+        <Typography variant="button">
+          {classicAnswerIds.length === 0
+            ? 'Valider la réponse'
+            : 'Passer à la question suivante'}
+        </Typography>
       </PrimaryButton>
       <LeaveQuizDialog
         open={modalLeaveQuizOpen}
