@@ -386,7 +386,9 @@ const QuizFlow = () => {
       >
         <Typography variant="button">
           {isGuessPhase
-            ? 'Valider la réponse'
+            ? answerIdsSelected.length === 0 && answerTextWritten === ''
+              ? 'Passer la question'
+              : 'Valider la réponse'
             : 'Passer à la question suivante'}
         </Typography>
       </PrimaryButton>

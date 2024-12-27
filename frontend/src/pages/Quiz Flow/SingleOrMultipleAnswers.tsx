@@ -126,7 +126,7 @@ const SingleOrMultipleAnswers = ({
   }, [currentQuestionNumber]);
 
   const possibleAnswers =
-    classicQuestions[currentQuestionNumber]?.possibleAnswers || [];
+    classicQuestions[currentQuestionNumber - 1]?.possibleAnswers || [];
 
   return (
     <BoxAnswer>
