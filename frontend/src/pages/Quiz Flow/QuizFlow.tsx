@@ -159,7 +159,7 @@ const QuizFlow = () => {
   //#region useStates
   const [modalLeaveQuizOpen, setModalLeaveQuizOpen] = useState<boolean>(false);
   const [modalEndQuizOpen, setModalEndQuizOpen] = useState<boolean>(false);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [countdown, setCountdown] = useState<number | null>(null);
   const [currentQuestionNumber, setCurrentQuestionNumber] = useState<number>(0);
   const [currentScore, setCurrentScore] = useState<number>(0);
@@ -170,7 +170,6 @@ const QuizFlow = () => {
   //#endregion
 
   const idQuiz = decodeURIComponent(location.pathname.split('/').pop() || '');
-  const playerBestScore = 5000;
   const indexQuestion = currentQuestionNumber - 1;
 
   const { quizFlowClassic } = useSelector(quizFlowStore);
@@ -180,6 +179,8 @@ const QuizFlow = () => {
   const { loadingResults } = useSelector(quizFlowStore);
 
   const totalQuestion = quizFlowClassic?.questions.length || 0;
+  const playerBestScore = quizFlowClassic?.playerBestScore || 0;
+
   const scoreComparedToBestScore =
     currentScore -
     (playerBestScore / totalQuestion) * (currentQuestionNumber - 1);
@@ -213,9 +214,7 @@ const QuizFlow = () => {
   };
 
   const handleTimerComplete = () => {
-    setTimeout(() => {
-      setCountdown(null);
-    }, 0);
+    setCountdown(null);
     setCurrentQuestionNumber(1);
   };
 
@@ -338,7 +337,7 @@ const QuizFlow = () => {
   //#region RenderComponents
 
   //#endregion
-  if (isLoading) {
+  const renderLoader = () => {
     return (
       <Box
         display="flex"
@@ -349,16 +348,14 @@ const QuizFlow = () => {
         <CircularProgress size={80} />
       </Box>
     );
-  }
+  };
 
-  if (countdown !== null) {
+  const renderCountDown = () => {
+    return <CountdownTimer seconds={5} onComplete={handleTimerComplete} />;
+  };
+
+  const renderHeaderPart = () => {
     return (
-      <CountdownTimer seconds={countdown} onComplete={handleTimerComplete} />
-    );
-  }
-  return (
-    <Box>
-      {/*Header*/}
       <Box display="flex" alignContent="center">
         <Box alignContent="center" flex={2}>
           <BackArrowButton onClick={handleBackClick} />
@@ -386,9 +383,11 @@ const QuizFlow = () => {
           </Box>
         </BoxScore>
       </Box>
-      {/*Question part*/}
+    );
+  };
+  const renderQuestionPart = () => {
+    return (
       <BoxQuestion>
-        {/* {quizFlowClassic?.questions[indexQuestion].image && ( */}
         <BoxIcon>
           <QuestionIcon
             src={
@@ -397,8 +396,6 @@ const QuizFlow = () => {
             alt="question_icon"
           />
         </BoxIcon>
-        {/* )} */}
-
         <BoxQuestionSentence>
           <QuestionSentence variant="h3">
             {quizFlowClassic?.questions[indexQuestion]?.statement}
@@ -413,7 +410,19 @@ const QuizFlow = () => {
           {currentQuestionType}
         </Typography>
       </BoxQuestion>
-      {/*Answers part*/}
+    );
+  };
+  return isLoading ? (
+    renderLoader()
+  ) : countdown !== null ? (
+    renderCountDown()
+  ) : (
+    <Box>
+      {/* Header */}
+      {renderHeaderPart()}
+      {/* Question Part */}
+      {renderQuestionPart()}
+      {/* Answers Part */}
       {(currentQuestionType === QuestionTypeEnum.SimpleAnswer ||
         currentQuestionType === QuestionTypeEnum.MultipleAnswers) && (
         <SingleOrMultipleAnswers
@@ -432,7 +441,7 @@ const QuizFlow = () => {
         />
       )}
 
-      {/*Validation part*/}
+      {/* Validation Part */}
       <PrimaryButton
         size="large"
         fullWidth
@@ -455,6 +464,8 @@ const QuizFlow = () => {
               : 'Passer à la question suivante'}
         </Typography>
       </PrimaryButton>
+
+      {/* Modals */}
       <LeaveQuizDialog
         open={modalLeaveQuizOpen}
         onClose={handleContinueQuiz}

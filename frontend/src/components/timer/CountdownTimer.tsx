@@ -63,25 +63,24 @@ const CountdownTimer: React.FC<CountdownTimerProps> = ({
     if (timeLeft < -1) return;
 
     const interval = setInterval(() => {
-      setTimeLeft(prev => {
-        const newTime = prev - 0.1;
-        const newDisplay = Math.ceil(newTime);
+      const newTime = timeLeft - 0.1;
+      const newDisplay = Math.ceil(newTime);
+      if (newDisplay !== displayNumber) {
+        setAnimate(true);
+        setDisplayNumber(newDisplay);
+      }
 
-        if (newDisplay !== displayNumber) {
-          setAnimate(true);
-          setDisplayNumber(newDisplay);
-        }
-
-        if (newTime <= -1 && onComplete) {
-          onComplete();
-        }
-
-        return newTime;
-      });
+      if (newTime <= -1 && onComplete) {
+        onComplete();
+      }
+      setTimeLeft(newTime);
     }, 100);
     return () => clearInterval(interval);
   }, [timeLeft, onComplete, displayNumber]);
 
+  useEffect(() => {
+    console.log(seconds);
+  }, [seconds]);
   return (
     <CountdownGlobalBox>
       <CountdownBox>
