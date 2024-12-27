@@ -1,5 +1,5 @@
 import { Box, Checkbox, Radio, styled, Typography } from '@mui/material';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { IPossibleAnswer, QuestionTypeEnum } from '../../types/question';
 
 const BoxAnswer = styled(Box)(() => ({
@@ -121,6 +121,9 @@ const SingleOrMultipleAnswers = ({
       onAnswerSelect(Array.from(newSelection));
     }
   };
+  useEffect(() => {
+    setSelectedAnswers(new Set<string>([]));
+  }, [currentQuestionNumber]);
 
   const possibleAnswers =
     classicQuestions[currentQuestionNumber]?.possibleAnswers || [];

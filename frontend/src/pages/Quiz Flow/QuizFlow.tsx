@@ -195,6 +195,7 @@ const QuizFlow = () => {
   const handleNextQuestion = () => {
     dispatch(clearAnswerIds());
     setCurrentQuestionNumber(currentQuestionNumber + 1);
+    setAnswerIdsSelected([]);
   };
 
   const handleValidateAnswer = () => {
@@ -232,7 +233,6 @@ const QuizFlow = () => {
   }, [classicQuestions]);
 
   useEffect(() => {
-    console.log(classicAnswerIds, answerIdsSelected);
     if (classicAnswerIds.length > 0) {
       setCurrentScore(
         currentScore +

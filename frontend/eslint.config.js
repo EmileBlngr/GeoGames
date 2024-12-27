@@ -4,8 +4,7 @@ import pluginReact from 'eslint-plugin-react';
 import tsParser from '@typescript-eslint/parser';
 import pluginPrettier from 'eslint-plugin-prettier';
 import pluginImport from 'eslint-plugin-import';
-import configPrettier from 'eslint-config-prettier'; // Importez eslint-config-prettier
-
+import configPrettier from 'eslint-config-prettier';
 export default [
   {
     files: ['**/*.{js,mjs,cjs,ts,jsx,tsx}'],
