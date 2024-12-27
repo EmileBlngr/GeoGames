@@ -1,4 +1,11 @@
 /* eslint-disable no-unused-vars */
+
+export interface IQuizFlowClassic {
+  idQuiz: string;
+  title: string;
+  playerBestScore: number;
+  questions: IQuestionClassic[];
+}
 export interface IQuestionClassic {
   idQuestion: string;
   questionType: QuestionTypeEnum;

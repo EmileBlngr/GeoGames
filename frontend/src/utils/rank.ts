@@ -2,7 +2,7 @@ import { green, blue, orange, red, grey } from '@mui/material/colors';
 
 export const getRankColor = (percentage: number) => {
   if (percentage <= 1) {
-    return blue[900]; // Top 1% (bleu foncé pour marquer l'exceptionnel)
+    return blue[900]; // Top 1%
   } else if (percentage <= 3) {
     return blue[700]; // Top 3%
   } else if (percentage <= 5) {
@@ -18,10 +18,10 @@ export const getRankColor = (percentage: number) => {
   } else if (percentage <= 50) {
     return orange[500]; // Top 50%
   } else if (percentage <= 70) {
-    return red[300]; // Entre 50% et 70%
+    return red[300]; // Between 50% to 70%
   } else if (percentage <= 90) {
-    return red[500]; // Entre 70% et 90%
+    return red[500]; // Between 70% to 90%
   } else {
-    return grey[400]; // Plus de 90%
+    return grey[400]; // More than 90%
   }
 };

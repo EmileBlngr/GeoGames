@@ -14,6 +14,48 @@ export interface IAnswerVerification {
   rightTextAnswer: string;
 }
 
+export const isRightAnswerGuessed = (
+  answerInfo: IAnswerVerification
+): boolean => {
+  const {
+    questionType,
+    correctAnswerIds,
+    selectedAnswerIds,
+    textAnswer,
+    rightTextAnswer
+  } = answerInfo;
+
+  switch (questionType) {
+    case QuestionTypeEnum.SimpleAnswer:
+      // Check if there is exactly one correct answer and the selected answer matches it
+      return (
+        correctAnswerIds.length === 1 &&
+        selectedAnswerIds.length === 1 &&
+        correctAnswerIds[0] === selectedAnswerIds[0]
+      );
+
+    case QuestionTypeEnum.MultipleAnswers:
+      // Check if all selected answers match the correct answers exactly
+      if (correctAnswerIds.length !== selectedAnswerIds.length) {
+        return false;
+      }
+      return correctAnswerIds.every(answer =>
+        selectedAnswerIds.includes(answer)
+      );
+
+    case QuestionTypeEnum.TextAnswer: {
+      // Check if the text input matches the correct answer (case-insensitive and trimmed)
+      const normalizedRightText = rightTextAnswer.trim().toLowerCase();
+      const normalizedUserText = textAnswer.trim().toLowerCase();
+      return normalizedRightText === normalizedUserText;
+    }
+
+    default:
+      // Return false if the question type is unknown
+      return false;
+  }
+};
+
 export const getScoreEarnedOnQuestion = (
   timerInfo: ITimerVerification,
   answerInfo: IAnswerVerification

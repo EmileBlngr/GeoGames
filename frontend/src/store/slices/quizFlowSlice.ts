@@ -2,14 +2,16 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 import { API_GEOGAMES_URL, AppDispatch, RootState } from '../store';
 import { showNotification } from './notificationSlice';
-import { IQuestionClassic } from '../../types/question';
+import { IQuizFlowClassic } from '../../types/question';
 
 interface QuizFlowState {
-  classicQuestions: IQuestionClassic[];
+  quizFlowClassic: IQuizFlowClassic | null;
   classicSingleOrMultipleAnswerIds: string[];
   classicTextAnswer: string;
+  newRank: SendQuizResultsResponse | null;
   loadingQuestions: boolean;
   loadingAnswer: boolean;
+  loadingResults: boolean;
   error: string | null;
 }
 
@@ -19,16 +21,24 @@ interface FetchArgs {
 interface FetchQuestionsArgs extends FetchArgs {
   idQuiz: string;
 }
-
 interface FetchAnswerClassicArgs extends FetchArgs {
   idQuiz: string;
   idQuestion: string;
 }
-
+interface SendQuizResultsArgs extends FetchArgs {
+  idQuiz: string;
+  score: number;
+}
+interface SendQuizResultsResponse {
+  newRank: number;
+  totalPlayers: number;
+}
 const initialState: QuizFlowState = {
-  classicQuestions: [],
+  quizFlowClassic: null,
   classicSingleOrMultipleAnswerIds: [],
   classicTextAnswer: '',
+  newRank: null,
+  loadingResults: false,
   loadingQuestions: false,
   loadingAnswer: false,
   error: null
@@ -36,7 +46,7 @@ const initialState: QuizFlowState = {
 //#region fetch methods
 // Questions Classic Quiz
 export const fetchQuestionsClassic = createAsyncThunk<
-  IQuestionClassic[],
+  IQuizFlowClassic,
   FetchQuestionsArgs,
   { dispatch: AppDispatch }
 >(
@@ -49,7 +59,7 @@ export const fetchQuestionsClassic = createAsyncThunk<
           params: { idUser }
         }
       );
-      return response.data.questions;
+      return response.data.quiz;
     } catch (error: any) {
       dispatch(showNotification('Erreur lors du chargement des questions.'));
       return rejectWithValue(error.response.data);
@@ -102,6 +112,30 @@ export const fetchTextAnswerClassic = createAsyncThunk<
     }
   }
 );
+// Send Quiz Results
+export const sendQuizResultsClassic = createAsyncThunk<
+  SendQuizResultsResponse,
+  SendQuizResultsArgs,
+  { dispatch: AppDispatch }
+>(
+  'quizFlow/sendQuizResultsClassic',
+  async ({ idUser, idQuiz, score }, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axios.post(
+        `${API_GEOGAMES_URL}/quiz-flow/classic/results`,
+        {
+          idUser,
+          idQuiz,
+          score
+        }
+      );
+      return response.data.newRank;
+    } catch (error: any) {
+      dispatch(showNotification("Erreur lors de l'envoi des résultats."));
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
 
 //#endregion
 //#region createSlice
@@ -110,7 +144,7 @@ const quizFlowSlice = createSlice({
   initialState,
   reducers: {
     clearQuestions(state) {
-      state.classicQuestions = [];
+      state.quizFlowClassic = null;
     },
     clearAnswers(state) {
       state.classicSingleOrMultipleAnswerIds = [];
@@ -126,7 +160,7 @@ const quizFlowSlice = createSlice({
       })
       .addCase(fetchQuestionsClassic.fulfilled, (state, action) => {
         state.loadingQuestions = false;
-        state.classicQuestions = action.payload;
+        state.quizFlowClassic = action.payload;
       })
       .addCase(fetchQuestionsClassic.rejected, (state, action) => {
         state.loadingQuestions = false;
@@ -159,6 +193,19 @@ const quizFlowSlice = createSlice({
       })
       .addCase(fetchTextAnswerClassic.rejected, (state, action) => {
         state.loadingAnswer = false;
+        state.error = action.payload as string;
+      })
+      // Send Quiz Results
+      .addCase(sendQuizResultsClassic.pending, state => {
+        state.loadingResults = true;
+        state.error = null;
+      })
+      .addCase(sendQuizResultsClassic.fulfilled, (state, action) => {
+        state.loadingResults = false;
+        state.newRank = action.payload;
+      })
+      .addCase(sendQuizResultsClassic.rejected, (state, action) => {
+        state.loadingResults = false;
         state.error = action.payload as string;
       });
   }
