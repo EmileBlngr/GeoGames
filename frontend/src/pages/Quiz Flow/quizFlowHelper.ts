@@ -1,51 +1,68 @@
 import { QuestionTypeEnum } from '../../types/question';
 
-export const getScoreEarnedOnQuestion = ({
-  questionType,
-  isTimer,
-  timerDuration,
-  timeUsed,
-  correctAnswerIds,
-  selectedAnswerIds
-}: {
-  questionType: QuestionTypeEnum;
+export interface ITimerVerification {
   isTimer: boolean;
   timerDuration?: number;
   timeUsed?: number;
+}
+
+export interface IAnswerVerification {
+  questionType: QuestionTypeEnum;
   correctAnswerIds: string[];
   selectedAnswerIds: string[];
-}) => {
+  textAnswer: string;
+  rightTextAnswer: string;
+}
+
+export const getScoreEarnedOnQuestion = (
+  timerInfo: ITimerVerification,
+  answerInfo: IAnswerVerification
+) => {
+  const { isTimer, timerDuration, timeUsed } = timerInfo;
+  const {
+    questionType,
+    correctAnswerIds,
+    selectedAnswerIds,
+    textAnswer,
+    rightTextAnswer
+  } = answerInfo;
+
   let baseScore = 0;
 
-  // Phase 1: Calcul basé sur les réponses
+  // Phase 1: Score calculation based on answers
   if (questionType === QuestionTypeEnum.SimpleAnswer) {
-    // Réponse simple : tout ou rien
+    // Simple answer: all or nothing
     const isCorrect = correctAnswerIds[0] === selectedAnswerIds[0];
     baseScore = isCorrect ? 5000 : 0;
   } else if (questionType === QuestionTypeEnum.MultipleAnswers) {
-    // Réponses multiples : attribuer des points proportionnels
+    // Multiple answers: assign proportional points
     const correctSet = new Set(correctAnswerIds);
     const guessedSet = new Set(selectedAnswerIds);
 
-    // Calcul des bonnes réponses devinées
+    // Calculate correct and incorrect guesses
     const correctGuesses = [...guessedSet].filter(id => correctSet.has(id));
     const incorrectGuesses = [...guessedSet].filter(id => !correctSet.has(id));
 
-    // Points de base pour les bonnes réponses devinées
-    const pointsPerCorrect = 5000 / correctAnswerIds.length; // Score total réparti
+    // Base points for correct guesses
+    const pointsPerCorrect = 5000 / correctAnswerIds.length; // Total score distributed
     const pointsFromCorrect = correctGuesses.length * pointsPerCorrect;
 
-    // Malus pour les mauvaises réponses (optionnel : ajustable)
+    // Penalty for incorrect guesses (optional: adjustable)
     const penaltyPerIncorrect = 1000;
     const penaltyFromIncorrect = incorrectGuesses.length * penaltyPerIncorrect;
 
     baseScore = Math.max(0, pointsFromCorrect - penaltyFromIncorrect);
+  } else if (questionType === QuestionTypeEnum.TextAnswer) {
+    // Text answer: all or nothing
+    const isCorrect =
+      rightTextAnswer.toLowerCase() === textAnswer.toLowerCase(); // Case insensitive
+    baseScore = isCorrect ? 5000 : 0;
   }
 
-  // Phase 2: Ajustement avec le timer
+  // Phase 2: Timer adjustment
   if (isTimer && timerDuration && timeUsed !== undefined) {
-    const timeFactor = Math.max(0, 1 - timeUsed / timerDuration); // Pourcentage de temps restant
-    const timerImpact = (baseScore / 2) * timeFactor; // Ajuste la moitié du score
+    const timeFactor = Math.max(0, 1 - timeUsed / timerDuration); // Percentage of time remaining
+    const timerImpact = (baseScore / 2) * timeFactor; // Adjust half of the score
     baseScore = baseScore / 2 + timerImpact;
   }
 

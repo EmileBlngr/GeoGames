@@ -6,7 +6,8 @@ import { IQuestionClassic } from '../../types/question';
 
 interface QuizFlowState {
   classicQuestions: IQuestionClassic[];
-  classicAnswerIds: string[];
+  classicSingleOrMultipleAnswerIds: string[];
+  classicTextAnswer: string;
   loadingQuestions: boolean;
   loadingAnswer: boolean;
   error: string | null;
@@ -26,7 +27,8 @@ interface FetchAnswerClassicArgs extends FetchArgs {
 
 const initialState: QuizFlowState = {
   classicQuestions: [],
-  classicAnswerIds: [],
+  classicSingleOrMultipleAnswerIds: [],
+  classicTextAnswer: '',
   loadingQuestions: false,
   loadingAnswer: false,
   error: null
@@ -55,17 +57,40 @@ export const fetchQuestionsClassic = createAsyncThunk<
   }
 );
 
-// Specific Answer
-export const fetchAnswerClassic = createAsyncThunk<
+// Specific Single or multiple Answer
+export const fetchSingleOrMultipleAnswerClassic = createAsyncThunk<
   string[],
   FetchAnswerClassicArgs,
   { dispatch: AppDispatch }
 >(
-  'quizFlow/fetchAnswerClassic',
+  'quizFlow/fetchSingleOrMultipleAnswerClassic',
   async ({ idUser, idQuiz, idQuestion }, { dispatch, rejectWithValue }) => {
     try {
       const response = await axios.get(
-        `${API_GEOGAMES_URL}/quiz-flow/classic/${idQuiz}/answer/${idQuestion}`,
+        `${API_GEOGAMES_URL}/quiz-flow/classic/${idQuiz}/single-or-multiple-answer/${idQuestion}`,
+        {
+          params: { idUser }
+        }
+      );
+      return response.data.answer;
+    } catch (error: any) {
+      dispatch(showNotification('Erreur lors du chargement de la réponse.'));
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
+// Specific Text Answer
+export const fetchTextAnswerClassic = createAsyncThunk<
+  string,
+  FetchAnswerClassicArgs,
+  { dispatch: AppDispatch }
+>(
+  'quizFlow/fetchTextAnswerClassic',
+  async ({ idUser, idQuiz, idQuestion }, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axios.get(
+        `${API_GEOGAMES_URL}/quiz-flow/classic/${idQuiz}/text-answer/${idQuestion}`,
         {
           params: { idUser }
         }
@@ -87,8 +112,9 @@ const quizFlowSlice = createSlice({
     clearQuestions(state) {
       state.classicQuestions = [];
     },
-    clearAnswerIds(state) {
-      state.classicAnswerIds = [];
+    clearAnswers(state) {
+      state.classicSingleOrMultipleAnswerIds = [];
+      state.classicTextAnswer = '';
     }
   },
   extraReducers: builder => {
@@ -106,16 +132,32 @@ const quizFlowSlice = createSlice({
         state.loadingQuestions = false;
         state.error = action.payload as string;
       })
-      // Answer Classic Quiz
-      .addCase(fetchAnswerClassic.pending, state => {
+      // Single or multiple Answer Classic Quiz
+      .addCase(fetchSingleOrMultipleAnswerClassic.pending, state => {
         state.loadingAnswer = true;
         state.error = null;
       })
-      .addCase(fetchAnswerClassic.fulfilled, (state, action) => {
+      .addCase(
+        fetchSingleOrMultipleAnswerClassic.fulfilled,
+        (state, action) => {
+          state.loadingAnswer = false;
+          state.classicSingleOrMultipleAnswerIds = action.payload;
+        }
+      )
+      .addCase(fetchSingleOrMultipleAnswerClassic.rejected, (state, action) => {
         state.loadingAnswer = false;
-        state.classicAnswerIds = action.payload;
+        state.error = action.payload as string;
       })
-      .addCase(fetchAnswerClassic.rejected, (state, action) => {
+      // Text Answer Classic Quiz
+      .addCase(fetchTextAnswerClassic.pending, state => {
+        state.loadingAnswer = true;
+        state.error = null;
+      })
+      .addCase(fetchTextAnswerClassic.fulfilled, (state, action) => {
+        state.loadingAnswer = false;
+        state.classicTextAnswer = action.payload;
+      })
+      .addCase(fetchTextAnswerClassic.rejected, (state, action) => {
         state.loadingAnswer = false;
         state.error = action.payload as string;
       });
@@ -124,7 +166,7 @@ const quizFlowSlice = createSlice({
 //#endregion
 
 export const { clearQuestions } = quizFlowSlice.actions;
-export const { clearAnswerIds } = quizFlowSlice.actions;
+export const { clearAnswers } = quizFlowSlice.actions;
 
 export const quizFlowStore = (state: RootState) => state.quizFlow;
 export default quizFlowSlice.reducer;
