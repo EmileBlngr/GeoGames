@@ -176,6 +176,8 @@ const QuizFlow = () => {
   const { classicTextAnswer } = useSelector(quizFlowStore);
   const { newRank } = useSelector(quizFlowStore);
   const { loadingResults } = useSelector(quizFlowStore);
+  const { loadingAnswer } = useSelector(quizFlowStore);
+
   //#endregion
   const totalQuestion = quizFlowClassic?.questions.length || 0;
   const playerBestScore = quizFlowClassic?.playerBestScore || 0;
@@ -257,6 +259,7 @@ const QuizFlow = () => {
     dispatch(clearAnswers());
     setCurrentQuestionNumber(currentQuestionNumber + 1);
     setAnswerIdsSelected([]);
+    setAnswerTextWritten('');
   };
 
   const handleOpenEndQuizModal = () => {
@@ -338,6 +341,7 @@ const QuizFlow = () => {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Enter') {
+        if (loadingAnswer) return;
         event.preventDefault();
         if (isGuessPhase) {
           handleValidateAnswer();
@@ -480,6 +484,7 @@ const QuizFlow = () => {
       <PrimaryButton
         size="large"
         fullWidth
+        disabled={loadingAnswer}
         onClick={
           isGuessPhase
             ? handleValidateAnswer
