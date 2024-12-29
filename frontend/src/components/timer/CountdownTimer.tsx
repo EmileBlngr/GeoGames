@@ -78,9 +78,6 @@ const CountdownTimer: React.FC<CountdownTimerProps> = ({
     return () => clearInterval(interval);
   }, [timeLeft, onComplete, displayNumber]);
 
-  useEffect(() => {
-    console.log(seconds);
-  }, [seconds]);
   return (
     <CountdownGlobalBox>
       <CountdownBox>

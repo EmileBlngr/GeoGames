@@ -1,5 +1,5 @@
 import { Box, styled, TextField, Theme, Typography } from '@mui/material';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { areStringsEqual } from '../../utils/format';
 
 const BoxAnswer = styled(Box)(() => ({
@@ -78,6 +78,8 @@ const TextAnswer = ({
   onAnswerWritten: (answer: string) => void;
 }) => {
   const [writtenAnswer, setWrittenAnswer] = useState<string>('');
+  const inputRef = useRef<HTMLInputElement>(null);
+
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const newValue = event.target.value;
     setWrittenAnswer(newValue);
@@ -85,6 +87,9 @@ const TextAnswer = ({
   };
   useEffect(() => {
     setWrittenAnswer('');
+    if (inputRef.current) {
+      inputRef.current.focus();
+    }
   }, [currentQuestionNumber]);
 
   const isGuessPhase = !rightAnswer || rightAnswer === '';
@@ -97,6 +102,7 @@ const TextAnswer = ({
           Votre réponse (insensible à la casse)
         </CustomInputLabel>
         <AnswerInput
+          inputRef={inputRef}
           value={writtenAnswer}
           onChange={handleInputChange}
           variant="outlined"

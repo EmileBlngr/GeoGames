@@ -34,6 +34,7 @@ import {
 import { QuestionTypeEnum } from '../../types/question';
 import TextAnswer from './TextAnswer';
 import EndQuizDialog from '../../components/dialog/EndQuizDialog';
+import QuestionTimer from '../../components/timer/QuestionTimer';
 
 //#region styled components
 const BoxHeaderTitle = styled(Box)(({ theme }: { theme: Theme }) => ({
@@ -165,7 +166,7 @@ const QuizFlow = () => {
   const [currentRightAnswers, setCurrentRightAnswers] = useState<number>(0);
   const [answerIdsSelected, setAnswerIdsSelected] = useState<string[]>([]);
   const [answerTextWritten, setAnswerTextWritten] = useState<string>('');
-
+  const [timeUsedOnTimer, setTimeUsedOnTimer] = useState<number>(0);
   //#endregion
 
   const idQuiz = decodeURIComponent(location.pathname.split('/').pop() || '');
@@ -179,10 +180,9 @@ const QuizFlow = () => {
   //#endregion
   const totalQuestion = quizFlowClassic?.questions.length || 0;
   const playerBestScore = quizFlowClassic?.playerBestScore || 0;
-
+  const currentQuestion = quizFlowClassic?.questions[indexQuestion];
   const currentQuestionType =
-    quizFlowClassic?.questions[indexQuestion]?.questionType ||
-    QuestionTypeEnum.SimpleAnswer;
+    currentQuestion?.questionType || QuestionTypeEnum.SimpleAnswer;
 
   const isGuessPhase =
     (!classicSingleOrMultipleAnswerIds ||
@@ -193,7 +193,6 @@ const QuizFlow = () => {
     currentScore -
     (playerBestScore / totalQuestion) *
       (isGuessPhase ? currentQuestionNumber - 1 : currentQuestionNumber);
-
   //#region other methods
   const fetchQuiz = () => {
     dispatch(
@@ -242,7 +241,7 @@ const QuizFlow = () => {
     fetchQuiz();
   };
 
-  const handleTimerComplete = () => {
+  const handleCountDownComplete = () => {
     setCountdown(null);
     setCurrentQuestionNumber(1);
   };
@@ -260,6 +259,7 @@ const QuizFlow = () => {
     setCurrentQuestionNumber(currentQuestionNumber + 1);
     setAnswerIdsSelected([]);
   };
+
   const handleOpenEndQuizModal = () => {
     dispatch(
       sendQuizResultsClassic({
@@ -271,14 +271,20 @@ const QuizFlow = () => {
     setModalEndQuizOpen(true);
   };
 
+  const handleTimeUpdate = (remainingTime: number) => {
+    if (currentQuestion?.timerEnabled) {
+      setTimeUsedOnTimer(currentQuestion.timerSeconds - remainingTime);
+    }
+  };
+
   const handleValidateAnswer = () => {
-    if (!quizFlowClassic) return;
+    if (!quizFlowClassic || !currentQuestion) return;
     if (currentQuestionType === QuestionTypeEnum.TextAnswer) {
       dispatch(
         fetchTextAnswerClassic({
           idUser: 'testId',
           idQuiz: idQuiz,
-          idQuestion: quizFlowClassic?.questions[indexQuestion].idQuestion
+          idQuestion: currentQuestion.idQuestion
         })
       );
     } else if (
@@ -289,7 +295,7 @@ const QuizFlow = () => {
         fetchSingleOrMultipleAnswerClassic({
           idUser: 'testId',
           idQuiz: idQuiz,
-          idQuestion: quizFlowClassic?.questions[indexQuestion].idQuestion
+          idQuestion: currentQuestion.idQuestion
         })
       );
     }
@@ -309,11 +315,11 @@ const QuizFlow = () => {
   }, [quizFlowClassic]);
 
   useEffect(() => {
-    if (!isGuessPhase && quizFlowClassic) {
+    if (!isGuessPhase && quizFlowClassic && currentQuestion) {
       const timerInfo = {
-        isTimer: quizFlowClassic?.questions[indexQuestion].timerEnabled,
-        timerDuration: quizFlowClassic?.questions[indexQuestion].timerSeconds
-        // timeUsed: quizFlowClassic?.questions[indexQuestion].timerEnabled ? 10 : ,
+        isTimer: currentQuestion.timerEnabled,
+        timerDuration: currentQuestion.timerSeconds,
+        timeUsed: timeUsedOnTimer
       };
       const answerInfo = {
         questionType: currentQuestionType,
@@ -366,7 +372,21 @@ const QuizFlow = () => {
   };
 
   const renderCountDown = () => {
-    return <CountdownTimer seconds={0} onComplete={handleTimerComplete} />;
+    return <CountdownTimer seconds={5} onComplete={handleCountDownComplete} />;
+  };
+
+  const renderTimerPart = () => {
+    if (!currentQuestion?.timerEnabled) return null;
+
+    return (
+      <QuestionTimer
+        timerEnabled={currentQuestion.timerEnabled}
+        timerSeconds={currentQuestion.timerSeconds}
+        onTimerEnd={handleValidateAnswer}
+        pauseTimer={!isGuessPhase}
+        onTimeUpdate={handleTimeUpdate}
+      />
+    );
   };
 
   const renderHeaderPart = () => {
@@ -389,8 +409,8 @@ const QuizFlow = () => {
             />
             <ComparedScore variant="body1" sx={{ color: scoreColor() }}>
               {scoreComparedToBestScore > 0
-                ? `+${scoreComparedToBestScore}`
-                : scoreComparedToBestScore}{' '}
+                ? `+${scoreComparedToBestScore.toFixed(0)}`
+                : scoreComparedToBestScore.toFixed(0)}
             </ComparedScore>
           </Box>
           <Box alignContent="end" flex={1}>
@@ -405,15 +425,13 @@ const QuizFlow = () => {
       <BoxQuestion>
         <BoxIcon>
           <QuestionIcon
-            src={
-              quizFlowClassic?.questions[indexQuestion]?.image || europeBanner
-            }
+            src={currentQuestion?.image || europeBanner}
             alt="question_icon"
           />
         </BoxIcon>
         <BoxQuestionSentence>
           <QuestionSentence variant="h3">
-            {quizFlowClassic?.questions[indexQuestion]?.statement}
+            {currentQuestion?.statement}
           </QuestionSentence>
         </BoxQuestionSentence>
         <Typography
@@ -439,6 +457,8 @@ const QuizFlow = () => {
       {renderHeaderPart()}
       {/* Question Part */}
       {renderQuestionPart()}
+      {/* Timer Part */}
+      {renderTimerPart()}
       {/* Answers Part */}
       {(currentQuestionType === QuestionTypeEnum.SimpleAnswer ||
         currentQuestionType === QuestionTypeEnum.MultipleAnswers) && (
@@ -457,7 +477,6 @@ const QuizFlow = () => {
           rightAnswer={classicTextAnswer}
         />
       )}
-
       {/* Validation Part */}
       <PrimaryButton
         size="large"

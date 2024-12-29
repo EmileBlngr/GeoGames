@@ -69,7 +69,6 @@ export const getScoreEarnedOnQuestion = (
   } = answerInfo;
 
   let baseScore = 0;
-
   // Phase 1: Score calculation based on answers
   if (questionType === QuestionTypeEnum.SimpleAnswer) {
     // Simple answer: all or nothing
@@ -80,7 +79,6 @@ export const getScoreEarnedOnQuestion = (
     const correctSet = new Set(correctAnswerIds);
     const guessedSet = new Set(selectedAnswerIds);
 
-    // Calculate correct and incorrect guesses
     const correctGuesses = [...guessedSet].filter(id => correctSet.has(id));
     const incorrectGuesses = [...guessedSet].filter(id => !correctSet.has(id));
 
