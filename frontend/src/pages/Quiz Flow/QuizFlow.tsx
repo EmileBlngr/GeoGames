@@ -24,7 +24,6 @@ import { AppDispatch } from '../../store/store';
 import CountdownTimer from '../../components/timer/CountdownTimer';
 import LeaveQuizDialog from '../../components/dialog/LeaveQuizDialog';
 import { paleBlue } from '../../theme';
-import { europeBanner } from '../../assets/_export';
 import PrimaryButton from '../../components/button/PrimaryButton';
 import SingleOrMultipleAnswers from './SingleOrMultipleAnswers';
 import {
@@ -76,7 +75,7 @@ const BoxQuestion = styled(Box)(({ theme }: { theme: Theme }) => ({
   marginTop: 5,
   paddingBlock: 10,
   borderRadius: 10,
-  minHeight: 250,
+  minHeight: 150,
   backgroundColor: paleBlue,
   boxShadow: theme.shadows[2]
 }));
@@ -422,14 +421,14 @@ const QuizFlow = () => {
   };
   const renderQuestionPart = () => {
     return (
-      <BoxQuestion>
-        <BoxIcon>
-          <QuestionIcon
-            src={currentQuestion?.image || europeBanner}
-            alt="question_icon"
-          />
-        </BoxIcon>
-        <BoxQuestionSentence>
+      <BoxQuestion sx={{ marginBlock: currentQuestion?.image ? 1 : 5 }}>
+        {currentQuestion?.image && (
+          <BoxIcon>
+            <QuestionIcon src={currentQuestion.image} alt="question_icon" />
+          </BoxIcon>
+        )}
+
+        <BoxQuestionSentence sx={{ marginTop: currentQuestion?.image ? 0 : 3 }}>
           <QuestionSentence variant="h3">
             {currentQuestion?.statement}
           </QuestionSentence>
