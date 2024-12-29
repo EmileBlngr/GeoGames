@@ -107,8 +107,6 @@ const BoxIcon = styled(Box)(({ theme }: { theme: Theme }) => ({
   alignItems: 'center',
   justifyContent: 'center',
   maxHeight: 200,
-  width: '60%',
-  borderRadius: 20,
   backgroundColor: theme.palette.background.default,
   boxShadow: theme.shadows[1],
   marginBottom: 5

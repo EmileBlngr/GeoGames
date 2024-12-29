@@ -1,13 +1,26 @@
-import { Box, Checkbox, Radio, styled, Typography } from '@mui/material';
+import {
+  Box,
+  Checkbox,
+  Radio,
+  styled,
+  Tooltip,
+  Typography,
+  useMediaQuery,
+  useTheme
+} from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import { IPossibleAnswer, QuestionTypeEnum } from '../../types/question';
 
 const BoxAnswer = styled(Box)(() => ({
   display: 'flex',
   alignItems: 'center',
-  flexDirection: 'column',
+  justifyContent: 'center',
+  flexDirection: 'row',
   paddingBlock: 20,
-  minHeight: 100
+  minHeight: 100,
+  flexWrap: 'wrap',
+  gap: 15,
+  width: '100%'
 }));
 
 const BoxAnswerCard = styled(Box, {
@@ -56,6 +69,9 @@ const BoxAnswerCard = styled(Box, {
     transition: 'opacity 0.3s ease',
     '&:hover': {
       opacity: 1
+    },
+    [theme.breakpoints.down('sm')]: {
+      width: 'calc(100% - 10px)'
     }
   };
 });
@@ -99,18 +115,22 @@ const SingleOrMultipleAnswers = ({
   // eslint-disable-next-line no-unused-vars
   onAnswerSelect: (answerIds: string[]) => void;
 }) => {
+  const theme = useTheme();
+  const isXs = useMediaQuery(theme.breakpoints.down('xs'));
+  const isSm = useMediaQuery(theme.breakpoints.between('xs', 'sm'));
+  const isMd = useMediaQuery(theme.breakpoints.between('sm', 'md'));
+  const isLg = useMediaQuery(theme.breakpoints.between('md', 'lg'));
+
   const [selectedAnswers, setSelectedAnswers] = useState<Set<string>>(
     new Set()
   );
 
   const handleAnswerClick = (idAnswer: string) => {
     if (questionType === QuestionTypeEnum.SimpleAnswer) {
-      // Single Answer
       const newSelection = new Set<string>([idAnswer]);
       setSelectedAnswers(newSelection);
       onAnswerSelect(Array.from(newSelection));
     } else if (questionType === QuestionTypeEnum.MultipleAnswers) {
-      // Multiple Answers
       const newSelection = new Set(selectedAnswers);
       if (newSelection.has(idAnswer)) {
         newSelection.delete(idAnswer);
@@ -128,20 +148,24 @@ const SingleOrMultipleAnswers = ({
   const possibleAnswers =
     classicQuestions[currentQuestionNumber - 1]?.possibleAnswers || [];
 
+  const characterLimit = isXs ? 35 : isSm ? 30 : isMd ? 23 : isLg ? 33 : 45;
   return (
     <BoxAnswer>
-      <Box
-        display="flex"
-        justifyContent="center"
-        flexWrap="wrap"
-        gap={3}
-        width="100%"
-      >
-        {possibleAnswers.map((answer: IPossibleAnswer) => {
-          const isGuessed = selectedAnswers.has(answer.idAnswer);
-          const isCorrect = rightAnswerIds.includes(answer.idAnswer);
-          const isGuessPhase = rightAnswerIds.length === 0;
-          return (
+      {possibleAnswers.map((answer: IPossibleAnswer) => {
+        const isGuessed = selectedAnswers.has(answer.idAnswer);
+        const isCorrect = rightAnswerIds.includes(answer.idAnswer);
+        const isGuessPhase = rightAnswerIds.length === 0;
+        const displayAnswer = answer.answer.replace(
+          new RegExp(`([^\\s]{${characterLimit}})`, 'g'),
+          '$1 '
+        );
+        const isTruncated = answer.answer.length > characterLimit * 2;
+        return (
+          <Tooltip
+            title={isTruncated ? answer.answer : ''}
+            arrow
+            key={answer.idAnswer}
+          >
             <BoxAnswerCard
               key={answer.idAnswer}
               isCorrect={isCorrect}
@@ -167,12 +191,14 @@ const SingleOrMultipleAnswers = ({
                 color={isGuessed ? 'secondary' : 'black'}
                 fontWeight="bold"
               >
-                {answer.answer || '<Vide>'}
+                {isTruncated
+                  ? `${displayAnswer.slice(0, characterLimit * 2)}...`
+                  : displayAnswer}
               </Typography>
             </BoxAnswerCard>
-          );
-        })}
-      </Box>
+          </Tooltip>
+        );
+      })}
     </BoxAnswer>
   );
 };

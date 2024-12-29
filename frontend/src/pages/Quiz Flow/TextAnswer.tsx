@@ -6,15 +6,26 @@ const BoxAnswer = styled(Box)(() => ({
   display: 'flex',
   alignItems: 'center',
   flexDirection: 'column',
-  paddingBlock: 20,
-  minHeight: 100
+  paddingBlock: 15,
+  minHeight: 100,
+  justifyContent: 'center',
+  flexWrap: 'wrap',
+  gap: 10,
+  width: '100%'
+}));
+
+const CustomInputLabel = styled(Typography)(({ theme }: { theme: Theme }) => ({
+  color: theme.palette.secondary.main,
+  fontWeight: 'bold',
+  [theme.breakpoints.down('sm')]: {
+    fontSize: '0.9rem'
+  }
 }));
 
 const AnswerInput = styled(TextField)(({ theme }: { theme: Theme }) => ({
   backgroundColor: theme.palette.secondary.main,
   borderRadius: 10,
-  marginTop: 10,
-  [theme.breakpoints.down('sm')]: {}
+  marginTop: 5
 }));
 
 const BoxAnswerCard = styled(Box, {
@@ -38,11 +49,10 @@ const BoxAnswerCard = styled(Box, {
   }
   return {
     position: 'relative',
-    marginTop: 2,
     paddingInline: 25,
-    paddingBlock: 10,
+    paddingBlock: 13,
     width: '100%',
-    height: 120,
+    height: 100,
     borderRadius: 10,
     boxShadow: theme.shadows[1],
     backgroundImage: backgroundImage,
@@ -82,40 +92,32 @@ const TextAnswer = ({
     !!rightAnswer && areStringsEqual(rightAnswer, writtenAnswer);
   return (
     <BoxAnswer>
-      <Box
-        display="flex"
-        justifyContent="center"
-        flexWrap="wrap"
-        gap={3}
-        width="100%"
-      >
-        <BoxAnswerCard isGuessPhase={isGuessPhase} isCorrect={isCorrect}>
-          <Typography variant="h3" color="secondary" fontWeight="bold">
-            Votre réponse (insensible à la casse)
-          </Typography>
+      <BoxAnswerCard isGuessPhase={isGuessPhase} isCorrect={isCorrect}>
+        <CustomInputLabel variant="h3">
+          Votre réponse (insensible à la casse)
+        </CustomInputLabel>
+        <AnswerInput
+          value={writtenAnswer}
+          onChange={handleInputChange}
+          variant="outlined"
+          placeholder="Écrivez votre réponse ici"
+          fullWidth
+          size="small"
+          disabled={!isGuessPhase}
+        />
+      </BoxAnswerCard>
+      {!isGuessPhase && (
+        <BoxAnswerCard isGuessPhase={isGuessPhase} isCorrect>
+          <CustomInputLabel variant="h3">Bonne réponse</CustomInputLabel>
           <AnswerInput
-            value={writtenAnswer}
-            onChange={handleInputChange}
+            value={rightAnswer}
             variant="outlined"
-            placeholder="Écrivez votre réponse ici"
             fullWidth
+            size="small"
             disabled={!isGuessPhase}
           />
         </BoxAnswerCard>
-        {!isGuessPhase && (
-          <BoxAnswerCard isGuessPhase={isGuessPhase} isCorrect>
-            <Typography variant="h3" color="secondary" fontWeight="bold">
-              Bonne réponse
-            </Typography>
-            <AnswerInput
-              value={rightAnswer}
-              variant="outlined"
-              fullWidth
-              disabled={!isGuessPhase}
-            />
-          </BoxAnswerCard>
-        )}
-      </Box>
+      )}
     </BoxAnswer>
   );
 };
