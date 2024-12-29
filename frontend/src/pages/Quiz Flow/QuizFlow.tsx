@@ -172,13 +172,13 @@ const QuizFlow = () => {
 
   const idQuiz = decodeURIComponent(location.pathname.split('/').pop() || '');
   const indexQuestion = currentQuestionNumber - 1;
-
+  //#region store states
   const { quizFlowClassic } = useSelector(quizFlowStore);
   const { classicSingleOrMultipleAnswerIds } = useSelector(quizFlowStore);
   const { classicTextAnswer } = useSelector(quizFlowStore);
   const { newRank } = useSelector(quizFlowStore);
   const { loadingResults } = useSelector(quizFlowStore);
-
+  //#endregion
   const totalQuestion = quizFlowClassic?.questions.length || 0;
   const playerBestScore = quizFlowClassic?.playerBestScore || 0;
 
@@ -218,11 +218,6 @@ const QuizFlow = () => {
     setModalLeaveQuizOpen(true);
   };
 
-  const handleLeaveQuiz = () => {
-    handleResetAllStates();
-    navigate(-1);
-  };
-
   const handleContinueQuiz = () => {
     setModalLeaveQuizOpen(false);
     setModalEndQuizOpen(false);
@@ -235,6 +230,11 @@ const QuizFlow = () => {
     setCurrentQuestionNumber(0);
     setCurrentRightAnswers(0);
     setCurrentScore(0);
+  };
+
+  const handleLeaveQuiz = () => {
+    handleResetAllStates();
+    navigate(-1);
   };
 
   const handlePlayAgain = () => {
@@ -296,9 +296,7 @@ const QuizFlow = () => {
       );
     }
   };
-
   //#endregion
-
   //#region useEffects
   useEffect(() => {
     fetchQuiz();
@@ -356,8 +354,6 @@ const QuizFlow = () => {
 
   //#endregion
   //#region RenderComponents
-
-  //#endregion
   const renderLoader = () => {
     return (
       <Box
@@ -372,7 +368,7 @@ const QuizFlow = () => {
   };
 
   const renderCountDown = () => {
-    return <CountdownTimer seconds={5} onComplete={handleTimerComplete} />;
+    return <CountdownTimer seconds={0} onComplete={handleTimerComplete} />;
   };
 
   const renderHeaderPart = () => {
@@ -433,6 +429,8 @@ const QuizFlow = () => {
       </BoxQuestion>
     );
   };
+  //#endregion
+  //#region Render main component
   return isLoading ? (
     renderLoader()
   ) : countdown !== null ? (
@@ -510,5 +508,6 @@ const QuizFlow = () => {
       />
     </Box>
   );
+  //#endregion
 };
 export default QuizFlow;

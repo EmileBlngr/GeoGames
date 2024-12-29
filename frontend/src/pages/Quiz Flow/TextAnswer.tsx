@@ -1,5 +1,6 @@
 import { Box, styled, TextField, Theme, Typography } from '@mui/material';
 import React, { useEffect, useState } from 'react';
+import { areStringsEqual } from '../../utils/format';
 
 const BoxAnswer = styled(Box)(() => ({
   display: 'flex',
@@ -78,7 +79,7 @@ const TextAnswer = ({
 
   const isGuessPhase = !rightAnswer || rightAnswer === '';
   const isCorrect =
-    !!rightAnswer && rightAnswer.toLowerCase() === writtenAnswer.toLowerCase();
+    !!rightAnswer && areStringsEqual(rightAnswer, writtenAnswer);
   return (
     <BoxAnswer>
       <Box

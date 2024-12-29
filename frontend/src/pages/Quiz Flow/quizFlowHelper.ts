@@ -1,3 +1,4 @@
+import { areStringsEqual } from '../../utils/format';
 import { QuestionTypeEnum } from '../../types/question';
 
 export interface ITimerVerification {
@@ -44,10 +45,8 @@ export const isRightAnswerGuessed = (
       );
 
     case QuestionTypeEnum.TextAnswer: {
-      // Check if the text input matches the correct answer (case-insensitive and trimmed)
-      const normalizedRightText = rightTextAnswer.trim().toLowerCase();
-      const normalizedUserText = textAnswer.trim().toLowerCase();
-      return normalizedRightText === normalizedUserText;
+      // Check if the text input matches the correct answer
+      return areStringsEqual(rightTextAnswer, textAnswer);
     }
 
     default:
@@ -86,18 +85,17 @@ export const getScoreEarnedOnQuestion = (
     const incorrectGuesses = [...guessedSet].filter(id => !correctSet.has(id));
 
     // Base points for correct guesses
-    const pointsPerCorrect = 5000 / correctAnswerIds.length; // Total score distributed
+    const pointsPerCorrect = 5000 / correctAnswerIds.length;
     const pointsFromCorrect = correctGuesses.length * pointsPerCorrect;
 
-    // Penalty for incorrect guesses (optional: adjustable)
+    // Penalty for incorrect guesses
     const penaltyPerIncorrect = 1000;
     const penaltyFromIncorrect = incorrectGuesses.length * penaltyPerIncorrect;
 
     baseScore = Math.max(0, pointsFromCorrect - penaltyFromIncorrect);
   } else if (questionType === QuestionTypeEnum.TextAnswer) {
     // Text answer: all or nothing
-    const isCorrect =
-      rightTextAnswer.toLowerCase() === textAnswer.toLowerCase(); // Case insensitive
+    const isCorrect = areStringsEqual(rightTextAnswer, textAnswer);
     baseScore = isCorrect ? 5000 : 0;
   }
 
