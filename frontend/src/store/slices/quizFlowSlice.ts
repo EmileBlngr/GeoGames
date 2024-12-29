@@ -149,6 +149,9 @@ const quizFlowSlice = createSlice({
     clearAnswers(state) {
       state.classicSingleOrMultipleAnswerIds = [];
       state.classicTextAnswer = '';
+    },
+    clearResults(state) {
+      state.newRank = null;
     }
   },
   extraReducers: builder => {
@@ -214,6 +217,7 @@ const quizFlowSlice = createSlice({
 
 export const { clearQuestions } = quizFlowSlice.actions;
 export const { clearAnswers } = quizFlowSlice.actions;
+export const { clearResults } = quizFlowSlice.actions;
 
 export const quizFlowStore = (state: RootState) => state.quizFlow;
 export default quizFlowSlice.reducer;

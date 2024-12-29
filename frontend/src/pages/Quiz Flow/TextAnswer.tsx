@@ -77,7 +77,8 @@ const TextAnswer = ({
   }, [currentQuestionNumber]);
 
   const isGuessPhase = !rightAnswer || rightAnswer === '';
-  const isCorrect = !!rightAnswer && rightAnswer === writtenAnswer;
+  const isCorrect =
+    !!rightAnswer && rightAnswer.toLowerCase() === writtenAnswer.toLowerCase();
   return (
     <BoxAnswer>
       <Box

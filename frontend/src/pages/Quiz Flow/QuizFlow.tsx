@@ -17,7 +17,8 @@ import {
   fetchSingleOrMultipleAnswerClassic,
   clearAnswers,
   fetchTextAnswerClassic,
-  sendQuizResultsClassic
+  sendQuizResultsClassic,
+  clearResults
 } from '../../store/slices/quizFlowSlice';
 import { AppDispatch } from '../../store/store';
 import CountdownTimer from '../../components/timer/CountdownTimer';
@@ -149,12 +150,12 @@ const HeaderSubtitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
     fontSize: '0.9rem'
   }
 }));
+//#endregion
 
 const QuizFlow = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const dispatch: AppDispatch = useDispatch();
-  // const theme = useTheme();
 
   //#region useStates
   const [modalLeaveQuizOpen, setModalLeaveQuizOpen] = useState<boolean>(false);
@@ -181,24 +182,44 @@ const QuizFlow = () => {
   const totalQuestion = quizFlowClassic?.questions.length || 0;
   const playerBestScore = quizFlowClassic?.playerBestScore || 0;
 
-  const scoreComparedToBestScore =
-    currentScore -
-    (playerBestScore / totalQuestion) * (currentQuestionNumber - 1);
   const currentQuestionType =
     quizFlowClassic?.questions[indexQuestion]?.questionType ||
     QuestionTypeEnum.SimpleAnswer;
+
   const isGuessPhase =
     (!classicSingleOrMultipleAnswerIds ||
       classicSingleOrMultipleAnswerIds.length === 0) &&
     (!classicTextAnswer || classicTextAnswer === '');
 
+  const scoreComparedToBestScore =
+    currentScore -
+    (playerBestScore / totalQuestion) *
+      (isGuessPhase ? currentQuestionNumber - 1 : currentQuestionNumber);
+
+  //#region other methods
+  const fetchQuiz = () => {
+    dispatch(
+      fetchQuestionsClassic({
+        idUser: 'tempId',
+        idQuiz: idQuiz
+      })
+    );
+  };
+
+  const scoreColor = () => {
+    if (scoreComparedToBestScore > 0) return 'green';
+    else if (scoreComparedToBestScore === 0) return 'grey';
+    else if (scoreComparedToBestScore < 0) return 'orange';
+    else return 'grey';
+  };
+  //#endregion
   //#region handle methods
   const handleBackClick = () => {
     setModalLeaveQuizOpen(true);
   };
 
   const handleLeaveQuiz = () => {
-    dispatch(clearQuestions());
+    handleResetAllStates();
     navigate(-1);
   };
 
@@ -207,10 +228,20 @@ const QuizFlow = () => {
     setModalEndQuizOpen(false);
   };
 
-  const handlePlayAgain = () => {
-    navigate(`/deroulement-quiz/${quizFlowClassic?.idQuiz}`);
+  const handleResetAllStates = () => {
     dispatch(clearQuestions());
     dispatch(clearAnswers());
+    dispatch(clearResults());
+    setCurrentQuestionNumber(0);
+    setCurrentRightAnswers(0);
+    setCurrentScore(0);
+  };
+
+  const handlePlayAgain = () => {
+    setIsLoading(true);
+    handleResetAllStates();
+    handleContinueQuiz();
+    fetchQuiz();
   };
 
   const handleTimerComplete = () => {
@@ -267,20 +298,10 @@ const QuizFlow = () => {
   };
 
   //#endregion
-  const scoreColor = () => {
-    if (scoreComparedToBestScore > 0) return 'green';
-    else if (scoreComparedToBestScore === 0) return 'grey';
-    else if (scoreComparedToBestScore < 0) return 'orange';
-    else return 'grey';
-  };
+
   //#region useEffects
   useEffect(() => {
-    dispatch(
-      fetchQuestionsClassic({
-        idUser: 'tempId',
-        idQuiz: idQuiz
-      })
-    );
+    fetchQuiz();
   }, [dispatch]);
 
   useEffect(() => {
