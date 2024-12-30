@@ -10,7 +10,7 @@ import { Provider } from 'react-redux';
 import store from './store/store';
 import Home from './pages/Home';
 import geogamesTheme from './theme';
-import Screen from './pages/Screen';
+import Layout from './pages/Layout/Layout';
 import AllQuizzes from './pages/AllQuizzes';
 import MyQuizzes from './pages/MyQuizzes';
 import WorldConquest from './pages/World Conquest/WorldConquest';
@@ -20,6 +20,7 @@ import Country from './pages/World Conquest/Country';
 import QuizFlow from './pages/Quiz Flow/QuizFlow';
 import SignIn from './pages/Authentification/SignIn';
 import SignUp from './pages/Authentification/SignUp';
+import AuthentificationLayout from './pages/Layout/AuthentificationLayout';
 
 const AppContainer = styled('div')(() => ({
   height: '100%'
@@ -79,6 +80,10 @@ function App() {
       }
       switch (path) {
         case '/':
+          return 'Connexion | GeoGames';
+        case '/sign-up':
+          return 'Inscription | GeoGames';
+        case '/home':
           return 'Accueil | GeoGames';
         case '/mes-quiz':
           return 'Mes quiz | GeoGames';
@@ -109,81 +114,81 @@ function App() {
             <Route
               path="/"
               element={
-                <Screen>
+                <AuthentificationLayout>
                   <SignIn />
-                </Screen>
+                </AuthentificationLayout>
               }
             />
             <Route
               path="/sign-up"
               element={
-                <Screen>
+                <AuthentificationLayout>
                   <SignUp />
-                </Screen>
+                </AuthentificationLayout>
               }
             />
             <Route
               path="/home"
               element={
-                <Screen>
+                <Layout>
                   <Home />
-                </Screen>
+                </Layout>
               }
             />
             <Route
               path="/conquete-du-monde"
               element={
-                <Screen>
+                <Layout>
                   <WorldConquest />
-                </Screen>
+                </Layout>
               }
             />
             <Route
               path="/conquete-du-monde/:continent"
               element={
-                <Screen>
+                <Layout>
                   <Continent />
-                </Screen>
+                </Layout>
               }
             />
             <Route
               path="/conquete-du-monde/:continent/:country"
               element={
-                <Screen>
+                <Layout>
                   <Country />
-                </Screen>
+                </Layout>
               }
             />
             <Route
               path="/mes-quiz"
               element={
-                <Screen>
+                <Layout>
                   <MyQuizzes />
-                </Screen>
+                </Layout>
               }
             />
             <Route
               path="/tous-les-quiz"
               element={
-                <Screen>
+                <Layout>
                   <AllQuizzes />
-                </Screen>
+                </Layout>
               }
             />
             <Route
               path="/creation-quiz"
               element={
-                <Screen>
+                <Layout>
                   <AllQuizzes />
-                </Screen>
+                </Layout>
               }
             />
             <Route
               path="/deroulement-quiz/:idQuiz"
               element={
-                <Screen>
+                <Layout>
                   <QuizFlow />
-                </Screen>
+                </Layout>
               }
             />
           </Routes>
