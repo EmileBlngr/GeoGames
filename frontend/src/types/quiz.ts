@@ -15,6 +15,34 @@ export interface IQuizSummary {
   playersAmount?: number;
 }
 
+export interface IQuizDetail {
+  idQuiz: string;
+  title: string;
+  image: string;
+  idAuthor: string;
+  author: string;
+  quizType: QuizTypeEnum;
+  quizTag: QuizTagEnum;
+  playerRank?: number;
+  playersAmount?: number;
+  playerBestScore?: number;
+  totalQuestions: number;
+  quizGlobalRankInformations: IQuizGlobalRankInformations;
+}
+
+export interface IQuizGlobalRankInformations {
+  totalPlays: number;
+  averageScore: number;
+  top10: IPlayerRankEntry[];
+  tiesWith10th?: number; // Amount of players with the same score as the 10th player but who don't appear in the ranking
+}
+
+export interface IPlayerRankEntry {
+  playerId: string;
+  bestScore: number;
+  username: string;
+}
+
 export enum QuizTypeEnum {
   Marathon = 'Marathon',
   Classic = 'Classique'

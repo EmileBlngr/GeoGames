@@ -14,7 +14,7 @@ const RankPercentageLabel = ({ percentage }: { percentage: number }) => {
 
   return (
     <>
-      Top <RankPercentage>{percentage}%</RankPercentage> des joueurs
+      Top <RankPercentage>{percentage.toFixed(1)}%</RankPercentage> des joueurs
     </>
   );
 };
