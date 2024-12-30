@@ -8,13 +8,13 @@ export class AuthentificationController {
     this.authService = authService;
   }
 
-  async signIn(req: Request, res: Response, next: NextFunction) {
+  async signIn(req: Request, res: any, next: NextFunction) {
     try {
       const { email, password } = req.body;
       const token = await this.authService.signIn(email, password);
       return res.json({token});
     } catch (error) {
-      next(error); // Passer l'erreur à un gestionnaire d'erreurs global
+      return(error); // Passer l'erreur à un gestionnaire d'erreurs global
     }
   }
 }

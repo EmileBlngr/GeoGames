@@ -33,9 +33,9 @@ const SignIn = () => {
     const data = new FormData(event.currentTarget);
     const email = data.get('email') as string;
     const password = data.get('password') as string;
-
+    const apiUrl = process.env.API_GEOGAMES_URL || 'http://localhost:5000';
     try {
-      const response = await fetch('/auth/sign-in', {
+      const response = await fetch(`${apiUrl}/auth/sign-in`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

@@ -9,9 +9,8 @@ const authService = new AuthService();
 const authentificationController = new AuthentificationController(authService);
 
 // Définition des routes
-router.post('/sign-in', (req, res, next) => {throw new Error("TESTING WHERE MY ERROR MESSAGE GOES IN MY RESPONSE...")}
-);
+// router.post('/sign-in', (req, res, next) => {throw new Error("TESTING WHERE MY ERROR MESSAGE GOES IN MY RESPONSE...")});
 
-// router.post('/sign-in', (req, res, next) => authentificationController.signIn(req, res, next));
+router.post('/sign-in', (req, res, next) => authentificationController.signIn(req, res, next));
 
 export { router as authRoutes };
