@@ -158,5 +158,5 @@ const worldConquestSlice = createSlice({
   }
 });
 //#endregion
-export const worldConquest = (state: RootState) => state.worldConquest;
+export const worldConquestStore = (state: RootState) => state.worldConquest;
 export default worldConquestSlice.reducer;

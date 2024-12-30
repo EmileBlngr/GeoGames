@@ -1,11 +1,13 @@
 import { configureStore } from '@reduxjs/toolkit';
 import quizReducer from './slices/quizSlice';
+import quizFlowReducer from './slices/quizFlowSlice';
 import worldConquestReducer from './slices/worldConquestSlice';
 import notificationReducer from './slices/notificationSlice';
 
 const store = configureStore({
   reducer: {
     quizzes: quizReducer,
+    quizFlow: quizFlowReducer,
     worldConquest: worldConquestReducer,
     notification: notificationReducer
   },
