@@ -386,7 +386,7 @@ const QuizFlow = () => {
         timerEnabled={currentQuestion.timerEnabled}
         timerSeconds={currentQuestion.timerSeconds}
         onTimerEnd={handleValidateAnswer}
-        pauseTimer={!isGuessPhase}
+        pauseTimer={!isGuessPhase || loadingAnswer}
         onTimeUpdate={handleTimeUpdate}
       />
     );
@@ -448,39 +448,37 @@ const QuizFlow = () => {
       </BoxQuestion>
     );
   };
-  //#endregion
-  //#region Render main component
-  return isLoading ? (
-    renderLoader()
-  ) : countdown !== null ? (
-    renderCountDown()
-  ) : (
-    <Box>
-      {/* Header */}
-      {renderHeaderPart()}
-      {/* Question Part */}
-      {renderQuestionPart()}
-      {/* Timer Part */}
-      {renderTimerPart()}
-      {/* Answers Part */}
-      {(currentQuestionType === QuestionTypeEnum.SimpleAnswer ||
-        currentQuestionType === QuestionTypeEnum.MultipleAnswers) && (
+
+  const renderAnswersPart = () => {
+    if (
+      currentQuestionType === QuestionTypeEnum.SimpleAnswer ||
+      currentQuestionType === QuestionTypeEnum.MultipleAnswers
+    ) {
+      return (
         <SingleOrMultipleAnswers
           classicQuestions={quizFlowClassic?.questions || []}
           currentQuestionNumber={currentQuestionNumber}
           onAnswerSelect={handleSingleOrMultipleAnswerSelect}
           questionType={currentQuestionType}
           rightAnswerIds={classicSingleOrMultipleAnswerIds ?? []}
+          isGuessPhase={isGuessPhase && !loadingAnswer}
         />
-      )}
-      {currentQuestionType === QuestionTypeEnum.TextAnswer && (
+      );
+    }
+
+    if (currentQuestionType === QuestionTypeEnum.TextAnswer) {
+      return (
         <TextAnswer
           currentQuestionNumber={currentQuestionNumber}
           onAnswerWritten={handleTextAnswerSelect}
           rightAnswer={classicTextAnswer}
+          isGuessPhase={isGuessPhase && !loadingAnswer}
         />
-      )}
-      {/* Validation Part */}
+      );
+    }
+  };
+  const renderValidationPart = () => {
+    return (
       <PrimaryButton
         size="large"
         fullWidth
@@ -504,7 +502,26 @@ const QuizFlow = () => {
               : 'Passer à la question suivante'}
         </Typography>
       </PrimaryButton>
-
+    );
+  };
+  //#endregion
+  //#region Render main component
+  return isLoading ? (
+    renderLoader()
+  ) : countdown !== null ? (
+    renderCountDown()
+  ) : (
+    <Box>
+      {/* Header */}
+      {renderHeaderPart()}
+      {/* Question Part */}
+      {renderQuestionPart()}
+      {/* Timer Part */}
+      {renderTimerPart()}
+      {/* Answers Part */}
+      {renderAnswersPart()}
+      {/* Validation Part */}
+      {renderValidationPart()}
       {/* Modals */}
       <LeaveQuizDialog
         open={modalLeaveQuizOpen}

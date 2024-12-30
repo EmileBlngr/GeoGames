@@ -70,10 +70,12 @@ const BoxAnswerCard = styled(Box, {
 const TextAnswer = ({
   currentQuestionNumber,
   rightAnswer,
+  isGuessPhase,
   onAnswerWritten
 }: {
   currentQuestionNumber: number;
   rightAnswer: string;
+  isGuessPhase: boolean;
   // eslint-disable-next-line no-unused-vars
   onAnswerWritten: (answer: string) => void;
 }) => {
@@ -92,7 +94,6 @@ const TextAnswer = ({
     }
   }, [currentQuestionNumber]);
 
-  const isGuessPhase = !rightAnswer || rightAnswer === '';
   const isCorrect =
     !!rightAnswer && areStringsEqual(rightAnswer, writtenAnswer);
   return (

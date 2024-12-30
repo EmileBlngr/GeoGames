@@ -106,12 +106,14 @@ const SingleOrMultipleAnswers = ({
   currentQuestionNumber,
   questionType,
   rightAnswerIds,
+  isGuessPhase,
   onAnswerSelect
 }: {
   classicQuestions: any[];
   currentQuestionNumber: number;
   questionType: QuestionTypeEnum;
   rightAnswerIds: string[];
+  isGuessPhase: boolean;
   // eslint-disable-next-line no-unused-vars
   onAnswerSelect: (answerIds: string[]) => void;
 }) => {
@@ -154,7 +156,6 @@ const SingleOrMultipleAnswers = ({
       {possibleAnswers.map((answer: IPossibleAnswer) => {
         const isGuessed = selectedAnswers.has(answer.idAnswer);
         const isCorrect = rightAnswerIds.includes(answer.idAnswer);
-        const isGuessPhase = rightAnswerIds.length === 0;
         const displayAnswer = answer.answer.replace(
           new RegExp(`([^\\s]{${characterLimit}})`, 'g'),
           '$1 '
