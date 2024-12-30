@@ -18,6 +18,8 @@ import GlobalSnackbar from './snackBar/GlobalSnackBar';
 import Continent from './pages/World Conquest/Continent';
 import Country from './pages/World Conquest/Country';
 import QuizFlow from './pages/Quiz Flow/QuizFlow';
+import SignIn from './pages/Authentification/SignIn';
+import SignUp from './pages/Authentification/SignUp';
 
 const AppContainer = styled('div')(() => ({
   height: '100%'
@@ -106,6 +108,22 @@ function App() {
           <Routes>
             <Route
               path="/"
+              element={
+                <Screen>
+                  <SignIn />
+                </Screen>
+              }
+            />
+            <Route
+              path="/sign-up"
+              element={
+                <Screen>
+                  <SignUp />
+                </Screen>
+              }
+            />
+            <Route
+              path="/home"
               element={
                 <Screen>
                   <Home />
