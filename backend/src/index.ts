@@ -3,6 +3,7 @@ import swaggerUi from 'swagger-ui-express';
 import swaggerDocument from './config/swagger.json';
 import { authRoutes } from './api/routes/routes';
 import cors from 'cors';
+import opn from 'opn';
 
 const app: Application = express();
 
@@ -23,4 +24,5 @@ const PORT = 5000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
   console.log(`Swagger Docs available at http://localhost:${PORT}/swagger`);
+  opn(`http://localhost:${PORT}/swagger`);
 });
