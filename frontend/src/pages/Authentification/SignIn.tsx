@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Visibility, VisibilityOff, Google } from '@mui/icons-material';
 import {
   Box,
@@ -10,9 +10,15 @@ import {
   useTheme
 } from '@mui/material';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 import PrimaryButton from '../../components/button/PrimaryButton';
 import SecondaryButton from '../../components/button/SecondaryButton';
 import { geogamesBlue } from '../../theme';
+import { AppDispatch } from '../../store/store';
+import {
+  authentificationStore,
+  signIn
+} from '../../store/slices/authentificationSlice';
 
 const PageTitle = styled(Typography)(() => ({
   fontSize: '1.8rem'
@@ -25,40 +31,17 @@ const PageSubtitle = styled(Typography)(() => ({
 const SignIn = () => {
   const theme = useTheme();
   const navigate = useNavigate();
+  const dispatch: AppDispatch = useDispatch();
+
   const [showPassword, setShowPassword] = React.useState(false);
-  const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
+  const { token } = useSelector(authentificationStore);
 
   const handleSignIn = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const email = data.get('email') as string;
     const password = data.get('password') as string;
-    const apiUrl = process.env.API_GEOGAMES_URL || 'http://localhost:5000';
-    try {
-      const response = await fetch(`${apiUrl}/auth/sign-in`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ email, password })
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || 'Erreur de connexion');
-      }
-
-      const responseData = await response.json();
-      console.log('Connexion réussie:', responseData);
-
-      // Store token in local storage
-      localStorage.setItem('authToken', responseData.token);
-
-      // Redirect to Geogames home page
-      navigate('/home');
-    } catch (error: any) {
-      setErrorMessage(error.message);
-    }
+    dispatch(signIn({ email: email, password: password }));
   };
 
   const handleGoogleSignIn = () => {
@@ -68,6 +51,16 @@ const SignIn = () => {
   const togglePasswordVisibility = () => {
     setShowPassword(prev => !prev);
   };
+
+  useEffect(() => {
+    if (token !== '') {
+      // Store token in local storage
+      localStorage.setItem('authToken', token);
+      // Redirect to Geogames home page
+      navigate('/home');
+    }
+  }, [token]);
+
   return (
     <Box
       component="form"

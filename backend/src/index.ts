@@ -14,15 +14,13 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 app.use(express.json());
-
 // Swagger setup
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
-
+app.use('/swagger', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 // Routes
 app.use('/auth', authRoutes);
 
 const PORT = 5000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
-  console.log(`Swagger Docs available at http://localhost:${PORT}/api-docs`);
+  console.log(`Swagger Docs available at http://localhost:${PORT}/swagger`);
 });
