@@ -11,6 +11,7 @@ import store from './store/store';
 import Home from './pages/Home';
 import geogamesTheme from './theme';
 import Layout from './pages/Layout/Layout';
+import AuthentificationLayout from './pages/Layout/AuthentificationLayout';
 import AllQuizzes from './pages/AllQuizzes';
 import MyQuizzes from './pages/MyQuizzes';
 import WorldConquest from './pages/World Conquest/WorldConquest';
@@ -20,7 +21,7 @@ import Country from './pages/World Conquest/Country';
 import QuizFlow from './pages/Quiz Flow/QuizFlow';
 import SignIn from './pages/Authentification/SignIn';
 import SignUp from './pages/Authentification/SignUp';
-import AuthentificationLayout from './pages/Layout/AuthentificationLayout';
+import ProfileCreation from './pages/Authentification/ProfileCreation';
 
 const AppContainer = styled('div')(() => ({
   height: '100%'
@@ -124,6 +125,14 @@ function App() {
               element={
                 <AuthentificationLayout>
                   <SignUp />
+                </AuthentificationLayout>
+              }
+            />
+            <Route
+              path="/profile-creation"
+              element={
+                <AuthentificationLayout>
+                  <ProfileCreation />
                 </AuthentificationLayout>
               }
             />

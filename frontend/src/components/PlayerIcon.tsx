@@ -12,25 +12,27 @@ const PlayerIconContainer = styled('div')(({ theme }: { theme: Theme }) => ({
   }
 }));
 
-function stringAvatar(name: string) {
-  const nameParts = name.split(' ');
+const PlayerIcon = ({
+  playerName,
+  color
+}: {
+  playerName: string;
+  color: string;
+}) => {
+  const stringAvatar = () => {
+    const nameParts = playerName.split(' ');
 
-  return {
-    sx: {
-      bgcolor: avatarBackground
-    },
-    children: `${nameParts[0][0]}${nameParts[1] ? nameParts[1][0] : ''}`
+    return {
+      sx: {
+        bgcolor: color ?? avatarBackground
+      },
+      children: `${nameParts[0][0]}${nameParts[1] ? nameParts[1][0] : ''}`
+    };
   };
-}
-
-const PlayerIcon = ({ playerName }: { playerName: string }) => {
-  const avatarProps = stringAvatar(playerName);
+  const avatarProps = stringAvatar();
   return (
     <PlayerIconContainer>
-      <ButtonBase
-        onClick={() => null}
-        sx={{ borderRadius: '50%', backgroundColor: 'red' }}
-      >
+      <ButtonBase onClick={() => null} sx={{ borderRadius: '50%' }}>
         <Avatar sx={avatarProps.sx}>{avatarProps.children}</Avatar>
       </ButtonBase>
     </PlayerIconContainer>

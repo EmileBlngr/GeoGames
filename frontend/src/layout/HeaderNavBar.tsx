@@ -18,7 +18,7 @@ import HomeIcon from '@mui/icons-material/Home';
 import GlobeIcon from '@mui/icons-material/Public';
 import QuizIcon from '@mui/icons-material/Quiz';
 import AssignmentIcon from '@mui/icons-material/Assignment';
-import { grey, headerHeight } from '../theme';
+import { geogamesBlue, grey, headerHeight } from '../theme';
 import LogoGeoGames from '../components/LogoGeoGames';
 import PlayerIcon from '../components/PlayerIcon';
 
@@ -206,7 +206,7 @@ const HeaderNavBar = () => {
           navigate('/');
         }}
       />
-      <PlayerIcon playerName="Nateek" />
+      <PlayerIcon playerName="Nateek" color={geogamesBlue} />
     </HeaderBar>
   );
 };
