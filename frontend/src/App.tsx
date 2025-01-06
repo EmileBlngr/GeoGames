@@ -23,6 +23,9 @@ import QuizFlow from './pages/Quiz Flow/QuizFlow';
 import SignIn from './pages/Authentification/SignIn';
 import SignUp from './pages/Authentification/SignUp';
 import ProfileCreation from './pages/Authentification/ProfileCreation';
+import { AuthenticatedTemplate } from './components/authentification/AuthenticatedTemplate';
+import { UnauthenticatedTemplate } from './components/authentification/UnauthenticatedTemplate';
+import { AuthProvider } from './AuthContext';
 
 const AppContainer = styled('div')(() => ({
   height: '100%'
@@ -105,105 +108,129 @@ function App() {
     <ThemeProvider theme={geogamesTheme}>
       <Provider store={store}>
         <PersistGate loading={null} persistor={persistor}>
-          <CssBaseline />
-          <ScrollbarStyles />
-          <GlobalSnackbar />
-          <AppContainer>
-            <link
-              rel="stylesheet"
-              href="https://fonts.googleapis.com/icon?family=Material+Icons"
-            />
-            <Routes>
-              <Route
-                path="/"
-                element={
-                  <AuthentificationLayout>
-                    <SignIn />
-                  </AuthentificationLayout>
-                }
+          <AuthProvider>
+            <CssBaseline />
+            <ScrollbarStyles />
+            <GlobalSnackbar />
+            <AppContainer>
+              <link
+                rel="stylesheet"
+                href="https://fonts.googleapis.com/icon?family=Material+Icons"
               />
-              <Route
-                path="/sign-up"
-                element={
-                  <AuthentificationLayout>
-                    <SignUp />
-                  </AuthentificationLayout>
-                }
-              />
-              <Route
-                path="/profile-creation"
-                element={
-                  <AuthentificationLayout>
-                    <ProfileCreation />
-                  </AuthentificationLayout>
-                }
-              />
-              <Route
-                path="/home"
-                element={
-                  <Layout>
-                    <Home />
-                  </Layout>
-                }
-              />
-              <Route
-                path="/conquete-du-monde"
-                element={
-                  <Layout>
-                    <WorldConquest />
-                  </Layout>
-                }
-              />
-              <Route
-                path="/conquete-du-monde/:continent"
-                element={
-                  <Layout>
-                    <Continent />
-                  </Layout>
-                }
-              />
-              <Route
-                path="/conquete-du-monde/:continent/:country"
-                element={
-                  <Layout>
-                    <Country />
-                  </Layout>
-                }
-              />
-              <Route
-                path="/mes-quiz"
-                element={
-                  <Layout>
-                    <MyQuizzes />
-                  </Layout>
-                }
-              />
-              <Route
-                path="/tous-les-quiz"
-                element={
-                  <Layout>
-                    <AllQuizzes />
-                  </Layout>
-                }
-              />
-              <Route
-                path="/creation-quiz"
-                element={
-                  <Layout>
-                    <AllQuizzes />
-                  </Layout>
-                }
-              />
-              <Route
-                path="/deroulement-quiz/:idQuiz"
-                element={
-                  <Layout>
-                    <QuizFlow />
-                  </Layout>
-                }
-              />
-            </Routes>
-          </AppContainer>
+              <Routes>
+                <Route
+                  path="/"
+                  element={
+                    <UnauthenticatedTemplate>
+                      <AuthentificationLayout>
+                        <SignIn />
+                      </AuthentificationLayout>
+                    </UnauthenticatedTemplate>
+                  }
+                />
+                <Route
+                  path="/sign-up"
+                  element={
+                    <UnauthenticatedTemplate>
+                      <AuthentificationLayout>
+                        <SignUp />
+                      </AuthentificationLayout>
+                    </UnauthenticatedTemplate>
+                  }
+                />
+                <Route
+                  path="/profile-creation"
+                  element={
+                    <AuthenticatedTemplate>
+                      <Layout>
+                        <ProfileCreation />
+                      </Layout>
+                    </AuthenticatedTemplate>
+                  }
+                />
+                <Route
+                  path="/home"
+                  element={
+                    <AuthenticatedTemplate>
+                      <Layout>
+                        <Home />
+                      </Layout>
+                    </AuthenticatedTemplate>
+                  }
+                />
+                <Route
+                  path="/conquete-du-monde"
+                  element={
+                    <AuthenticatedTemplate>
+                      <Layout>
+                        <WorldConquest />
+                      </Layout>
+                    </AuthenticatedTemplate>
+                  }
+                />
+                <Route
+                  path="/conquete-du-monde/:continent"
+                  element={
+                    <AuthenticatedTemplate>
+                      <Layout>
+                        <Continent />
+                      </Layout>
+                    </AuthenticatedTemplate>
+                  }
+                />
+                <Route
+                  path="/conquete-du-monde/:continent/:country"
+                  element={
+                    <AuthenticatedTemplate>
+                      <Layout>
+                        <Country />
+                      </Layout>
+                    </AuthenticatedTemplate>
+                  }
+                />
+                <Route
+                  path="/mes-quiz"
+                  element={
+                    <AuthenticatedTemplate>
+                      <Layout>
+                        <MyQuizzes />
+                      </Layout>
+                    </AuthenticatedTemplate>
+                  }
+                />
+                <Route
+                  path="/tous-les-quiz"
+                  element={
+                    <AuthenticatedTemplate>
+                      <Layout>
+                        <AllQuizzes />
+                      </Layout>
+                    </AuthenticatedTemplate>
+                  }
+                />
+                <Route
+                  path="/creation-quiz"
+                  element={
+                    <AuthenticatedTemplate>
+                      <Layout>
+                        <AllQuizzes />
+                      </Layout>
+                    </AuthenticatedTemplate>
+                  }
+                />
+                <Route
+                  path="/deroulement-quiz/:idQuiz"
+                  element={
+                    <AuthenticatedTemplate>
+                      <Layout>
+                        <QuizFlow />
+                      </Layout>
+                    </AuthenticatedTemplate>
+                  }
+                />
+              </Routes>
+            </AppContainer>
+          </AuthProvider>
         </PersistGate>
       </Provider>
     </ThemeProvider>
