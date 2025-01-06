@@ -203,7 +203,7 @@ const HeaderNavBar = () => {
         isPrimary
         onClick={() => {
           setTab(false);
-          navigate('/');
+          navigate('/home');
         }}
       />
       <PlayerIcon playerName="Nateek" color={geogamesBlue} />

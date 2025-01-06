@@ -1,20 +1,28 @@
-import { NextFunction, Request, Response } from 'express';
+import { Express, Router, Request, Response } from 'express';
 import { AuthService } from '../../services/authService';
 
-export class AuthentificationController {
-  private authService: AuthService;
+const router = Router();
+const authService = new AuthService();
 
-  constructor(authService: AuthService) {
-    this.authService = authService;
+router.post('/sign-up', async (req: Request, res: Response) => {
+  const { username, email, password } = req.body;
+  try {
+    const { token, user } = await authService.signUp(username, email, password);
+    res.status(201).json({ token, user });
+  } catch (err: any) {
+    res.status(400).json({ error: err.message });
   }
+});
 
-  async signIn(req: Request, res: any, next: NextFunction) {
-    try {
-      const { email, password } = req.body;
-      const token = await this.authService.signIn(email, password);
-      return res.json({token});
-    } catch (error) {
-      return(error); // Passer l'erreur à un gestionnaire d'erreurs global
-    }
+router.post('/sign-in', async (req: Request, res: Response) => {
+  const { email, password } = req.body;
+  try {
+    const { token, user } = await authService.signIn(email, password);
+    res.json({ token, user });
+  } catch (err: any) {
+    res.status(400).json({ error: err.message });
   }
-}
+});
+
+export default router;
+

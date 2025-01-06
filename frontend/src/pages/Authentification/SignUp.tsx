@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import {
@@ -9,8 +9,14 @@ import {
   TextField,
   Typography
 } from '@mui/material';
+import { useDispatch, useSelector } from 'react-redux';
 import PrimaryButton from '../../components/button/PrimaryButton';
 import { geogamesBlue } from '../../theme';
+import {
+  authentificationStore,
+  signUp
+} from '../../store/slices/authentificationSlice';
+import { AppDispatch } from '../../store/store';
 
 const PageTitle = styled(Typography)(() => ({
   fontSize: '1.8rem'
@@ -21,21 +27,33 @@ const PageSubtitle = styled(Typography)(() => ({
 }));
 
 const SignUp = () => {
-  const [showPassword, setShowPassword] = React.useState(false);
   const navigate = useNavigate();
+  const dispatch: AppDispatch = useDispatch();
+  const { token } = useSelector(authentificationStore);
+  const [showPassword, setShowPassword] = React.useState(false);
 
   const handleSignUp = async (event: React.FormEvent<HTMLFormElement>) => {
-    // event.preventDefault();
-    // const data = new FormData(event.currentTarget);
-    // const email = data.get('email') as string;
-    // const password = data.get('password') as string;
-    // dispatch(signIn({ email: email, password: password }));
-    navigate('/profile-creation');
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const username = data.get('username') as string;
+    const email = data.get('email') as string;
+    const password = data.get('password') as string;
+    dispatch(signUp({ username: username, email: email, password: password }));
   };
 
   const togglePasswordVisibility = () => {
     setShowPassword(prev => !prev);
   };
+
+  useEffect(() => {
+    if (token !== '') {
+      // Store token in local storage
+      localStorage.setItem('authToken', token);
+      // Redirect to Geogames home page
+      navigate('/profile-creation');
+    }
+  }, [token]);
+
   return (
     <Box
       component="form"
@@ -57,7 +75,7 @@ const SignUp = () => {
       </PageSubtitle>
       <TextField
         label="Pseudo"
-        name="pseudo"
+        name="username"
         type="text"
         variant="outlined"
         fullWidth
