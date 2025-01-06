@@ -7,7 +7,8 @@ import {
   ThemeProvider
 } from '@mui/material';
 import { Provider } from 'react-redux';
-import store from './store/store';
+import { PersistGate } from 'redux-persist/integration/react';
+import { store, persistor } from './store/store';
 import Home from './pages/Home';
 import geogamesTheme from './theme';
 import Layout from './pages/Layout/Layout';
@@ -103,105 +104,107 @@ function App() {
   return (
     <ThemeProvider theme={geogamesTheme}>
       <Provider store={store}>
-        <CssBaseline />
-        <ScrollbarStyles />
-        <GlobalSnackbar />
-        <AppContainer>
-          <link
-            rel="stylesheet"
-            href="https://fonts.googleapis.com/icon?family=Material+Icons"
-          />
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <AuthentificationLayout>
-                  <SignIn />
-                </AuthentificationLayout>
-              }
+        <PersistGate loading={null} persistor={persistor}>
+          <CssBaseline />
+          <ScrollbarStyles />
+          <GlobalSnackbar />
+          <AppContainer>
+            <link
+              rel="stylesheet"
+              href="https://fonts.googleapis.com/icon?family=Material+Icons"
             />
-            <Route
-              path="/sign-up"
-              element={
-                <AuthentificationLayout>
-                  <SignUp />
-                </AuthentificationLayout>
-              }
-            />
-            <Route
-              path="/profile-creation"
-              element={
-                <AuthentificationLayout>
-                  <ProfileCreation />
-                </AuthentificationLayout>
-              }
-            />
-            <Route
-              path="/home"
-              element={
-                <Layout>
-                  <Home />
-                </Layout>
-              }
-            />
-            <Route
-              path="/conquete-du-monde"
-              element={
-                <Layout>
-                  <WorldConquest />
-                </Layout>
-              }
-            />
-            <Route
-              path="/conquete-du-monde/:continent"
-              element={
-                <Layout>
-                  <Continent />
-                </Layout>
-              }
-            />
-            <Route
-              path="/conquete-du-monde/:continent/:country"
-              element={
-                <Layout>
-                  <Country />
-                </Layout>
-              }
-            />
-            <Route
-              path="/mes-quiz"
-              element={
-                <Layout>
-                  <MyQuizzes />
-                </Layout>
-              }
-            />
-            <Route
-              path="/tous-les-quiz"
-              element={
-                <Layout>
-                  <AllQuizzes />
-                </Layout>
-              }
-            />
-            <Route
-              path="/creation-quiz"
-              element={
-                <Layout>
-                  <AllQuizzes />
-                </Layout>
-              }
-            />
-            <Route
-              path="/deroulement-quiz/:idQuiz"
-              element={
-                <Layout>
-                  <QuizFlow />
-                </Layout>
-              }
-            />
-          </Routes>
-        </AppContainer>
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <AuthentificationLayout>
+                    <SignIn />
+                  </AuthentificationLayout>
+                }
+              />
+              <Route
+                path="/sign-up"
+                element={
+                  <AuthentificationLayout>
+                    <SignUp />
+                  </AuthentificationLayout>
+                }
+              />
+              <Route
+                path="/profile-creation"
+                element={
+                  <AuthentificationLayout>
+                    <ProfileCreation />
+                  </AuthentificationLayout>
+                }
+              />
+              <Route
+                path="/home"
+                element={
+                  <Layout>
+                    <Home />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/conquete-du-monde"
+                element={
+                  <Layout>
+                    <WorldConquest />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/conquete-du-monde/:continent"
+                element={
+                  <Layout>
+                    <Continent />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/conquete-du-monde/:continent/:country"
+                element={
+                  <Layout>
+                    <Country />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/mes-quiz"
+                element={
+                  <Layout>
+                    <MyQuizzes />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/tous-les-quiz"
+                element={
+                  <Layout>
+                    <AllQuizzes />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/creation-quiz"
+                element={
+                  <Layout>
+                    <AllQuizzes />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/deroulement-quiz/:idQuiz"
+                element={
+                  <Layout>
+                    <QuizFlow />
+                  </Layout>
+                }
+              />
+            </Routes>
+          </AppContainer>
+        </PersistGate>
       </Provider>
     </ThemeProvider>
   );
