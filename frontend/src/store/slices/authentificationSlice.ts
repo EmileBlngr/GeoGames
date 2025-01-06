@@ -100,8 +100,9 @@ const authentificationSlice = createSlice({
   name: 'authentification',
   initialState,
   reducers: {
-    clearToken(state) {
+    logout(state) {
       state.token = '';
+      state.user = null;
     }
   },
   extraReducers: builder => {
@@ -138,7 +139,7 @@ const authentificationSlice = createSlice({
 });
 //#endregion
 
-export const { clearToken } = authentificationSlice.actions;
+export const { logout } = authentificationSlice.actions;
 
 export const authentificationStore = (state: RootState) =>
   state.authentification;

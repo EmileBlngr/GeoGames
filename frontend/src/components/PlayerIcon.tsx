@@ -14,10 +14,12 @@ const PlayerIconContainer = styled('div')(({ theme }: { theme: Theme }) => ({
 
 const PlayerIcon = ({
   playerName,
-  color
+  color,
+  onClick
 }: {
   playerName: string;
   color: string;
+  onClick?: () => void;
 }) => {
   const stringAvatar = () => {
     const nameParts = playerName.split(' ');
@@ -32,7 +34,7 @@ const PlayerIcon = ({
   const avatarProps = stringAvatar();
   return (
     <PlayerIconContainer>
-      <ButtonBase onClick={() => null} sx={{ borderRadius: '50%' }}>
+      <ButtonBase onClick={onClick} sx={{ borderRadius: '50%' }}>
         <Avatar sx={avatarProps.sx}>{avatarProps.children}</Avatar>
       </ButtonBase>
     </PlayerIconContainer>

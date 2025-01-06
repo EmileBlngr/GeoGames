@@ -8,6 +8,8 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
+  Menu,
+  MenuItem,
   Tab,
   Tabs
 } from '@mui/material';
@@ -18,11 +20,14 @@ import HomeIcon from '@mui/icons-material/Home';
 import GlobeIcon from '@mui/icons-material/Public';
 import QuizIcon from '@mui/icons-material/Quiz';
 import AssignmentIcon from '@mui/icons-material/Assignment';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { geogamesBlue, grey, headerHeight } from '../theme';
 import LogoGeoGames from '../components/LogoGeoGames';
 import PlayerIcon from '../components/PlayerIcon';
-import { authentificationStore } from '../store/slices/authentificationSlice';
+import {
+  authentificationStore,
+  logout
+} from '../store/slices/authentificationSlice';
 
 const HeaderBar = styled('div')(({ theme }: { theme: Theme }) => ({
   width: '100%',
@@ -78,6 +83,8 @@ const HeaderNavBar = () => {
     }
   });
   const [isDrawerOpen, setDrawerOpen] = useState(false);
+  const [isMenuOpen, setMenuOpen] = useState(false);
+  const dispatch = useDispatch();
 
   const handleTabChange = (event: React.SyntheticEvent, newTab: number) => {
     setTab(newTab);
@@ -90,6 +97,20 @@ const HeaderNavBar = () => {
   const handleListItemClick = (newTab: number | false) => {
     setTab(newTab);
     toggleDrawer(false);
+  };
+
+  const handleClickPlayerIcon = () => {
+    setMenuOpen(true);
+  };
+
+  const handleCloseMenu = () => {
+    setMenuOpen(false);
+  };
+
+  const handleLogout = () => {
+    dispatch(logout());
+    setMenuOpen(false);
+    navigate('/');
   };
 
   useEffect(() => {
@@ -208,7 +229,20 @@ const HeaderNavBar = () => {
           navigate('/home');
         }}
       />
-      <PlayerIcon playerName={user?.username || ''} color={geogamesBlue} />
+      <PlayerIcon
+        playerName={user?.username || ''}
+        color={geogamesBlue}
+        onClick={handleClickPlayerIcon}
+      />
+      <Menu
+        open={isMenuOpen}
+        onClose={handleCloseMenu}
+        MenuListProps={{
+          'aria-labelledby': 'basic-button'
+        }}
+      >
+        <MenuItem onClick={handleLogout}>Se déconnecter</MenuItem>
+      </Menu>
     </HeaderBar>
   );
 };
