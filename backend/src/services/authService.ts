@@ -1,6 +1,7 @@
-import User, { IUser } from '../models/User';
+import User, { IUser } from '../models/user/User';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
+import { convertToUserDto } from '../dto/converters/userConverter';
 
 export class AuthService {
   private JWT_SECRET: string = '93ae6fe6-3f9d-40e8-b7a1-f20529ab6bb7';
@@ -15,10 +16,11 @@ export class AuthService {
     if (!isMatch) {
       throw new Error('Invalid credentials');
     }
-  
+
+    const userDto = convertToUserDto(user);
     const token = jwt.sign({ id: user._id, roles: user.roles }, this.JWT_SECRET, { expiresIn: '1h' });
   
-    return { token, user };
+    return { token, user: userDto };
   }
 
   public async signUp(username: string, email: string, password: string) {
@@ -38,10 +40,11 @@ export class AuthService {
       password: hashedPassword,
     });
 
-    const user = await newUser.save();
+    const savedUser = await newUser.save();
+    const userDto = convertToUserDto(savedUser);
 
     const token = jwt.sign({ id: newUser._id, roles: newUser.roles }, this.JWT_SECRET, { expiresIn: '1h' });
 
-    return { token, user };
+    return { token, user: userDto };
   }
 }

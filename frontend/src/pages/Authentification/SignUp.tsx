@@ -47,7 +47,7 @@ const SignUp = () => {
 
   useEffect(() => {
     if (token !== '') {
-      // Store token in local storage
+      // Store identity in local storage
       localStorage.setItem('authToken', token);
       // Redirect to Geogames home page
       navigate('/profile-creation');

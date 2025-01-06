@@ -18,9 +18,11 @@ import HomeIcon from '@mui/icons-material/Home';
 import GlobeIcon from '@mui/icons-material/Public';
 import QuizIcon from '@mui/icons-material/Quiz';
 import AssignmentIcon from '@mui/icons-material/Assignment';
+import { useSelector } from 'react-redux';
 import { geogamesBlue, grey, headerHeight } from '../theme';
 import LogoGeoGames from '../components/LogoGeoGames';
 import PlayerIcon from '../components/PlayerIcon';
+import { authentificationStore } from '../store/slices/authentificationSlice';
 
 const HeaderBar = styled('div')(({ theme }: { theme: Theme }) => ({
   width: '100%',
@@ -62,7 +64,7 @@ const StyledListItemIcon = styled(ListItemIcon)(() => ({
 const HeaderNavBar = () => {
   const navigate = useNavigate();
   const currentLocation = useLocation();
-
+  const { user } = useSelector(authentificationStore);
   const [tab, setTab] = useState<number | false>(() => {
     switch (currentLocation.pathname) {
       case '/conquete-du-monde':
@@ -206,7 +208,7 @@ const HeaderNavBar = () => {
           navigate('/home');
         }}
       />
-      <PlayerIcon playerName="Nateek" color={geogamesBlue} />
+      <PlayerIcon playerName={user?.username || ''} color={geogamesBlue} />
     </HeaderBar>
   );
 };

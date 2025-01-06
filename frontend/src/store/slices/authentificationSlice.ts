@@ -2,10 +2,11 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 import { API_GEOGAMES_URL, AppDispatch, RootState } from '../store';
 import { showNotification } from './notificationSlice';
+import { IUser } from '../../types/user';
 
 interface authentificationState {
   token: string;
-  user: any;
+  user: IUser | null;
   loadingSignIn: boolean;
   loadingSignUp: boolean;
   error: string | null;
@@ -13,7 +14,7 @@ interface authentificationState {
 
 interface AuthentificationResponse {
   token: string;
-  user: any;
+  user: IUser;
 }
 
 interface FetchSignInArgs {
@@ -49,6 +50,7 @@ export const signIn = createAsyncThunk<
         email,
         password
       });
+      console.log(response.data);
       return response.data;
     } catch (error: any) {
       dispatch(
@@ -77,6 +79,7 @@ export const signUp = createAsyncThunk<
         email,
         password
       });
+      console.log(response.data);
       return response.data;
     } catch (error: any) {
       dispatch(
