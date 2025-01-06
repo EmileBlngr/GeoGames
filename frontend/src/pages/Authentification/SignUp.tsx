@@ -134,7 +134,7 @@ const SignUp = () => {
       <Typography variant="body2">
         Vous avez déjà un compte ?{' '}
         <RouterLink
-          to="/sign-in"
+          to="/"
           style={{
             color: geogamesBlue,
             fontWeight: 'bold'

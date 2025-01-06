@@ -19,7 +19,8 @@ const PlayerIcon = ({
 }: {
   playerName: string;
   color: string;
-  onClick?: () => void;
+  // eslint-disable-next-line no-unused-vars
+  onClick?: (event: React.MouseEvent<HTMLElement>) => void;
 }) => {
   const stringAvatar = () => {
     const nameParts = playerName.split(' ');

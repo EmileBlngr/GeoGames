@@ -84,6 +84,8 @@ const HeaderNavBar = () => {
   });
   const [isDrawerOpen, setDrawerOpen] = useState(false);
   const [isMenuOpen, setMenuOpen] = useState(false);
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+
   const dispatch = useDispatch();
 
   const handleTabChange = (event: React.SyntheticEvent, newTab: number) => {
@@ -99,11 +101,13 @@ const HeaderNavBar = () => {
     toggleDrawer(false);
   };
 
-  const handleClickPlayerIcon = () => {
+  const handleClickPlayerIcon = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
     setMenuOpen(true);
   };
 
   const handleCloseMenu = () => {
+    setAnchorEl(null);
     setMenuOpen(false);
   };
 
@@ -235,10 +239,19 @@ const HeaderNavBar = () => {
         onClick={handleClickPlayerIcon}
       />
       <Menu
+        anchorEl={anchorEl}
         open={isMenuOpen}
         onClose={handleCloseMenu}
         MenuListProps={{
           'aria-labelledby': 'basic-button'
+        }}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'left'
+        }}
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'left'
         }}
       >
         <MenuItem onClick={handleLogout}>Se déconnecter</MenuItem>
