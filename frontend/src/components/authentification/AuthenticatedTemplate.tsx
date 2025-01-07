@@ -3,6 +3,7 @@ import { Box } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 import { useAuth } from '../../AuthContext';
 import { geogamesBlue } from '../../theme';
+import LogoGeoGames from '../LogoGeoGames';
 
 export const AuthenticatedTemplate = ({
   children
@@ -21,6 +22,7 @@ export const AuthenticatedTemplate = ({
         fontSize="1.2rem"
         sx={{ textAlign: 'center' }}
       >
+        <LogoGeoGames isPrimary />
         Vous devez être connecté pour accéder à cette page.
         <RouterLink
           to="/"

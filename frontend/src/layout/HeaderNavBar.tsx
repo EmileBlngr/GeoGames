@@ -232,6 +232,7 @@ const HeaderNavBar = () => {
           setTab(false);
           navigate('/home');
         }}
+        sx={{ flex: 1 }}
       />
       <PlayerIcon
         playerName={user?.username || ''}
