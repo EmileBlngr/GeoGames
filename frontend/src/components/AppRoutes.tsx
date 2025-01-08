@@ -1,6 +1,6 @@
-import AuthentificationLayout from '../pages/Layout/AuthentificationLayout';
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
+import AuthentificationLayout from '../pages/Layout/AuthentificationLayout';
 import { UnauthenticatedTemplate } from './authentification/UnauthenticatedTemplate';
 import SignIn from '../pages/Authentification/SignIn';
 import SignUp from '../pages/Authentification/SignUp';
@@ -11,7 +11,7 @@ import Home from '../pages/Home';
 import WorldConquest from '../pages/World Conquest/WorldConquest';
 import Continent from '../pages/World Conquest/Continent';
 import Country from '../pages/World Conquest/Country';
-import MyQuizzes from '../pages/AllQuizzes';
+import MyQuizzes from '../pages/MyQuizzes';
 import AllQuizzes from '../pages/AllQuizzes';
 import QuizFlow from '../pages/Quiz Flow/QuizFlow';
 
@@ -41,9 +41,9 @@ export const AppRoutes = () => (
       path="/profile-creation"
       element={
         <AuthenticatedTemplate>
-          <Layout>
+          <AuthentificationLayout>
             <ProfileCreation />
-          </Layout>
+          </AuthentificationLayout>
         </AuthenticatedTemplate>
       }
     />

@@ -42,7 +42,7 @@ const ProfileCreation = () => {
         Bienvenue John !
       </PageTitle>
       <PageSubtitle variant="h2">
-        Pour commencer, complétez votre profil. (optionnel)
+        Pour commencer, veuillez compléter votre profil.
       </PageSubtitle>
       <PlayerIcon playerName="John" color="red" />
       <TextField

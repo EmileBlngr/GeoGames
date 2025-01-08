@@ -17,6 +17,9 @@ export class AuthService {
       throw new Error('Invalid credentials');
     }
 
+    // Update last login date
+    user.lastLoginDate = new Date();
+    await user.save()
     const userDto = convertToUserDto(user);
     const token = jwt.sign({ id: user._id, roles: user.roles }, this.JWT_SECRET, { expiresIn: '1h' });
   
@@ -24,27 +27,29 @@ export class AuthService {
   }
 
   public async signUp(username: string, email: string, password: string) {
-    // Verify if the email already exists
     const existingUser = await User.findOne({ email });
     if (existingUser) {
       throw new Error('Email already in use');
     }
-
-    // Hash the password
+  
     const hashedPassword = await bcrypt.hash(password, 10);
-
-    // Create a new User
+  
     const newUser = new User({
       username,
       email,
       password: hashedPassword,
     });
-
+  
     const savedUser = await newUser.save();
+  
     const userDto = convertToUserDto(savedUser);
-
-    const token = jwt.sign({ id: newUser._id, roles: newUser.roles }, this.JWT_SECRET, { expiresIn: '1h' });
-
+  
+    const token = jwt.sign(
+      { id: newUser._id, roles: newUser.roles },
+      this.JWT_SECRET,
+      { expiresIn: '1h' }
+    );
+  
     return { token, user: userDto };
   }
 }
