@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Box, styled, TextField, Typography } from '@mui/material';
+import { useDispatch } from 'react-redux';
 import PrimaryButton from '../../components/button/PrimaryButton';
 import PlayerIcon from '../../components/PlayerIcon';
 import { geogamesBlue } from '../../theme';
+import { AppDispatch } from '../../store/store';
+import { completeProfile } from '../../store/slices/userSlice';
 
 const PageTitle = styled(Typography)(() => ({
   fontSize: '1.8rem'
@@ -15,13 +18,15 @@ const PageSubtitle = styled(Typography)(() => ({
 
 const ProfileCreation = () => {
   const navigate = useNavigate();
+  const dispatch: AppDispatch = useDispatch();
+
+  const [avatarColor, setAvatarColor] = useState<string>(geogamesBlue);
 
   const handleContinue = async (event: React.FormEvent<HTMLFormElement>) => {
-    // event.preventDefault();
-    // const data = new FormData(event.currentTarget);
-    // const email = data.get('email') as string;
-    // const password = data.get('password') as string;
-    // dispatch(signIn({ email: email, password: password }));
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const country = data.get('country') as string;
+    dispatch(completeProfile({ avatarColor, country }));
     navigate('/home');
   };
 
@@ -44,7 +49,7 @@ const ProfileCreation = () => {
       <PageSubtitle variant="h2">
         Pour commencer, veuillez compléter votre profil.
       </PageSubtitle>
-      <PlayerIcon playerName="John" color="red" />
+      <PlayerIcon playerName="John" color={avatarColor} size="large" />
       <TextField
         label="Couleur de l'avatar"
         name="avatarColor"
@@ -52,10 +57,11 @@ const ProfileCreation = () => {
         variant="outlined"
         fullWidth
         required
-        defaultValue={geogamesBlue}
+        value={avatarColor}
+        onChange={e => setAvatarColor(e.target.value)}
         slotProps={{
           input: {
-            style: { color: '#000' }
+            style: { cursor: 'pointer' }
           },
           inputLabel: {
             style: { color: '#000' }

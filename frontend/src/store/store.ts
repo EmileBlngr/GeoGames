@@ -5,6 +5,7 @@ import quizReducer from './slices/quizSlice';
 import quizFlowReducer from './slices/quizFlowSlice';
 import worldConquestReducer from './slices/worldConquestSlice';
 import authentificationReducer from './slices/authentificationSlice';
+import userReducer from './slices/userSlice';
 
 import notificationReducer from './slices/notificationSlice';
 
@@ -24,6 +25,7 @@ const store = configureStore({
     quizFlow: quizFlowReducer,
     worldConquest: worldConquestReducer,
     authentification: authentificationPersistedReducer,
+    user: userReducer,
     notification: notificationReducer
   },
   middleware: getDefaultMiddleware => getDefaultMiddleware()

@@ -15,10 +15,12 @@ const PlayerIconContainer = styled('div')(({ theme }: { theme: Theme }) => ({
 const PlayerIcon = ({
   playerName,
   color,
+  size,
   onClick
 }: {
   playerName: string;
   color: string;
+  size?: 'medium' | 'large';
   // eslint-disable-next-line no-unused-vars
   onClick?: (event: React.MouseEvent<HTMLElement>) => void;
 }) => {
@@ -27,7 +29,9 @@ const PlayerIcon = ({
 
     return {
       sx: {
-        bgcolor: color ?? avatarBackground
+        bgcolor: color ?? avatarBackground,
+        padding: size === 'large' ? 5 : 0,
+        fontSize: size === 'large' ? '2rem' : '1rem'
       },
       children: `${nameParts[0][0]}${nameParts[1] ? nameParts[1][0] : ''}`
     };
