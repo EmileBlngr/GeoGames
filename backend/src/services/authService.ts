@@ -2,10 +2,11 @@ import User from '../models/user/User';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import { convertToUserDto } from '../dto/converters/userConverter';
+import dotenv from 'dotenv';
 
+dotenv.config();
 export class AuthService {
-  private JWT_SECRET: string = '93ae6fe6-3f9d-40e8-b7a1-f20529ab6bb7';
-
+  private JWT_SECRET: string = process.env.JWT_SECRET || 'error-key';
   public async signIn(email: string, password: string) {
     const user = await User.findOne({ email });
     if (!user) {

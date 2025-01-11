@@ -49,7 +49,6 @@ export const completeProfile = createAsyncThunk<
           message: 'Profil mis à jour avec succès!'
         })
       );
-      console.log(response.data);
       return response.data;
     } catch (error: any) {
       dispatch(
