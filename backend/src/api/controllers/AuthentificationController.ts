@@ -1,10 +1,10 @@
 import { Express, Router, Request, Response } from 'express';
 import { AuthService } from '../../services/authService';
 
-const router = Router();
+const authRouter = Router();
 const authService = new AuthService();
 
-router.post('/sign-up', async (req: Request, res: Response) => {
+authRouter.post('/sign-up', async (req: Request, res: Response) => {
   const { username, email, password } = req.body;
   try {
     const { token, user } = await authService.signUp(username, email, password);
@@ -14,7 +14,7 @@ router.post('/sign-up', async (req: Request, res: Response) => {
   }
 });
 
-router.post('/sign-in', async (req: Request, res: Response) => {
+authRouter.post('/sign-in', async (req: Request, res: Response) => {
   const { email, password } = req.body;
   try {
     const { token, user } = await authService.signIn(email, password);
@@ -24,5 +24,5 @@ router.post('/sign-in', async (req: Request, res: Response) => {
   }
 });
 
-export default router;
+export default authRouter;
 

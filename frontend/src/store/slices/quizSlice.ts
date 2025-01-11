@@ -3,6 +3,7 @@ import axios from 'axios';
 import { API_GEOGAMES_URL, AppDispatch, RootState } from '../store';
 import { IFiltersQuiz, IQuizDetail, IQuizSummary } from '../../types/quiz';
 import { showNotification } from './notificationSlice';
+import { StatusEnum } from '../../utils/constants';
 
 interface QuizState {
   quizzes: IQuizSummary[];
@@ -75,7 +76,12 @@ export const fetchQuizzes = createAsyncThunk<
       const { quizzes, total } = response.data;
       return { quizzes, total };
     } catch (error: any) {
-      dispatch(showNotification('Erreur lors du chargement des quiz.'));
+      dispatch(
+        showNotification({
+          status: StatusEnum.Error,
+          message: 'Erreur lors du chargement des quiz.'
+        })
+      );
       return rejectWithValue(error.response.data);
     }
   }
@@ -99,7 +105,10 @@ export const fetchRecentlyPlayedQuizzes = createAsyncThunk<
       return response.data.quizzes;
     } catch (error: any) {
       dispatch(
-        showNotification('Erreur lors du chargement des quiz récemment joués.')
+        showNotification({
+          status: StatusEnum.Error,
+          message: 'Erreur lors du chargement des quiz récemment joués.'
+        })
       );
       return rejectWithValue(error.response.data);
     }
@@ -124,9 +133,10 @@ export const fetchMostPopularQuizzes = createAsyncThunk<
       return response.data.quizzes;
     } catch (error: any) {
       dispatch(
-        showNotification(
-          'Erreur lors du chargement des quiz les plus populaires.'
-        )
+        showNotification({
+          status: StatusEnum.Error,
+          message: 'Erreur lors du chargement des quiz les plus populaires.'
+        })
       );
       return rejectWithValue(error.response.data);
     }
@@ -150,7 +160,12 @@ export const fetchMyQuizzes = createAsyncThunk<
       );
       return response.data.quizzes;
     } catch (error: any) {
-      dispatch(showNotification('Erreur lors du chargement de mes quiz.'));
+      dispatch(
+        showNotification({
+          status: StatusEnum.Error,
+          message: 'Erreur lors du chargement de mes quiz.'
+        })
+      );
       return rejectWithValue(error.response.data);
     }
   }
@@ -173,7 +188,12 @@ export const fetchNewQuizzes = createAsyncThunk<
       );
       return response.data.quizzes;
     } catch (error: any) {
-      dispatch(showNotification('Erreur lors du chargement des quiz récents.'));
+      dispatch(
+        showNotification({
+          status: StatusEnum.Error,
+          message: 'Erreur lors du chargement des quiz récents.'
+        })
+      );
       return rejectWithValue(error.response.data);
     }
   }
@@ -197,7 +217,10 @@ export const fetchQuizDetail = createAsyncThunk<
       return response.data.quizDetail;
     } catch (error: any) {
       dispatch(
-        showNotification('Erreur lors du chargement du détail du quiz.')
+        showNotification({
+          status: StatusEnum.Error,
+          message: 'Erreur lors du chargement du détail du quiz.'
+        })
       );
       return rejectWithValue(error.response.data);
     }

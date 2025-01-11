@@ -1,10 +1,11 @@
 import express, { Application } from 'express';
 import swaggerUi from 'swagger-ui-express';
 import swaggerDocument from './config/swagger.json';
-import router from './api/controllers/AuthentificationController';
+import authRouter from './api/controllers/AuthentificationController';
 import cors from 'cors';
 import opn from 'opn';
 import connectDB from './config/db';
+import userRouter from './api/controllers/UserController';
 
 const app: Application = express();
 
@@ -21,7 +22,8 @@ connectDB();
 // Swagger setup
 app.use('/swagger', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 // Routes
-app.use('/auth', router);
+app.use('/auth', authRouter);
+app.use('/user', userRouter);
 
 const PORT = 5000;
 app.listen(PORT, () => {

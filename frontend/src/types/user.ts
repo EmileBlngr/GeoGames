@@ -4,6 +4,7 @@ export interface IUser {
   username: string;
   email: string;
   roles: UserRolesEnum[];
+  avatarColor: string;
 }
 
 export enum UserRolesEnum {

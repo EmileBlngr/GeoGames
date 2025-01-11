@@ -47,7 +47,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     () => ({ isAuthenticated, token, logout }),
     [isAuthenticated, token, logout]
   );
-
   return (
     <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>
   );

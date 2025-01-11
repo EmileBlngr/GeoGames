@@ -3,10 +3,11 @@ import axios from 'axios';
 import { API_GEOGAMES_URL, AppDispatch, RootState } from '../store';
 import { showNotification } from './notificationSlice';
 import { IUser } from '../../types/user';
+import { StatusEnum } from '../../utils/constants';
+import { setUser } from './userSlice';
 
-interface authentificationState {
+export interface authentificationState {
   token: string;
-  user: IUser | null;
   loadingSignIn: boolean;
   loadingSignUp: boolean;
   error: string | null;
@@ -30,7 +31,6 @@ interface FetchSignUpArgs {
 
 const initialState: authentificationState = {
   token: '',
-  user: null,
   loadingSignIn: false,
   loadingSignUp: false,
   error: null
@@ -50,14 +50,16 @@ export const signIn = createAsyncThunk<
         email,
         password
       });
+      dispatch(setUser(response.data.user));
       return response.data;
     } catch (error: any) {
       dispatch(
-        showNotification(
-          "Erreur lors de l'authentification: ".concat(
+        showNotification({
+          status: StatusEnum.Error,
+          message: "Erreur lors de l'authentification: ".concat(
             error.response.data.error
           )
-        )
+        })
       );
       return rejectWithValue(error.response.data);
     }
@@ -78,31 +80,35 @@ export const signUp = createAsyncThunk<
         email,
         password
       });
+      dispatch(setUser(response.data.user));
       return response.data;
     } catch (error: any) {
       dispatch(
-        showNotification(
-          'Erreur lors de la création du compte: '.concat(
+        showNotification({
+          status: StatusEnum.Error,
+          message: 'Erreur lors de la création du compte: '.concat(
             error.response.data.error
           )
-        )
+        })
       );
       return rejectWithValue(error.response.data);
     }
   }
 );
 
+export const logout = createAsyncThunk<void, void, { dispatch: AppDispatch }>(
+  'auth/logout',
+  async (_, { dispatch }) => {
+    dispatch(setUser(null));
+  }
+);
+
 //#endregion
 //#region createSlice
-const authentificationSlice = createSlice({
+const authentificationSlice: any = createSlice({
   name: 'authentification',
   initialState,
-  reducers: {
-    logout(state) {
-      state.token = '';
-      state.user = null;
-    }
-  },
+  reducers: {},
   extraReducers: builder => {
     builder
       // Sign In
@@ -113,7 +119,6 @@ const authentificationSlice = createSlice({
       .addCase(signIn.fulfilled, (state, action) => {
         state.loadingSignIn = false;
         state.token = action.payload.token;
-        state.user = action.payload.user;
       })
       .addCase(signIn.rejected, (state, action) => {
         state.loadingSignIn = false;
@@ -127,18 +132,18 @@ const authentificationSlice = createSlice({
       .addCase(signUp.fulfilled, (state, action) => {
         state.loadingSignUp = false;
         state.token = action.payload.token;
-        state.user = action.payload.user;
       })
       .addCase(signUp.rejected, (state, action) => {
         state.loadingSignUp = false;
         state.error = action.payload as string;
+      })
+      .addCase(logout.fulfilled, state => {
+        state.token = '';
       });
   }
 });
 //#endregion
 
-export const { logout } = authentificationSlice.actions;
-
 export const authentificationStore = (state: RootState) =>
   state.authentification;
-export default authentificationSlice.reducer;
+export const authentificationReducer = authentificationSlice.reducer;

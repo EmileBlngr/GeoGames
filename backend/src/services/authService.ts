@@ -1,4 +1,4 @@
-import User, { IUser } from '../models/user/User';
+import User from '../models/user/User';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import { convertToUserDto } from '../dto/converters/userConverter';

@@ -6,7 +6,6 @@ export interface IQuizPlayed extends Document {
   bestScoreDate: Date | null;
   lastPlayedAt: Date | null;
   playCount: number;
-  ranking: number | null;
 }
 
 export const QuizPlayedSchema = new Schema({

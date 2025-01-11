@@ -20,14 +20,13 @@ import HomeIcon from '@mui/icons-material/Home';
 import GlobeIcon from '@mui/icons-material/Public';
 import QuizIcon from '@mui/icons-material/Quiz';
 import AssignmentIcon from '@mui/icons-material/Assignment';
-import { useDispatch, useSelector } from 'react-redux';
-import { geogamesBlue, grey, headerHeight } from '../theme';
+import { useSelector } from 'react-redux';
+import { avatarBackground, grey, headerHeight } from '../theme';
 import LogoGeoGames from '../components/LogoGeoGames';
 import PlayerIcon from '../components/PlayerIcon';
-import {
-  authentificationStore,
-  logout
-} from '../store/slices/authentificationSlice';
+import { userStore } from '../store/slices/userSlice';
+import { logout } from '../store/slices/authentificationSlice';
+import { useAppDispatch } from '../store/store';
 
 const HeaderBar = styled('div')(({ theme }: { theme: Theme }) => ({
   width: '100%',
@@ -69,7 +68,7 @@ const StyledListItemIcon = styled(ListItemIcon)(() => ({
 const HeaderNavBar = () => {
   const navigate = useNavigate();
   const currentLocation = useLocation();
-  const { user } = useSelector(authentificationStore);
+  const { user } = useSelector(userStore);
   const [tab, setTab] = useState<number | false>(() => {
     switch (currentLocation.pathname) {
       case '/conquete-du-monde':
@@ -86,7 +85,7 @@ const HeaderNavBar = () => {
   const [isMenuOpen, setMenuOpen] = useState(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const handleTabChange = (event: React.SyntheticEvent, newTab: number) => {
     setTab(newTab);
@@ -236,7 +235,7 @@ const HeaderNavBar = () => {
       />
       <PlayerIcon
         playerName={user?.username || ''}
-        color={geogamesBlue}
+        color={user?.avatarColor || avatarBackground}
         onClick={handleClickPlayerIcon}
       />
       <Menu

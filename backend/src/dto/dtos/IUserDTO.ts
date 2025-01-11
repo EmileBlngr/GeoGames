@@ -5,4 +5,5 @@ export interface IUserDTO {
     username: string;
     email: string;
     roles: UserRolesEnum;
+    avatarColor: string;
   }

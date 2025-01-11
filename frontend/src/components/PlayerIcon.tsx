@@ -25,7 +25,7 @@ const PlayerIcon = ({
   onClick?: (event: React.MouseEvent<HTMLElement>) => void;
 }) => {
   const stringAvatar = () => {
-    const nameParts = playerName.split(' ');
+    const nameParts = playerName.toUpperCase().split(' ');
 
     return {
       sx: {
