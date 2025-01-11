@@ -5,7 +5,7 @@ import { StatusEnum } from './utils/constants';
 import { store } from './store/store';
 
 const axiosInstance: AxiosInstance = axios.create({
-  baseURL: process.env.API_GEOGAMES_URL || 'http://localhost:5000',
+  baseURL: process.env.REACT_APP_API_GEOGAMES_URL || 'http://localhost:5000',
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json'
@@ -18,7 +18,7 @@ axiosInstance.interceptors.response.use(
       const { status } = error.response;
       const { message } = error.message;
 
-      // If 403, token expired, open expired session modal
+      // If 403, token expired, expired session notification and logout
       if (status === 401 || message === 'Token expired') {
         store.dispatch(
           showNotification({

@@ -54,6 +54,6 @@ export type AppDispatch = typeof store.dispatch;
 export const useAppDispatch = () => useDispatch<AppDispatch>();
 
 export const API_GEOGAMES_URL: string =
-  process.env.API_GEOGAMES_URL || 'http://localhost:5000';
+  process.env.REACT_APP_API_GEOGAMES_URL || 'http://localhost:5000';
 
 export { store, persistor };
