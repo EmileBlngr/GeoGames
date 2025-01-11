@@ -48,7 +48,7 @@ export class AuthService {
     const token = jwt.sign(
       { id: newUser._id, roles: newUser.roles },
       this.JWT_SECRET,
-      { expiresIn: '1h' }
+      { expiresIn: '1h'  }
     );
   
     return { token, user: userDto };

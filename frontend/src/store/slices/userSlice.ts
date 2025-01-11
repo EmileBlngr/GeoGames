@@ -1,9 +1,9 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import axios from 'axios';
 import { API_GEOGAMES_URL, RootState } from '../store';
 import { showNotification } from './notificationSlice';
 import { StatusEnum } from '../../utils/constants';
 import { IUser } from '../../types/user';
+import axiosInstance from '../../axiosConfig';
 
 interface userState {
   user: IUser | null;
@@ -34,7 +34,7 @@ export const completeProfile = createAsyncThunk<
     try {
       const state: RootState = getState() as RootState;
       const { token } = state.authentification;
-      const response = await axios.post(
+      const response = await axiosInstance.post(
         `${API_GEOGAMES_URL}/user/complete-profile`,
         { avatarColor, country },
         {

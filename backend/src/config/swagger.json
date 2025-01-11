@@ -86,6 +86,66 @@
             }
           }
         }
+      },
+      "/user/complete-profile": {
+        "post": {
+          "summary": "Complete user profile",
+          "description": "Updates the user's avatar color and country.",
+          "parameters": [
+            {
+              "name": "Authorization",
+              "in": "header",
+              "required": true,
+              "description": "Bearer token for authentication",
+              "schema": { "type": "string" }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "avatarColor": {
+                      "type": "string",
+                      "description": "Color for the user's avatar"
+                    },
+                    "country": {
+                      "type": "string",
+                      "description": "The country where the user is located"
+                    }
+                  },
+                  "required": ["avatarColor", "country"]
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {
+              "description": "Profile successfully updated",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "user": {
+                        "type": "object",
+                        "properties": {
+                          "username": { "type": "string" },
+                          "email": { "type": "string" },
+                          "avatarColor": { "type": "string" },
+                          "country": { "type": "string" }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "400": { "description": "Bad request or missing fields" }
+          }
+        }
       }
     }
   }

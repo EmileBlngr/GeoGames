@@ -25,7 +25,7 @@ const GlobalSnackbar = () => {
     if (isOpen) {
       const timer = setTimeout(() => {
         dispatch(hideNotification());
-      }, 3000);
+      }, 5000);
 
       return () => clearTimeout(timer);
     }
@@ -36,7 +36,7 @@ const GlobalSnackbar = () => {
   };
 
   return (
-    <Snackbar open={isOpen} autoHideDuration={3000} onClose={handleClose}>
+    <Snackbar open={isOpen} autoHideDuration={5000} onClose={handleClose}>
       <StyledAlert
         onClose={handleClose}
         severity="error"
