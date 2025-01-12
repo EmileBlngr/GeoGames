@@ -1,11 +1,11 @@
 import express, { Application } from 'express';
 import swaggerUi from 'swagger-ui-express';
 import swaggerDocument from './config/swagger.json';
-import authRouter from './api/controllers/AuthentificationController';
 import cors from 'cors';
 import opn from 'opn';
 import connectDB from './config/db';
 import userRouter from './api/controllers/UserController';
+import authRouter from './api/controllers/AuthentificationController';
 
 const app: Application = express();
 
@@ -14,7 +14,6 @@ const corsOptions = {
   methods: ['GET', 'POST', 'PUT', 'DELETE'], // authorized methods
   allowedHeaders: ['Content-Type', 'Authorization'], // headers autorized
 };
-
 app.use(cors(corsOptions));
 app.use(express.json());
 // Connect to MongoDB
