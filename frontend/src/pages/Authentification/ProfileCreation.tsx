@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Box, styled, TextField, Typography } from '@mui/material';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import PrimaryButton from '../../components/button/PrimaryButton';
 import PlayerIcon from '../../components/PlayerIcon';
 import { geogamesBlue } from '../../theme';
 import { AppDispatch } from '../../store/store';
-import { completeProfile } from '../../store/slices/userSlice';
+import { completeProfile, userStore } from '../../store/slices/userSlice';
 
 const PageTitle = styled(Typography)(() => ({
   fontSize: '1.8rem'
@@ -20,6 +20,7 @@ const ProfileCreation = () => {
   const navigate = useNavigate();
   const dispatch: AppDispatch = useDispatch();
 
+  const { user } = useSelector(userStore);
   const [avatarColor, setAvatarColor] = useState<string>(geogamesBlue);
 
   const handleContinue = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -44,12 +45,16 @@ const ProfileCreation = () => {
       }}
     >
       <PageTitle variant="h1" sx={{ paddingTop: 0 }}>
-        Bienvenue John !
+        Bienvenue {user?.username} !
       </PageTitle>
       <PageSubtitle variant="h2">
         Pour commencer, veuillez compléter votre profil.
       </PageSubtitle>
-      <PlayerIcon playerName="John" color={avatarColor} size="large" />
+      <PlayerIcon
+        playerName={user?.username || 'Joueur'}
+        color={avatarColor}
+        size="large"
+      />
       <TextField
         label="Couleur de l'avatar"
         name="avatarColor"
