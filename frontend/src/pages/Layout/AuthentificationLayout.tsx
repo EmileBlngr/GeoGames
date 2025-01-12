@@ -28,6 +28,9 @@ const GlobalContentBox = styled(Box)(({ theme }: { theme: Theme }) => ({
   flexDirection: 'column',
   backgroundColor: theme.palette.background.default,
   overflowY: 'auto',
+  [theme.breakpoints.down('md')]: {
+    width: '75%'
+  },
   [theme.breakpoints.down('sm')]: {
     width: '100%',
     overflowY: 'scroll'

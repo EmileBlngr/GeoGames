@@ -3,6 +3,7 @@ import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import { convertToUserDto } from '../dto/converters/userConverter';
 import dotenv from 'dotenv';
+import { validateUsername, validateEmail, validatePassword } from '../validators/auth/authValidator';
 
 dotenv.config();
 export class AuthService {
@@ -28,6 +29,17 @@ export class AuthService {
   }
 
   public async signUp(username: string, email: string, password: string) {
+    if (!validateUsername(username)) {
+      throw new Error('Invalid username. Must contain 2-20 characters, including at least one letter, and only letters, numbers, dashes, or underscores.');
+    }
+  
+    if (!validateEmail(email)) {
+      throw new Error('Invalid email format.');
+    }
+  
+    if (!validatePassword(password)) {
+      throw new Error('Invalid password. Must contain 8-64 characters, including one uppercase, one lowercase, one number, and one special character.');
+    }
     const existingUser = await User.findOne({ email });
     if (existingUser) {
       throw new Error('Email already in use');

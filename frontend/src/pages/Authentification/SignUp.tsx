@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import {
@@ -7,7 +7,9 @@ import {
   InputAdornment,
   styled,
   TextField,
-  Typography
+  Theme,
+  Typography,
+  useTheme
 } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import PrimaryButton from '../../components/button/PrimaryButton';
@@ -28,17 +30,66 @@ const PageSubtitle = styled(Typography)(() => ({
 
 const SignUp = () => {
   const navigate = useNavigate();
+  const theme: Theme = useTheme();
   const dispatch: AppDispatch = useDispatch();
   const { token } = useSelector(authentificationStore);
-  const [showPassword, setShowPassword] = React.useState(false);
+  const [password, setPassword] = useState('');
+  const [username, setUsername] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [passwordError, setPasswordError] = useState(false);
+  const [usernameError, setUsernameError] = useState(false);
+  const passwordErrorMessage: string =
+    'Le mot de passe doit contenir entre 8 et 64 caractères, dont une majuscule, une minuscule, un chiffre et un caractère spécial.';
+  const usernameErrorMessage: string =
+    'Le pseudo doit contenir entre 2 et 20 caractères, avec au moins une lettre. Seules les lettres, chiffres, tirets et underscores sont autorisés.';
+
+  const isPasswordValid = (passwordInput: string) => {
+    // Validation : At least 8 characters, one uppercase, one lowercase, one number, one special character
+    // Maximum length: 64 characters
+    const passwordRegex =
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,64}$/;
+    if (passwordRegex.test(passwordInput)) return true;
+    else return false;
+  };
+
+  const isUsernameValid = (usernameInput: string) => {
+    // Validation : Username must contain 2-20 characters including at least one letter.
+    // Allowed characters: letters (a-z, A-Z), numbers (0-9), dashes (-), underscores (_).
+    // No spaces allowed.
+    const usernameRegex = /^(?=.*[a-zA-Z])[a-zA-Z0-9_-]{2,20}$/;
+    if (usernameRegex.test(usernameInput)) return true;
+    else return false;
+  };
 
   const handleSignUp = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const username = data.get('username') as string;
     const email = data.get('email') as string;
-    const password = data.get('password') as string;
+    if (!isPasswordValid(password)) {
+      alert(passwordErrorMessage);
+      return;
+    }
+    if (!isUsernameValid(username)) {
+      alert(usernameErrorMessage);
+      return;
+    }
     dispatch(signUp({ username: username, email: email, password: password }));
+  };
+
+  const handlePasswordChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { value } = event.target;
+    setPassword(value);
+
+    const isValid = isPasswordValid(value);
+    setPasswordError(!isValid);
+  };
+
+  const handleUsernameChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { value } = event.target;
+    setUsername(value);
+
+    const isValid = isUsernameValid(value);
+    setUsernameError(!isValid);
   };
 
   const togglePasswordVisibility = () => {
@@ -77,15 +128,20 @@ const SignUp = () => {
         label="Pseudo"
         name="username"
         type="text"
+        autoComplete="off"
         variant="outlined"
+        value={username}
+        onChange={handleUsernameChange}
         fullWidth
         required
+        error={usernameError}
+        helperText={usernameError ? usernameErrorMessage : ''}
         slotProps={{
-          input: {
-            style: { color: '#000' }
-          },
           inputLabel: {
-            style: { color: '#000' }
+            style: { color: usernameError ? 'red' : theme.palette.primary.main }
+          },
+          formHelperText: {
+            style: { color: usernameError ? 'red' : 'inherit' }
           }
         }}
       />
@@ -108,13 +164,17 @@ const SignUp = () => {
       <TextField
         label="Mot de passe"
         name="password"
+        autoComplete="new-password"
         type={showPassword ? 'text' : 'password'}
         variant="outlined"
+        value={password}
+        onChange={handlePasswordChange}
         fullWidth
         required
+        error={passwordError}
+        helperText={passwordError ? passwordErrorMessage : ''}
         slotProps={{
           input: {
-            style: { color: '#000' },
             endAdornment: (
               <InputAdornment position="end">
                 <IconButton onClick={togglePasswordVisibility} edge="end">
@@ -123,8 +183,11 @@ const SignUp = () => {
               </InputAdornment>
             )
           },
+          formHelperText: {
+            style: { color: passwordError ? 'red' : 'inherit' }
+          },
           inputLabel: {
-            style: { color: '#000' }
+            style: { color: passwordError ? 'red' : theme.palette.primary.main }
           }
         }}
       />
