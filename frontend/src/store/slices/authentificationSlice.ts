@@ -10,6 +10,7 @@ export interface authentificationState {
   token: string;
   loadingSignIn: boolean;
   loadingSignUp: boolean;
+  loadingLoginGoogle: boolean;
   error: string | null;
 }
 
@@ -18,21 +19,26 @@ interface AuthentificationResponse {
   user: IUser;
 }
 
-interface FetchSignInArgs {
+interface SignInArgs {
   email: string;
   password: string;
 }
 
-interface FetchSignUpArgs {
+interface SignUpArgs {
   username: string;
   email: string;
   password: string;
+}
+
+interface LoginGoogleArgs {
+  googleToken: string;
 }
 
 const initialState: authentificationState = {
   token: '',
   loadingSignIn: false,
   loadingSignUp: false,
+  loadingLoginGoogle: false,
   error: null
 };
 
@@ -40,7 +46,7 @@ const initialState: authentificationState = {
 // Sign In
 export const signIn = createAsyncThunk<
   AuthentificationResponse,
-  FetchSignInArgs,
+  SignInArgs,
   { dispatch: AppDispatch }
 >(
   'auth/sign-in',
@@ -69,7 +75,7 @@ export const signIn = createAsyncThunk<
 // Sign Up
 export const signUp = createAsyncThunk<
   AuthentificationResponse,
-  FetchSignUpArgs,
+  SignUpArgs,
   { dispatch: AppDispatch }
 >(
   'auth/sign-up',
@@ -87,6 +93,37 @@ export const signUp = createAsyncThunk<
         showNotification({
           status: StatusEnum.Error,
           message: 'Erreur lors de la création du compte: '.concat(
+            error.response.data.error
+          )
+        })
+      );
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
+// Sign Up
+export const googleLogin = createAsyncThunk<
+  AuthentificationResponse,
+  LoginGoogleArgs,
+  { dispatch: AppDispatch }
+>(
+  'auth/google-login',
+  async ({ googleToken }, { dispatch, rejectWithValue }) => {
+    try {
+      const response = await axios.post(
+        `${API_GEOGAMES_URL}/auth/google-login`,
+        {
+          googleToken
+        }
+      );
+      dispatch(setUser(response.data.user));
+      return response.data;
+    } catch (error: any) {
+      dispatch(
+        showNotification({
+          status: StatusEnum.Error,
+          message: 'Erreur lors de la connexion au compte google: '.concat(
             error.response.data.error
           )
         })
@@ -137,6 +174,20 @@ const authentificationSlice: any = createSlice({
         state.loadingSignUp = false;
         state.error = action.payload as string;
       })
+      // Login Google
+      .addCase(googleLogin.pending, state => {
+        state.loadingLoginGoogle = true;
+        state.error = null;
+      })
+      .addCase(googleLogin.fulfilled, (state, action) => {
+        state.loadingLoginGoogle = false;
+        state.token = action.payload.token;
+      })
+      .addCase(googleLogin.rejected, (state, action) => {
+        state.loadingLoginGoogle = false;
+        state.error = action.payload as string;
+      })
+      // Logout
       .addCase(logout.fulfilled, state => {
         state.token = '';
       });

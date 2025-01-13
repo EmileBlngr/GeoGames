@@ -1,24 +1,23 @@
 import React, { useEffect } from 'react';
-import { Visibility, VisibilityOff, Google } from '@mui/icons-material';
+import { Visibility, VisibilityOff } from '@mui/icons-material';
 import {
   Box,
   IconButton,
   InputAdornment,
   styled,
   TextField,
-  Typography,
-  useTheme
+  Typography
 } from '@mui/material';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import PrimaryButton from '../../components/button/PrimaryButton';
-import SecondaryButton from '../../components/button/SecondaryButton';
 import { geogamesBlue } from '../../theme';
 import { AppDispatch } from '../../store/store';
 import {
   authentificationStore,
   signIn
 } from '../../store/slices/authentificationSlice';
+import GoogleLogin from '../../components/GoogleLogin';
 
 const PageTitle = styled(Typography)(() => ({
   fontSize: '1.8rem'
@@ -29,7 +28,6 @@ const PageSubtitle = styled(Typography)(() => ({
 }));
 
 const SignIn = () => {
-  const theme = useTheme();
   const navigate = useNavigate();
   const dispatch: AppDispatch = useDispatch();
 
@@ -42,10 +40,6 @@ const SignIn = () => {
     const email = data.get('email') as string;
     const password = data.get('password') as string;
     dispatch(signIn({ email: email, password: password }));
-  };
-
-  const handleGoogleSignIn = () => {
-    console.log('Connexion avec Google');
   };
 
   const togglePasswordVisibility = () => {
@@ -132,16 +126,7 @@ const SignIn = () => {
       <PrimaryButton type="submit" variant="contained" fullWidth size="large">
         Se connecter
       </PrimaryButton>
-      <SecondaryButton
-        onClick={handleGoogleSignIn}
-        variant="outlined"
-        fullWidth
-        size="medium"
-        sx={{ borderRadius: 1, boxShadow: theme.shadows[1] }}
-      >
-        <Google />
-        Connexion avec Google
-      </SecondaryButton>
+      <GoogleLogin />
       <Typography variant="body2">
         Vous n&apos;avez pas de compte ?{' '}
         <RouterLink
