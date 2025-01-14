@@ -147,7 +147,7 @@
           }
         }
       },
-      "/google-login": {
+      "/auth/google-login": {
       "post": {
         "summary": "Sign in or sign up using google",
         "description": "Allow a user to login using a google token",
