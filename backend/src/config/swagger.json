@@ -146,7 +146,58 @@
             "400": { "description": "Bad request or missing fields" }
           }
         }
+      },
+      "/google-login": {
+      "post": {
+        "summary": "Sign in or sign up using google",
+        "description": "Allow a user to login using a google token",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "googleToken": {
+                    "type": "string",
+                    "description": "The authentification token provided by Google."
+                  }
+                },
+                "required": ["googleToken"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "token": {
+                      "type": "string",
+                      "description": "The access token of the authenticated user"
+                    },
+                    "user": {
+                        "type": "object",
+                        "properties": {
+                          "username": { "type": "string" },
+                          "email": { "type": "string" },
+                          "avatarColor": { "type": "string" },
+                          "country": { "type": "string" }
+                        }
+                      }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Bad request or missing fields" }
+        }
       }
+    }
     }
   }
   

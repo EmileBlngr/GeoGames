@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
 import SecondaryButton from './button/SecondaryButton';
 import { AppDispatch } from '../store/store';
-import { useDispatch } from 'react-redux';
 import { googleLogin } from '../store/slices/authentificationSlice';
 
 const GoogleLogin = () => {

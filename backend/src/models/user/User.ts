@@ -7,6 +7,7 @@ export interface IUser extends Document {
   username: string;
   email: string;
   password: string;
+  isGoogleLogin: boolean;
   roles: string[];
   lastLoginDate: Date | null;
   country: string | null;  
@@ -19,7 +20,8 @@ const UserSchema: Schema = new Schema(
   {
     username: { type: String, required: true, unique: true },
     email: { type: String, required: true, unique: true },
-    password: { type: String, required: true },
+    password: { type: String },
+    isGoogleLogin: { type: Boolean, default: false },
     roles: { type: [String], default: [UserRolesEnum.Player] },
     lastLoginDate: { type: Date, default: Date.now },
     country: { type: String, default: null },
