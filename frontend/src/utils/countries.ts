@@ -3,7 +3,7 @@ interface CountryType {
   label: string;
 }
 
-const countries: readonly CountryType[] = [
+export const countriesWithCode: readonly CountryType[] = [
   { code: 'AD', label: 'Andorre' },
   { code: 'AE', label: 'Émirats arabes unis' },
   { code: 'AF', label: 'Afghanistan' },

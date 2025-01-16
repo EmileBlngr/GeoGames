@@ -1,12 +1,19 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Box, styled, TextField, Typography } from '@mui/material';
+import {
+  Autocomplete,
+  Box,
+  styled,
+  TextField,
+  Typography
+} from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import PrimaryButton from '../../components/button/PrimaryButton';
 import PlayerIcon from '../../components/PlayerIcon';
 import { geogamesBlue } from '../../theme';
 import { AppDispatch } from '../../store/store';
 import { completeProfile, userStore } from '../../store/slices/userSlice';
+import { countriesWithCode } from '../../utils/countries';
 
 const PageTitle = styled(Typography)(() => ({
   fontSize: '1.8rem'
@@ -73,20 +80,47 @@ const ProfileCreation = () => {
           }
         }}
       />
-      <TextField
-        label="Pays"
-        name="country"
-        type="text"
-        variant="outlined"
-        fullWidth
-        slotProps={{
-          input: {
-            style: { color: '#000' }
-          },
-          inputLabel: {
-            style: { color: '#000' }
-          }
+      <Autocomplete
+        id="country-select-demo"
+        sx={{ width: '100%' }}
+        options={countriesWithCode}
+        autoHighlight
+        getOptionLabel={option => option.label}
+        renderOption={(props, option) => {
+          const { ...optionProps } = props;
+          return (
+            <Box
+              component="li"
+              sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
+              {...optionProps}
+            >
+              <img
+                loading="lazy"
+                width="20"
+                srcSet={`https://flagcdn.com/w40/${option.code.toLowerCase()}.png 2x`}
+                src={`https://flagcdn.com/w20/${option.code.toLowerCase()}.png`}
+                alt=""
+              />
+              {option.label}
+            </Box>
+          );
         }}
+        renderInput={params => (
+          <TextField
+            {...params}
+            name="country"
+            label="Votre pays"
+            slotProps={{
+              inputLabel: {
+                style: { color: '#000' }
+              },
+              htmlInput: {
+                ...params.inputProps,
+                autoComplete: 'new-password' // disable autocomplete and autofill
+              }
+            }}
+          />
+        )}
       />
       <PrimaryButton type="submit" variant="contained" fullWidth size="large">
         Continuer
