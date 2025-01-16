@@ -19,6 +19,8 @@ import CloseIcon from '@mui/icons-material/Close';
 import HomeIcon from '@mui/icons-material/Home';
 import GlobeIcon from '@mui/icons-material/Public';
 import QuizIcon from '@mui/icons-material/Quiz';
+import LogoutIcon from '@mui/icons-material/Logout';
+import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import AssignmentIcon from '@mui/icons-material/Assignment';
 import { useSelector } from 'react-redux';
 import { avatarBackground, grey, headerHeight } from '../theme';
@@ -114,6 +116,11 @@ const HeaderNavBar = () => {
     dispatch(logout());
     setMenuOpen(false);
     navigate('/');
+  };
+
+  const handleProfile = () => {
+    setMenuOpen(false);
+    navigate('/profile');
   };
 
   useEffect(() => {
@@ -254,7 +261,18 @@ const HeaderNavBar = () => {
           horizontal: 'left'
         }}
       >
-        <MenuItem onClick={handleLogout}>Se déconnecter</MenuItem>
+        <MenuItem onClick={handleProfile}>
+          <ListItemIcon>
+            <AccountCircleIcon fontSize="small" />
+          </ListItemIcon>
+          Mon profil
+        </MenuItem>
+        <MenuItem onClick={handleLogout}>
+          <ListItemIcon>
+            <LogoutIcon fontSize="small" />
+          </ListItemIcon>
+          Se déconnecter
+        </MenuItem>
       </Menu>
     </HeaderBar>
   );

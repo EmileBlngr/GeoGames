@@ -79,8 +79,10 @@ const SignIn = () => {
         name="email"
         type="email"
         variant="outlined"
+        sx={{ marginBlock: 2 }}
         fullWidth
         required
+        autoComplete="email"
         slotProps={{
           input: {
             style: { color: '#000' }
