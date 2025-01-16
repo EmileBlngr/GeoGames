@@ -1,4 +1,4 @@
-import { Avatar, ButtonBase, styled, Theme } from '@mui/material';
+import { Avatar, IconButton, styled, Theme } from '@mui/material';
 import React from 'react';
 import { avatarBackground } from '../theme';
 
@@ -39,9 +39,14 @@ const PlayerIcon = ({
   const avatarProps = stringAvatar();
   return (
     <PlayerIconContainer>
-      <ButtonBase onClick={onClick} sx={{ borderRadius: '50%' }}>
+      <IconButton
+        onClick={onClick}
+        size={size}
+        sx={{ ml: 2 }}
+        aria-haspopup="true"
+      >
         <Avatar sx={avatarProps.sx}>{avatarProps.children}</Avatar>
-      </ButtonBase>
+      </IconButton>
     </PlayerIconContainer>
   );
 };

@@ -14,6 +14,7 @@ import Country from '../pages/World Conquest/Country';
 import MyQuizzes from '../pages/MyQuizzes';
 import AllQuizzes from '../pages/AllQuizzes';
 import QuizFlow from '../pages/Quiz Flow/QuizFlow';
+import Profile from '../pages/Authentification/Profile';
 
 export const AppRoutes = () => (
   <Routes>
@@ -44,6 +45,16 @@ export const AppRoutes = () => (
           <AuthentificationLayout>
             <ProfileCreation />
           </AuthentificationLayout>
+        </AuthenticatedTemplate>
+      }
+    />
+    <Route
+      path="/profile"
+      element={
+        <AuthenticatedTemplate>
+          <Layout>
+            <Profile />
+          </Layout>
         </AuthenticatedTemplate>
       }
     />

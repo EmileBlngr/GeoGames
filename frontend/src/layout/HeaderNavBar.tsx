@@ -262,13 +262,13 @@ const HeaderNavBar = () => {
         }}
       >
         <MenuItem onClick={handleProfile}>
-          <ListItemIcon>
+          <ListItemIcon sx={{ color: 'primary.main' }}>
             <AccountCircleIcon fontSize="small" />
           </ListItemIcon>
           Mon profil
         </MenuItem>
         <MenuItem onClick={handleLogout}>
-          <ListItemIcon>
+          <ListItemIcon sx={{ color: 'primary.main' }}>
             <LogoutIcon fontSize="small" />
           </ListItemIcon>
           Se déconnecter
