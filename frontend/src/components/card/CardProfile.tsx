@@ -7,8 +7,11 @@ import {
   Theme,
   Typography
 } from '@mui/material';
-import { earthIcon } from '../../assets/_export';
+import { useSelector } from 'react-redux';
 import PlayerIcon from '../PlayerIcon';
+import { userStore } from '../../store/slices/userSlice';
+import { avatarBackground } from '../../theme';
+import CountryFlag from '../CountryFlag';
 
 interface ICardProfileProps {}
 
@@ -60,7 +63,7 @@ const CardRightSection = styled(Box)(() => ({
 const CardMiddleSection = styled(Box)(() => ({
   flex: 3,
   display: 'flex',
-  flexDirection: 'column'
+  flexDirection: 'row'
 }));
 
 const ProfileCard = styled(Card)(({ theme }: { theme: Theme }) => ({
@@ -69,13 +72,20 @@ const ProfileCard = styled(Card)(({ theme }: { theme: Theme }) => ({
 
 // eslint-disable-next-line no-empty-pattern
 const CardProfile = ({}: ICardProfileProps) => {
+  const { user } = useSelector(userStore);
+
   const card = (
     <ProfileCardContent>
       <CardLeftSection>
-        <PlayerIcon playerName="Nateek" color="blue" size="large" />
+        <PlayerIcon
+          playerName={user?.username ?? ''}
+          color={user?.avatarColor ?? avatarBackground}
+          size="large"
+        />
       </CardLeftSection>
       <CardMiddleSection>
-        <ProfileSubtitle variant="h2">Nateek</ProfileSubtitle>
+        <CountryFlag countryName={user?.country ?? ''} />
+        <ProfileSubtitle variant="h2">{user?.username ?? ''}</ProfileSubtitle>
       </CardMiddleSection>
       <CardRightSection>
         <ProfileSubtitle variant="h2">Test</ProfileSubtitle>
