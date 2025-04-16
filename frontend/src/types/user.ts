@@ -6,6 +6,7 @@ export interface IUser {
   roles: UserRolesEnum[];
   avatarColor: string;
   country: string;
+  registrationDate: Date;
 }
 
 export enum UserRolesEnum {

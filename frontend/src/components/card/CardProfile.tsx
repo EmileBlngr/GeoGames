@@ -3,6 +3,7 @@ import {
   Box,
   Card,
   CardContent,
+  Divider,
   styled,
   Theme,
   Typography
@@ -15,18 +16,6 @@ import CountryFlag from '../CountryFlag';
 
 interface ICardProfileProps {}
 
-const ProfileTitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
-  color: theme.palette.text.secondary,
-  letterSpacing: 2,
-  flex: 1,
-  [theme.breakpoints.up('lg')]: {
-    fontSize: '1.75rem'
-  },
-  [theme.breakpoints.down('xs')]: {
-    fontSize: '1rem'
-  }
-}));
-
 const ProfileSubtitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: theme.palette.text.secondary,
   letterSpacing: 1,
@@ -37,11 +26,21 @@ const ProfileSubtitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   }
 }));
 
+const ProfileStats = styled(Typography)(({ theme }: { theme: Theme }) => ({
+  color: theme.palette.text.secondary,
+  letterSpacing: 1,
+  paddingBlock: 0,
+  fontSize: '0.9rem',
+  [theme.breakpoints.down('xs')]: {
+    fontSize: '0.8rem'
+  }
+}));
+
 const ProfileCardContent = styled(CardContent)(
   ({ theme }: { theme: Theme }) => ({
     backgroundImage: theme.palette.card.gradient,
     minWidth: 275,
-    height: 200,
+    height: 232,
     padding: 30,
     display: 'flex',
     flexDirection: 'row'
@@ -55,6 +54,8 @@ const CardLeftSection = styled(Box)(() => ({
 }));
 
 const CardRightSection = styled(Box)(() => ({
+  padding: 15,
+  borderRadius: 20,
   flex: 2,
   display: 'flex',
   flexDirection: 'column'
@@ -62,8 +63,15 @@ const CardRightSection = styled(Box)(() => ({
 
 const CardMiddleSection = styled(Box)(() => ({
   flex: 3,
+  alignItems: 'center',
   display: 'flex',
   flexDirection: 'row'
+}));
+
+const UsernameSection = styled(Box)(() => ({
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'flex-start'
 }));
 
 const ProfileCard = styled(Card)(({ theme }: { theme: Theme }) => ({
@@ -85,11 +93,31 @@ const CardProfile = ({}: ICardProfileProps) => {
       </CardLeftSection>
       <CardMiddleSection>
         <CountryFlag countryName={user?.country ?? ''} />
-        <ProfileSubtitle variant="h2">{user?.username ?? ''}</ProfileSubtitle>
+        <UsernameSection>
+          <ProfileSubtitle variant="h1">{user?.username ?? ''}</ProfileSubtitle>
+          {user?.registrationDate && (
+            <ProfileSubtitle variant="caption">
+              Membre depuis le{' '}
+              {new Date(user.registrationDate).toLocaleDateString('fr-FR')}
+            </ProfileSubtitle>
+          )}
+        </UsernameSection>
       </CardMiddleSection>
       <CardRightSection>
-        <ProfileSubtitle variant="h2">Test</ProfileSubtitle>
-        <ProfileSubtitle>% du monde</ProfileSubtitle>
+        <ProfileStats>Joués</ProfileStats>
+        <ProfileStats sx={{}}>
+          <strong>1765</strong> parties (<strong>109</strong> quiz)
+        </ProfileStats>
+        <Divider sx={{ marginBlock: 0.5 }} />
+        <ProfileStats>Quiz créés</ProfileStats>
+        <ProfileStats>
+          <strong>5</strong>
+        </ProfileStats>
+        <Divider sx={{ marginBlock: 0.5 }} />
+        <ProfileStats>Conquête du monde</ProfileStats>
+        <ProfileStats>
+          <strong>78% (205/278)</strong>
+        </ProfileStats>
       </CardRightSection>
     </ProfileCardContent>
   );

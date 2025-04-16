@@ -8,6 +8,7 @@ export const convertToUserDto = (user: any): IUserDTO => {
     email: user.email,
     roles: user.roles as UserRolesEnum,
     avatarColor: user.avatarColor,
-    country: user.country
+    country: user.country,
+    registrationDate: user.createdAt
   };
 };

@@ -7,4 +7,5 @@ export interface IUserDTO {
     roles: UserRolesEnum;
     avatarColor: string;
     country: string;
+    registrationDate: Date;
   }
