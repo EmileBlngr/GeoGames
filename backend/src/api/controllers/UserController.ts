@@ -17,5 +17,16 @@ userRouter.post('/complete-profile', authMiddleware, async (req: AuthenticatedRe
   }
 });
 
+userRouter.get('/see-profile/:username', authMiddleware, async (req: AuthenticatedRequest, res: Response) => {
+  const { username } = req.params;
+  try {
+    const userProfile = await userService.seeProfile(username);
+    res.status(200).json({ userProfile });
+  } catch (err: any) {
+    res.status(404).json({ error: err.message });
+  }
+});
+
+
 export default userRouter;
 

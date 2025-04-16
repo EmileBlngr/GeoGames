@@ -49,7 +49,7 @@ export const AppRoutes = () => (
       }
     />
     <Route
-      path="/profile"
+      path="/profile/:username"
       element={
         <AuthenticatedTemplate>
           <Layout>

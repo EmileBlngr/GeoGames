@@ -8,13 +8,15 @@ import {
   Theme,
   Typography
 } from '@mui/material';
-import { useSelector } from 'react-redux';
 import PlayerIcon from '../PlayerIcon';
-import { userStore } from '../../store/slices/userSlice';
 import { avatarBackground } from '../../theme';
 import CountryFlag from '../CountryFlag';
+import { IUserProfile } from '../../types/user';
+import { totalCountriesNumber } from '../../utils/constants';
 
-interface ICardProfileProps {}
+type CardProfileProps = {
+  user: IUserProfile | null;
+};
 
 const ProfileSubtitle = styled(Typography)(({ theme }: { theme: Theme }) => ({
   color: theme.palette.text.secondary,
@@ -78,9 +80,13 @@ const ProfileCard = styled(Card)(({ theme }: { theme: Theme }) => ({
   boxShadow: theme.shadows[3]
 }));
 
-// eslint-disable-next-line no-empty-pattern
-const CardProfile = ({}: ICardProfileProps) => {
-  const { user } = useSelector(userStore);
+const CardProfile = ({ user }: CardProfileProps) => {
+  const progressionPercentage = () => {
+    if (!user) return 0;
+    return parseFloat(
+      ((user.countriesMastered * 100) / totalCountriesNumber).toFixed(1)
+    );
+  };
 
   const card = (
     <ProfileCardContent>
@@ -106,17 +112,21 @@ const CardProfile = ({}: ICardProfileProps) => {
       <CardRightSection>
         <ProfileStats>Joués</ProfileStats>
         <ProfileStats sx={{}}>
-          <strong>1765</strong> parties (<strong>109</strong> quiz)
+          <strong>{user?.quizzesPlayedCount}</strong> parties (
+          <strong>{user?.distinctQuizzesPlayed}</strong> quiz)
         </ProfileStats>
         <Divider sx={{ marginBlock: 0.5 }} />
         <ProfileStats>Quiz créés</ProfileStats>
         <ProfileStats>
-          <strong>5</strong>
+          <strong>{user?.quizzesCreatedCount}</strong>
         </ProfileStats>
         <Divider sx={{ marginBlock: 0.5 }} />
         <ProfileStats>Conquête du monde</ProfileStats>
         <ProfileStats>
-          <strong>78% (205/278)</strong>
+          <strong>
+            {progressionPercentage().toString()}% ({user?.countriesMastered}/
+            {totalCountriesNumber})
+          </strong>
         </ProfileStats>
       </CardRightSection>
     </ProfileCardContent>

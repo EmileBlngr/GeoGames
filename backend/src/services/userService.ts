@@ -1,4 +1,5 @@
 import { convertToUserDto } from '../dto/converters/userConverter';
+import { convertToUserProfileDto } from '../dto/converters/userProfileConverter';
 import User from '../models/user/User'; 
 
 export class UserService {
@@ -14,5 +15,15 @@ export class UserService {
     const savedUser = await user.save();  
     const userDto = convertToUserDto(savedUser);
     
-    return { user: userDto };  }
+    return { user: userDto };  
+  }
+
+  async seeProfile(username: string) {
+    const user = await User.findOne({ username });
+    if (!user) {
+      throw new Error('UserNotFound');
+    }
+
+    return convertToUserProfileDto(user);
+  }
 }

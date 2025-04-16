@@ -1,4 +1,4 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import { Schema, Document } from 'mongoose';
 
 export interface IQuizPlayed extends Document {
   quizId: string;
@@ -6,6 +6,7 @@ export interface IQuizPlayed extends Document {
   bestScoreDate: Date | null;
   lastPlayedAt: Date | null;
   playCount: number;
+  ranking: number;
 }
 
 export const QuizPlayedSchema = new Schema({

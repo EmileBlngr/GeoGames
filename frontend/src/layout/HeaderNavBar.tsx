@@ -120,7 +120,7 @@ const HeaderNavBar = () => {
 
   const handleProfile = () => {
     setMenuOpen(false);
-    navigate('/profile');
+    navigate(`/profile/${user?.username}`);
   };
 
   useEffect(() => {

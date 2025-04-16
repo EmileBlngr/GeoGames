@@ -14,6 +14,7 @@ export interface IUser extends Document {
   avatarColor: string;   
   quizzesPlayed: IQuizPlayed[];
   quizzesCreated: IQuizCreated[];  
+  createdAt: Date;
 }
 
 const UserSchema: Schema = new Schema(
@@ -34,6 +35,7 @@ const UserSchema: Schema = new Schema(
       type: [QuizCreatedSchema],
       default: [],
     },
+    createdAt: { type: Date, default: Date.now },
   },
   { timestamps: true }
 );
