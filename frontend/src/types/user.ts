@@ -18,9 +18,10 @@ export interface IUserProfile {
   distinctQuizzesPlayed: number;
   quizzesCreatedCount: number;
   countriesMastered: number;
-  quizzesCreated: { quizId: string; title: string; createdAt: Date }[];
+  quizzesCreated: { quizId: string; quizName: string; createdAt: Date }[];
   topRankedQuizzesPlayed: {
     quizId: string;
+    quizName: string;
     bestScore: number;
     ranking: number | null;
     lastPlayedAt: Date | null;

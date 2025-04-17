@@ -2,6 +2,7 @@ import { Schema, Document } from 'mongoose';
 
 export interface IQuizPlayed extends Document {
   quizId: string;
+  quizName: string;
   bestScore: number;
   bestScoreDate: Date | null;
   lastPlayedAt: Date | null;
@@ -11,6 +12,7 @@ export interface IQuizPlayed extends Document {
 
 export const QuizPlayedSchema = new Schema({
   quizId: { type: String, required: true },
+  quizName: { type: String, required: true },
   bestScore: { type: Number, default: 0 },
   bestScoreDate: { type: Date, default: null },
   lastPlayedAt: { type: Date, default: null },

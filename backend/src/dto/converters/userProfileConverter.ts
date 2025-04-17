@@ -12,6 +12,7 @@ export const convertToUserProfileDto = (user: IUser): IUserProfileDTO => {
     .slice(0, 3)
     .map(q => ({
       quizId: q.quizId,
+      quizName: q.quizName,
       bestScore: q.bestScore,
       ranking: q.ranking,
       lastPlayedAt: q.lastPlayedAt,
@@ -31,7 +32,7 @@ export const convertToUserProfileDto = (user: IUser): IUserProfileDTO => {
     countriesMastered,
     quizzesCreated: quizzesCreated.map(q => ({
       quizId: q.quizId,
-      title: q.title,
+      quizName: q.title,
       createdAt: q.createdAt
     })),
     topRankedQuizzesPlayed: topRanked
