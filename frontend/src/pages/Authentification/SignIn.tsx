@@ -32,7 +32,7 @@ const SignIn = () => {
   const dispatch: AppDispatch = useDispatch();
 
   const [showPassword, setShowPassword] = React.useState(false);
-  const { token } = useSelector(authentificationStore);
+  const { token, isSignUp } = useSelector(authentificationStore);
 
   const handleSignIn = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -51,7 +51,8 @@ const SignIn = () => {
       // Store identity in local storage
       localStorage.setItem('authToken', token);
       // Redirect to Geogames home page
-      navigate('/home');
+      if (!isSignUp) navigate('/home');
+      else navigate('/edit-profile');
     }
   }, [token]);
 

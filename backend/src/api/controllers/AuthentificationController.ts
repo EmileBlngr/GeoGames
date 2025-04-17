@@ -27,8 +27,8 @@ authRouter.post('/sign-in', async (req: Request, res: Response) => {
 authRouter.post('/google-login', async (req: Request, res: Response) => {
   const { googleToken } = req.body;
   try {
-    const { token, user } = await authService.loginGoogle(googleToken);
-    res.status(201).json({ token, user });
+    const { token, user, isSignUp } = await authService.loginGoogle(googleToken);
+    res.status(201).json({ token, user, isSignUp });
   } catch (err: any) {
     res.status(400).json({ error: err.message });
   }

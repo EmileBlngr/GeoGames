@@ -6,7 +6,7 @@ import SignIn from '../pages/Authentification/SignIn';
 import SignUp from '../pages/Authentification/SignUp';
 import { AuthenticatedTemplate } from './authentification/AuthenticatedTemplate';
 import Layout from '../pages/Layout/Layout';
-import ProfileCreation from '../pages/Authentification/ProfileCreation';
+import ProfileCreation from '../pages/Profile/ProfileCreation';
 import Home from '../pages/Home';
 import WorldConquest from '../pages/World Conquest/WorldConquest';
 import Continent from '../pages/World Conquest/Continent';
@@ -14,7 +14,8 @@ import Country from '../pages/World Conquest/Country';
 import MyQuizzes from '../pages/MyQuizzes';
 import AllQuizzes from '../pages/AllQuizzes';
 import QuizFlow from '../pages/Quiz Flow/QuizFlow';
-import Profile from '../pages/Authentification/Profile';
+import Profile from '../pages/Profile/Profile';
+import ProfileEdit from '../pages/Profile/ProfileEdit';
 
 export const AppRoutes = () => (
   <Routes>
@@ -44,6 +45,16 @@ export const AppRoutes = () => (
         <AuthenticatedTemplate>
           <AuthentificationLayout>
             <ProfileCreation />
+          </AuthentificationLayout>
+        </AuthenticatedTemplate>
+      }
+    />
+    <Route
+      path="/edit-profile"
+      element={
+        <AuthenticatedTemplate>
+          <AuthentificationLayout>
+            <ProfileEdit />
           </AuthentificationLayout>
         </AuthenticatedTemplate>
       }

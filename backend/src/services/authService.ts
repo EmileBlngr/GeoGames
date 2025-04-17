@@ -16,6 +16,7 @@ export class AuthService {
   }
   //#region public methods
   //#region sign in
+  //Doesn't apply to google login
   public async signIn(email: string, password: string) {
     const user = await this.authRepository.findByEmail(email);
     if (!user) {
@@ -42,6 +43,7 @@ export class AuthService {
   //#endregion
 
   //#region sign up
+  //Doesn't apply to google sign up
   public async signUp(username: string, email: string, password: string) {
     try { await validateSignUp(username, email, password) } 
     catch (error) { throw error }    
@@ -68,21 +70,24 @@ export class AuthService {
   //#endregion
 
   //#region login google
+  //Used in login and register for google accounts
   public async loginGoogle(googleToken: string) {
     try {
       const googleData = await this.verifyGoogleToken(googleToken);
 
       let user = await this.authRepository.findByEmail(googleData.email);
 
+      //User exists -> Sign in
       if (user) {
         user.isGoogleLogin = true;
         await user.save();
 
         const userDto = convertToUserDto(user);
         const token = jwt.sign({ id: user._id, roles: user.roles }, this.JWT_SECRET, { expiresIn: '1h' });
-        return { token, user: userDto };
+        return { token, user: userDto, isSignUp: false };
       }
 
+      //User doesn't exist -> Sign up
       const uniqueUsername = await this.generateUniqueUsername(googleData.given_name);
 
       const newUser = await this.authRepository.create({
@@ -96,7 +101,7 @@ export class AuthService {
       const userDto = convertToUserDto(savedUser);
       const token = jwt.sign({ id: savedUser._id, roles: savedUser.roles }, this.JWT_SECRET, { expiresIn: '1h' });
 
-      return { token, user: userDto };
+      return { token, user: userDto, isSignUp: true };
     } catch (err: any) {
       throw new Error('Google login failed: ' + err.message);
     }
