@@ -1,11 +1,12 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Box, styled, Theme, Typography, Link, Grid2 } from '@mui/material';
+import { Box, styled, Theme, Typography, Link } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch } from '../../store/store';
 import { fetchProfile, userStore } from '../../store/slices/userSlice';
 import CardProfile from '../../components/card/CardProfile';
 import { firstBadge, secondBadge, thirdBadge } from '../../assets/_export';
+import { geogamesBlue } from '../../theme';
 
 const CategoryTitle = styled(Typography)(() => ({
   paddingBottom: 25,
@@ -40,10 +41,8 @@ const Profile = () => {
   const playerUsername = decodeURIComponent(
     segments[segments.length - 1] || ''
   );
-  console.log(playerUsername);
   const dispatch: AppDispatch = useDispatch();
 
-  // const { user } = useSelector(userStore);
   const { userProfile } = useSelector(userStore);
 
   useEffect(() => {
@@ -59,14 +58,44 @@ const Profile = () => {
             <BoxTopThreeLine key={Math.random()}>
               <BadgeIcon src={badge} alt={`badge_${index + 1}_icon`} />
               <>
-                <Typography variant="body2">
-                  {userProfile?.topRankedQuizzesPlayed[index]
-                    ? userProfile?.topRankedQuizzesPlayed[index].quizName
-                    : '-'}
-                </Typography>
+                {userProfile?.topRankedQuizzesPlayed[index] ? (
+                  <Link
+                    variant="body2"
+                    href="#t"
+                    underline="hover"
+                    sx={{
+                      display: 'block',
+                      fontSize: '1rem',
+                      color: geogamesBlue,
+                      textDecoration: 'underline'
+                    }}
+                  >
+                    {userProfile?.topRankedQuizzesPlayed[index].quizName}
+                  </Link>
+                ) : (
+                  <Typography variant="body2">-</Typography>
+                )}
+
                 <ScoreTopThree variant="body2">
                   {userProfile?.topRankedQuizzesPlayed[index]
-                    ? userProfile?.topRankedQuizzesPlayed[index].bestScore
+                    ? (() => {
+                        const quiz = userProfile.topRankedQuizzesPlayed[index];
+                        const { bestScore, ranking, totalPlayerAmount } = quiz;
+
+                        if (
+                          bestScore !== undefined &&
+                          ranking !== undefined &&
+                          totalPlayerAmount
+                        ) {
+                          const percent = (
+                            (ranking * 100) /
+                            totalPlayerAmount
+                          ).toFixed(2);
+                          return `${bestScore} - Top #${ranking} (${percent}%) / ${totalPlayerAmount} joueurs`;
+                        } else {
+                          return '-';
+                        }
+                      })()
                     : '-'}
                 </ScoreTopThree>
               </>
@@ -75,23 +104,30 @@ const Profile = () => {
         </Box>
         <CategoryTitle variant="h1">Quizs créés</CategoryTitle>
         {userProfile?.quizzesCreated?.length ? (
-          <Grid2 container spacing={2} component="div">
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}>
             {userProfile?.quizzesCreated.map(quiz => (
-              <Grid2 key={quiz.quizId} component="div">
+              <Box
+                key={quiz.quizId}
+                sx={{
+                  flex: '1 0 45%',
+                  minWidth: '250px'
+                }}
+              >
                 <Link
                   href="#t"
                   underline="hover"
                   sx={{
                     display: 'block',
                     fontSize: '1rem',
-                    color: 'primary.main'
+                    color: geogamesBlue,
+                    textDecoration: 'underline'
                   }}
                 >
                   {quiz.quizName}
                 </Link>
-              </Grid2>
+              </Box>
             ))}
-          </Grid2>
+          </Box>
         ) : (
           <Typography variant="body2">
             Aucun quiz créé pour l’instant.

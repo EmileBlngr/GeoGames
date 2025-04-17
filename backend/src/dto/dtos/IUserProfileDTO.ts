@@ -12,6 +12,7 @@ export interface IUserProfileDTO {
       quizId: string;
       quizName: string;
       bestScore: number;
+      totalPlayerAmount: number;
       ranking: number | null;
       lastPlayedAt: Date | null;
     }[];

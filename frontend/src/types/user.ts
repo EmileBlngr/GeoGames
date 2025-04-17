@@ -23,7 +23,8 @@ export interface IUserProfile {
     quizId: string;
     quizName: string;
     bestScore: number;
-    ranking: number | null;
+    ranking: number;
+    totalPlayerAmount: number;
     lastPlayedAt: Date | null;
   }[];
 }

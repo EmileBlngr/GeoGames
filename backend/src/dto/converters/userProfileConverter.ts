@@ -15,10 +15,10 @@ export const convertToUserProfileDto = (user: IUser): IUserProfileDTO => {
       quizName: q.quizName,
       bestScore: q.bestScore,
       ranking: q.ranking,
+      totalPlayerAmount: 0, // TO DO : recalculate all rank infos 
       lastPlayedAt: q.lastPlayedAt,
     }));
 
-  // Exemple simplifié pour countriesMastered (à adapter si tu as plus d’infos ailleurs)
   const countriesMastered = quizzesPlayed.filter(q => q.bestScore >= 80).length;
 
   return {
