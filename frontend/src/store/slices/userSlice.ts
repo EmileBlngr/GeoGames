@@ -14,6 +14,7 @@ interface userState {
 interface CompleteProfileArgs {
   avatarColor: string;
   country: string;
+  username: string;
 }
 
 interface FetchProfileArgs {
@@ -41,13 +42,16 @@ export const completeProfile = createAsyncThunk<
   { dispatch: AppDispatch }
 >(
   'user/complete-profile',
-  async ({ avatarColor, country }, { dispatch, rejectWithValue, getState }) => {
+  async (
+    { avatarColor, country, username },
+    { dispatch, rejectWithValue, getState }
+  ) => {
     try {
       const state: RootState = getState() as RootState;
       const { token } = state.authentification;
       const response = await axiosInstance.post(
         `${API_GEOGAMES_URL}/user/complete-profile`,
-        { avatarColor, country },
+        { avatarColor, country, username },
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -115,6 +119,9 @@ const userSlice = createSlice({
   reducers: {
     setUser: (state, action: PayloadAction<IUser | null>) => {
       state.user = action.payload;
+    },
+    setUserProfile: (state, action: PayloadAction<IUserProfile | null>) => {
+      state.userProfile = action.payload;
     }
   },
   extraReducers: builder => {
@@ -144,6 +151,7 @@ const userSlice = createSlice({
 //#endregion
 
 export const { setUser } = userSlice.actions;
+export const { setUserProfile } = userSlice.actions;
 
 export const userStore = (state: RootState) => state.user;
 export default userSlice.reducer;

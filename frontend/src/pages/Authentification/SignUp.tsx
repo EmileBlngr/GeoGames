@@ -34,14 +34,10 @@ const SignUp = () => {
   const dispatch: AppDispatch = useDispatch();
   const { token } = useSelector(authentificationStore);
   const [password, setPassword] = useState('');
-  const [username, setUsername] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [passwordError, setPasswordError] = useState(false);
-  const [usernameError, setUsernameError] = useState(false);
   const passwordErrorMessage: string =
     'Le mot de passe doit contenir entre 8 et 64 caractères, dont une majuscule, une minuscule, un chiffre et un caractère spécial.';
-  const usernameErrorMessage: string =
-    'Le pseudo doit contenir entre 2 et 20 caractères, avec au moins une lettre. Seules les lettres, chiffres, tirets et underscores sont autorisés.';
 
   const isPasswordValid = (passwordInput: string) => {
     // Validation : At least 8 characters, one uppercase, one lowercase, one number, one special character
@@ -49,15 +45,6 @@ const SignUp = () => {
     const passwordRegex =
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,64}$/;
     if (passwordRegex.test(passwordInput)) return true;
-    else return false;
-  };
-
-  const isUsernameValid = (usernameInput: string) => {
-    // Validation : Username must contain 2-20 characters including at least one letter.
-    // Allowed characters: letters (a-z, A-Z), numbers (0-9), dashes (-), underscores (_).
-    // No spaces allowed.
-    const usernameRegex = /^(?=.*[a-zA-Z])[a-zA-Z0-9_-]{2,20}$/;
-    if (usernameRegex.test(usernameInput)) return true;
     else return false;
   };
 
@@ -69,11 +56,7 @@ const SignUp = () => {
       alert(passwordErrorMessage);
       return;
     }
-    if (!isUsernameValid(username)) {
-      alert(usernameErrorMessage);
-      return;
-    }
-    dispatch(signUp({ username: username, email: email, password: password }));
+    dispatch(signUp({ email: email, password: password }));
   };
 
   const handlePasswordChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -82,14 +65,6 @@ const SignUp = () => {
 
     const isValid = isPasswordValid(value);
     setPasswordError(!isValid);
-  };
-
-  const handleUsernameChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const { value } = event.target;
-    setUsername(value);
-
-    const isValid = isUsernameValid(value);
-    setUsernameError(!isValid);
   };
 
   const togglePasswordVisibility = () => {
@@ -101,7 +76,7 @@ const SignUp = () => {
       // Store identity in local storage
       localStorage.setItem('authToken', token);
       // Redirect to Geogames home page
-      navigate('/profile-creation');
+      navigate('/edit-profile');
     }
   }, [token]);
 
@@ -124,27 +99,6 @@ const SignUp = () => {
       <PageSubtitle variant="h2">
         Explore le monde, un quiz à la fois
       </PageSubtitle>
-      <TextField
-        label="Pseudo"
-        name="username"
-        type="text"
-        autoComplete="off"
-        variant="outlined"
-        value={username}
-        onChange={handleUsernameChange}
-        fullWidth
-        required
-        error={usernameError}
-        helperText={usernameError ? usernameErrorMessage : ''}
-        slotProps={{
-          inputLabel: {
-            style: { color: usernameError ? 'red' : theme.palette.primary.main }
-          },
-          formHelperText: {
-            style: { color: usernameError ? 'red' : 'inherit' }
-          }
-        }}
-      />
       <TextField
         label="Adresse e-mail"
         name="email"

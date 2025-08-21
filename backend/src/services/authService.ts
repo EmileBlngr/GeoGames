@@ -44,13 +44,12 @@ export class AuthService {
 
   //#region sign up
   //Doesn't apply to google sign up
-  public async signUp(username: string, email: string, password: string) {
-    try { await validateSignUp(username, email, password) } 
+  public async signUp(email: string, password: string) {
+    try { await validateSignUp(email, password) } 
     catch (error) { throw error }    
   
     const hashedPassword = await bcrypt.hash(password, 10);
     const newUser = await this.authRepository.create({
-      username,
       email: email.toLowerCase(),
       password: hashedPassword,
     });
@@ -76,7 +75,8 @@ export class AuthService {
       const googleData = await this.verifyGoogleToken(googleToken);
 
       let user = await this.authRepository.findByEmail(googleData.email);
-
+      console.log(user);
+      console.log(googleData);
       //User exists -> Sign in
       if (user) {
         user.isGoogleLogin = true;
@@ -88,10 +88,10 @@ export class AuthService {
       }
 
       //User doesn't exist -> Sign up
-      const uniqueUsername = await this.generateUniqueUsername(googleData.given_name);
+      // const uniqueUsername = await this.generateUniqueUsername(googleData.given_name);
 
       const newUser = await this.authRepository.create({
-        username: uniqueUsername,
+        // username: uniqueUsername,
         email: googleData.email,
         isGoogleLogin: true,
       });

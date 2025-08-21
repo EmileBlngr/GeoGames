@@ -32,10 +32,7 @@ export const validateUsernameNotUsed = async (username: string): Promise<void> =
   }
 };
 
-export const validateSignUp = async (username: string, email: string, password: string): Promise<void> => {
-  if (!validateUsername(username)) {
-    throw new Error('Invalid username. Must contain 2-20 characters, including at least one letter, and only letters, numbers, dashes, or underscores.');
-  }
+export const validateSignUp = async (email: string, password: string): Promise<void> => {
 
   if (!validateEmail(email)) {
     throw new Error('Invalid email format.');
@@ -46,5 +43,4 @@ export const validateSignUp = async (username: string, email: string, password: 
   }
 
   await validateEmailNotUsed(email);
-  await validateUsernameNotUsed(username);
 };

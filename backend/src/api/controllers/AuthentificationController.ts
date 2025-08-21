@@ -5,9 +5,9 @@ const authRouter = Router();
 const authService = new AuthService();
 
 authRouter.post('/sign-up', async (req: Request, res: Response) => {
-  const { username, email, password } = req.body;
+  const { email, password } = req.body;
   try {
-    const { token, user } = await authService.signUp(username, email, password);
+    const { token, user } = await authService.signUp(email, password);
     res.status(201).json({ token, user });
   } catch (err: any) {
     res.status(400).json({ error: err.message });

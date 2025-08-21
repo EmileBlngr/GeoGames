@@ -4,7 +4,7 @@ import { API_GEOGAMES_URL, AppDispatch, RootState } from '../store';
 import { showNotification } from './notificationSlice';
 import { IUser } from '../../types/user';
 import { StatusEnum } from '../../utils/constants';
-import { setUser } from './userSlice';
+import { setUser, setUserProfile } from './userSlice';
 
 export interface authentificationState {
   token: string;
@@ -30,7 +30,6 @@ interface SignInArgs {
 }
 
 interface SignUpArgs {
-  username: string;
   email: string;
   password: string;
 }
@@ -85,10 +84,9 @@ export const signUp = createAsyncThunk<
   { dispatch: AppDispatch }
 >(
   'auth/sign-up',
-  async ({ username, email, password }, { dispatch, rejectWithValue }) => {
+  async ({ email, password }, { dispatch, rejectWithValue }) => {
     try {
       const response = await axios.post(`${API_GEOGAMES_URL}/auth/sign-up`, {
-        username,
         email,
         password
       });
@@ -143,6 +141,7 @@ export const logout = createAsyncThunk<void, void, { dispatch: AppDispatch }>(
   'auth/logout',
   async (_, { dispatch }) => {
     dispatch(setUser(null));
+    dispatch(setUserProfile(null));
   }
 );
 

@@ -7,10 +7,10 @@ const userRouter = Router();
 const userService = new UserService();
 
 userRouter.post('/complete-profile', authMiddleware, async (req: AuthenticatedRequest, res: Response) => {
-  const { avatarColor, country } = req.body;
+  const { avatarColor, country, username } = req.body;
   const userId = req.user?.id;
   try {
-    const { user } = await userService.completeProfile(userId, avatarColor, country);
+    const { user } = await userService.completeProfile(userId, avatarColor, country, username);
     res.status(201).json({ user });
   } catch (err: any) {
     res.status(400).json({ error: err.message });

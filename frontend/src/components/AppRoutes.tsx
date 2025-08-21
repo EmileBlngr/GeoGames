@@ -6,7 +6,6 @@ import SignIn from '../pages/Authentification/SignIn';
 import SignUp from '../pages/Authentification/SignUp';
 import { AuthenticatedTemplate } from './authentification/AuthenticatedTemplate';
 import Layout from '../pages/Layout/Layout';
-import ProfileCreation from '../pages/Profile/ProfileCreation';
 import Home from '../pages/Home';
 import WorldConquest from '../pages/World Conquest/WorldConquest';
 import Continent from '../pages/World Conquest/Continent';
@@ -37,16 +36,6 @@ export const AppRoutes = () => (
             <SignUp />
           </AuthentificationLayout>
         </UnauthenticatedTemplate>
-      }
-    />
-    <Route
-      path="/profile-creation"
-      element={
-        <AuthenticatedTemplate>
-          <AuthentificationLayout>
-            <ProfileCreation />
-          </AuthentificationLayout>
-        </AuthenticatedTemplate>
       }
     />
     <Route

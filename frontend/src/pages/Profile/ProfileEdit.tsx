@@ -44,7 +44,7 @@ const ProfileEdit = () => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const country = data.get('country') as string;
-    dispatch(completeProfile({ avatarColor, country }));
+    await dispatch(completeProfile({ avatarColor, country, username }));
     navigate('/home');
     dispatch(clearIsSignUp());
   };
@@ -83,7 +83,7 @@ const ProfileEdit = () => {
       }}
     >
       <PageTitle variant="h1" sx={{ paddingTop: 0 }}>
-        {isSignUp ? `Bienvenue ${user?.username} !` : `Éditer votre profil`}
+        {isSignUp ? `Dernière étape avant de jouer !` : `Éditer votre profil`}
       </PageTitle>
       <PageSubtitle variant="h2">
         {isSignUp
@@ -91,7 +91,7 @@ const ProfileEdit = () => {
           : `Mettez à jour vos informations ici.`}
       </PageSubtitle>
       <PlayerIcon
-        playerName={user?.username || 'Joueur'}
+        playerName={username || user?.username || 'Joueur'}
         color={avatarColor}
         size="large"
       />
@@ -164,6 +164,7 @@ const ProfileEdit = () => {
             {...params}
             name="country"
             label="Votre pays"
+            required
             slotProps={{
               inputLabel: {
                 style: { color: '#000' }
