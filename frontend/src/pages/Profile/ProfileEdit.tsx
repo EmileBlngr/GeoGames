@@ -5,7 +5,9 @@ import {
   Box,
   styled,
   TextField,
-  Typography
+  Theme,
+  Typography,
+  useTheme
 } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import PrimaryButton from '../../components/button/PrimaryButton';
@@ -14,7 +16,10 @@ import { geogamesBlue } from '../../theme';
 import { AppDispatch } from '../../store/store';
 import { completeProfile, userStore } from '../../store/slices/userSlice';
 import { countriesWithCode } from '../../utils/countries';
-import { authentificationStore } from '../../store/slices/authentificationSlice';
+import {
+  authentificationStore,
+  clearIsSignUp
+} from '../../store/slices/authentificationSlice';
 
 const PageTitle = styled(Typography)(() => ({
   fontSize: '1.8rem'
@@ -27,10 +32,13 @@ const PageSubtitle = styled(Typography)(() => ({
 const ProfileEdit = () => {
   const navigate = useNavigate();
   const dispatch: AppDispatch = useDispatch();
+  const theme: Theme = useTheme();
 
   const { user } = useSelector(userStore);
   const { isSignUp } = useSelector(authentificationStore);
   const [avatarColor, setAvatarColor] = useState<string>(geogamesBlue);
+  const [usernameError, setUsernameError] = useState(false);
+  const [username, setUsername] = useState('');
 
   const handleContinue = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -38,6 +46,27 @@ const ProfileEdit = () => {
     const country = data.get('country') as string;
     dispatch(completeProfile({ avatarColor, country }));
     navigate('/home');
+    dispatch(clearIsSignUp());
+  };
+
+  const usernameErrorMessage: string =
+    'Le pseudo doit contenir entre 2 et 20 caractères, avec au moins une lettre. Seules les lettres, chiffres, tirets et underscores sont autorisés.';
+
+  const isUsernameValid = (usernameInput: string) => {
+    // Validation : Username must contain 2-20 characters including at least one letter.
+    // Allowed characters: letters (a-z, A-Z), numbers (0-9), dashes (-), underscores (_).
+    // No spaces allowed.
+    const usernameRegex = /^(?=.*[a-zA-Z])[a-zA-Z0-9_-]{2,20}$/;
+    if (usernameRegex.test(usernameInput)) return true;
+    else return false;
+  };
+
+  const handleUsernameChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { value } = event.target;
+    setUsername(value);
+
+    const isValid = isUsernameValid(value);
+    setUsernameError(!isValid);
   };
 
   return (
@@ -54,10 +83,10 @@ const ProfileEdit = () => {
       }}
     >
       <PageTitle variant="h1" sx={{ paddingTop: 0 }}>
-        {!isSignUp ? `Bienvenue ${user?.username} !` : `Éditer votre profil`}
+        {isSignUp ? `Bienvenue ${user?.username} !` : `Éditer votre profil`}
       </PageTitle>
       <PageSubtitle variant="h2">
-        {!isSignUp
+        {isSignUp
           ? `Pour commencer, veuillez compléter vos informations.`
           : `Mettez à jour vos informations ici.`}
       </PageSubtitle>
@@ -81,6 +110,27 @@ const ProfileEdit = () => {
           },
           inputLabel: {
             style: { color: '#000' }
+          }
+        }}
+      />
+      <TextField
+        label="Pseudo"
+        name="username"
+        type="text"
+        autoComplete="off"
+        variant="outlined"
+        value={username}
+        onChange={handleUsernameChange}
+        fullWidth
+        required
+        error={usernameError}
+        helperText={usernameError ? usernameErrorMessage : ''}
+        slotProps={{
+          inputLabel: {
+            style: { color: usernameError ? 'red' : theme.palette.primary.main }
+          },
+          formHelperText: {
+            style: { color: usernameError ? 'red' : 'inherit' }
           }
         }}
       />

@@ -8,11 +8,14 @@ import {
   Theme,
   Typography
 } from '@mui/material';
+import EditIcon from '@mui/icons-material/Edit';
+import { useNavigate } from 'react-router-dom';
 import PlayerIcon from '../PlayerIcon';
 import { avatarBackground } from '../../theme';
 import CountryFlag from '../CountryFlag';
 import { IUserProfile } from '../../types/user';
 import { totalCountriesNumber } from '../../utils/constants';
+import SecondaryButton from '../button/SecondaryButton';
 
 type CardProfileProps = {
   user: IUserProfile | null;
@@ -81,6 +84,8 @@ const ProfileCard = styled(Card)(({ theme }: { theme: Theme }) => ({
 }));
 
 const CardProfile = ({ user }: CardProfileProps) => {
+  const navigate = useNavigate();
+
   const progressionPercentage = () => {
     if (!user) return 0;
     return parseFloat(
@@ -107,6 +112,16 @@ const CardProfile = ({ user }: CardProfileProps) => {
               {new Date(user.registrationDate).toLocaleDateString('fr-FR')}
             </ProfileSubtitle>
           )}
+          <SecondaryButton
+            sx={theme => ({ boxShadow: theme.shadows[0] })}
+            size="small"
+            onClick={() => navigate('/edit-profile')}
+          >
+            <EditIcon fontSize="small" sx={{ mr: 1 }} />
+            <Typography variant="button" sx={{ pr: 0 }}>
+              Éditer le profil
+            </Typography>
+          </SecondaryButton>
         </UsernameSection>
       </CardMiddleSection>
       <CardRightSection>

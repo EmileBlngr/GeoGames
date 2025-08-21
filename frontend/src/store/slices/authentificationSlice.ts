@@ -151,7 +151,11 @@ export const logout = createAsyncThunk<void, void, { dispatch: AppDispatch }>(
 const authentificationSlice: any = createSlice({
   name: 'authentification',
   initialState,
-  reducers: {},
+  reducers: {
+    clearIsSignUp(state) {
+      state.isSignUp = false;
+    }
+  },
   extraReducers: builder => {
     builder
       // Sign In
@@ -201,6 +205,7 @@ const authentificationSlice: any = createSlice({
   }
 });
 //#endregion
+export const { clearIsSignUp } = authentificationSlice.actions;
 
 export const authentificationStore = (state: RootState) =>
   state.authentification;
