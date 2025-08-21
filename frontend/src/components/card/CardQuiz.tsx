@@ -8,8 +8,6 @@ import {
   styled,
   Theme,
   Tooltip,
-  tooltipClasses,
-  TooltipProps,
   Typography
 } from '@mui/material';
 import SecondaryButton from '../button/SecondaryButton';
@@ -129,16 +127,6 @@ const CardQuizActions = styled(CardActions)(() => ({
   padding: 0
 }));
 
-const LightTooltip = styled(({ className, ...props }: TooltipProps) => (
-  <Tooltip {...props} classes={{ popper: className }} />
-))(({ theme }) => ({
-  [`& .${tooltipClasses.tooltip}`]: {
-    backgroundColor: theme.palette.common.white,
-    color: 'rgba(0, 0, 0, 0.87)',
-    boxShadow: theme.shadows[1],
-    fontSize: 11
-  }
-}));
 //#endregion
 
 const CardQuiz = ({
@@ -184,15 +172,16 @@ const CardQuiz = ({
         />
       </BoxIcon>
       <BoxDetail>
-        <LightTooltip
+        <Tooltip
           disableFocusListener
           disableTouchListener
           title={quiz?.title || quizWorldConquest?.title}
+          arrow
         >
           <QuizTitle variant="h3">
             {quiz?.title || quizWorldConquest?.title}
           </QuizTitle>
-        </LightTooltip>
+        </Tooltip>
         {!!quiz && <CardSubtitle variant="h3">Par {quiz.author}</CardSubtitle>}
       </BoxDetail>
       <ChipsBox>

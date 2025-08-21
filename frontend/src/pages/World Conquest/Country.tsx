@@ -19,6 +19,7 @@ import {
   quizzesStore
 } from '../../store/slices/quizSlice';
 import QuizDetailDialog from '../../components/dialog/QuizDetailDialog';
+import { IQuizWorldConquestSummary } from '../../types/worldConquest';
 
 const BoxQuizList = styled(Box)(() => ({
   display: 'flex',
@@ -96,7 +97,7 @@ const Country = () => {
           quizDetail={quizDetail}
         />
         {country &&
-          country.quizzes.map(quiz => {
+          country.quizzes.map((quiz: IQuizWorldConquestSummary) => {
             return (
               <CardQuiz
                 key={quiz.idQuiz}

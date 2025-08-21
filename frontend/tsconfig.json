@@ -16,6 +16,6 @@
       "*": ["node_modules/*", "src/types/*"]
     }
   },
-  "include": ["src/**/*", "axiosConfig.ts", "eslint.config.js", "images.d.ts"],
+  "include": ["src/**/*", "src/axiosConfig.ts", "eslint.config.js", "images.d.ts"],
   "exclude": ["node_modules", "**/*.spec.ts"]
 }

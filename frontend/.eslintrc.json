@@ -5,6 +5,7 @@
     "prettier/prettier": "error",
     "import/extensions": "off",
     "import/no-unresolved": "off",
+    " import/no-useless-path-segments": "off",
     "no-undef": "off",
     "react/jsx-filename-extension": [
       "error",

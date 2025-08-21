@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import React from 'react';
 import { Box, styled } from '@mui/material';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -27,6 +28,7 @@ const pathNamesMap: { [key: string]: string } = {
   'tous-les-quiz': 'Tous les quiz',
   'conquete-du-monde': 'Conquête du Monde',
   'creation-quiz': 'Créer quiz',
+  'profile': 'Profil',
   'informations-generales': 'Informations générales'
 };
 
