@@ -8,6 +8,8 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
+  Menu,
+  MenuItem,
   Tab,
   Tabs
 } from '@mui/material';
@@ -17,10 +19,16 @@ import CloseIcon from '@mui/icons-material/Close';
 import HomeIcon from '@mui/icons-material/Home';
 import GlobeIcon from '@mui/icons-material/Public';
 import QuizIcon from '@mui/icons-material/Quiz';
+import LogoutIcon from '@mui/icons-material/Logout';
+import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import AssignmentIcon from '@mui/icons-material/Assignment';
-import { grey, headerHeight } from '../theme';
+import { useSelector } from 'react-redux';
+import { avatarBackground, grey, headerHeight } from '../theme';
 import LogoGeoGames from '../components/LogoGeoGames';
 import PlayerIcon from '../components/PlayerIcon';
+import { userStore } from '../store/slices/userSlice';
+import { logout } from '../store/slices/authentificationSlice';
+import { useAppDispatch } from '../store/store';
 
 const HeaderBar = styled('div')(({ theme }: { theme: Theme }) => ({
   width: '100%',
@@ -62,7 +70,7 @@ const StyledListItemIcon = styled(ListItemIcon)(() => ({
 const HeaderNavBar = () => {
   const navigate = useNavigate();
   const currentLocation = useLocation();
-
+  const { user } = useSelector(userStore);
   const [tab, setTab] = useState<number | false>(() => {
     switch (currentLocation.pathname) {
       case '/conquete-du-monde':
@@ -76,6 +84,10 @@ const HeaderNavBar = () => {
     }
   });
   const [isDrawerOpen, setDrawerOpen] = useState(false);
+  const [isMenuOpen, setMenuOpen] = useState(false);
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+
+  const dispatch = useAppDispatch();
 
   const handleTabChange = (event: React.SyntheticEvent, newTab: number) => {
     setTab(newTab);
@@ -88,6 +100,27 @@ const HeaderNavBar = () => {
   const handleListItemClick = (newTab: number | false) => {
     setTab(newTab);
     toggleDrawer(false);
+  };
+
+  const handleClickPlayerIcon = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+    setMenuOpen(true);
+  };
+
+  const handleCloseMenu = () => {
+    setAnchorEl(null);
+    setMenuOpen(false);
+  };
+
+  const handleLogout = () => {
+    dispatch(logout());
+    setMenuOpen(false);
+    navigate('/');
+  };
+
+  const handleProfile = () => {
+    setMenuOpen(false);
+    navigate(`/profile/${user?.username}`);
   };
 
   useEffect(() => {
@@ -203,10 +236,44 @@ const HeaderNavBar = () => {
         isPrimary
         onClick={() => {
           setTab(false);
-          navigate('/');
+          navigate('/home');
         }}
+        sx={{ flex: 1 }}
       />
-      <PlayerIcon playerName="Nateek" />
+      <PlayerIcon
+        playerName={user?.username || ''}
+        color={user?.avatarColor || avatarBackground}
+        onClick={handleClickPlayerIcon}
+      />
+      <Menu
+        anchorEl={anchorEl}
+        open={isMenuOpen}
+        onClose={handleCloseMenu}
+        MenuListProps={{
+          'aria-labelledby': 'basic-button'
+        }}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'left'
+        }}
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'left'
+        }}
+      >
+        <MenuItem onClick={handleProfile}>
+          <ListItemIcon sx={{ color: 'primary.main' }}>
+            <AccountCircleIcon fontSize="small" />
+          </ListItemIcon>
+          Mon profil
+        </MenuItem>
+        <MenuItem onClick={handleLogout}>
+          <ListItemIcon sx={{ color: 'primary.main' }}>
+            <LogoutIcon fontSize="small" />
+          </ListItemIcon>
+          Se déconnecter
+        </MenuItem>
+      </Menu>
     </HeaderBar>
   );
 };

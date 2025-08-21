@@ -38,7 +38,7 @@ const MyQuizzes = () => {
   useEffect(() => {
     if (myQuizzes) {
       setQuizzesFiltered(
-        myQuizzes.filter(quiz => {
+        myQuizzes.filter((quiz: IQuizSummary) => {
           return quiz.title.toLowerCase().includes(searchValue);
         })
       );

@@ -1,0 +1,280 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+      "title": "GeoGames API",
+      "version": "1.0.0",
+      "description": "API documentation for GeoGames"
+    },
+    "tags": [
+      {
+        "name": "authentification",
+        "description": "Endpoints for login, registration, etc."
+      },
+      {
+        "name": "user",
+        "description": "Endpoints for user profile and interactions."
+      }
+    ],
+
+    "paths": {
+      "/auth/sign-in": {
+        "post": {
+          "summary": "User sign-in",
+          "tags": ["authentification"],
+          "description": "Authenticate a user and return a token",
+          "parameters": [],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "email": { "type": "string" },
+                    "password": { "type": "string" }
+                  },
+                  "required": ["email", "password"]
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful authentication",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "token": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Invalid credentials"
+            }
+          }
+        }
+      },
+      "/auth/sign-up": {
+        "post": {
+          "summary": "User sign-up",
+          "tags": ["authentification"],
+          "description": "Creates a user",
+          "parameters": [],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "username": { "type": "string" },
+                    "email": { "type": "string" },
+                    "password": { "type": "string" }
+                  },
+                  "required": ["username", "email", "password"]
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Successful account creation",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "token": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Error during the user creation"
+            }
+          }
+        }
+      },
+      "/auth/google-login": {
+      "post": {
+        "summary": "Sign in or sign up using google",
+        "tags": ["authentification"],
+        "description": "Allow a user to login using a google token",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "googleToken": {
+                    "type": "string",
+                    "description": "The authentification token provided by Google."
+                  }
+                },
+                "required": ["googleToken"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "token": {
+                      "type": "string",
+                      "description": "The access token of the authenticated user"
+                    },
+                    "user": {
+                        "type": "object",
+                        "properties": {
+                          "username": { "type": "string" },
+                          "email": { "type": "string" },
+                          "avatarColor": { "type": "string" },
+                          "country": { "type": "string" }
+                        }
+                      }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Bad request or missing fields" }
+        }
+      }
+      },
+      "/user/complete-profile": {
+        "post": {
+          "summary": "Complete user profile",
+          "tags": ["user"],
+          "description": "Updates the user's avatar color and country.",
+          "parameters": [
+            {
+              "name": "Authorization",
+              "in": "header",
+              "required": true,
+              "description": "Bearer token for authentication",
+              "schema": { "type": "string" }
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "avatarColor": {
+                      "type": "string",
+                      "description": "Color for the user's avatar"
+                    },
+                    "country": {
+                      "type": "string",
+                      "description": "The country where the user is located"
+                    }
+                  },
+                  "required": ["avatarColor", "country"]
+                }
+              }
+            }
+          },
+          "responses": {
+            "201": {
+              "description": "Profile successfully updated",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "user": {
+                        "type": "object",
+                        "properties": {
+                          "username": { "type": "string" },
+                          "email": { "type": "string" },
+                          "avatarColor": { "type": "string" },
+                          "country": { "type": "string" }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "400": { "description": "Bad request or missing fields" }
+          }
+        }
+      },
+      "/user/see-profile/{username}": {
+        "get": {
+          "summary": "Get user profile by username",
+          "tags": ["user"],
+          "description": "Fetch a user's public profile by their username. Requires authentication.",
+          "parameters": [
+            {
+              "name": "username",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "description": "The username of the user whose profile is being requested."
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "User profile successfully retrieved.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "userProfile": {
+                        "type": "object",
+                        "properties": {
+                          "username": { "type": "string" },
+                          "email": { "type": "string" },
+                          "avatarColor": { "type": "string" },
+                          "country": { "type": "string" }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "User not found.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "error": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized - missing or invalid token."
+            }
+          },
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ]
+        }
+      }
+    }
+  }
+  

@@ -2,23 +2,17 @@ import React, { ReactNode, useEffect, useRef } from 'react';
 import { styled, Theme } from '@mui/material/styles';
 import { useLocation } from 'react-router-dom';
 import { Box } from '@mui/material';
-import HeaderNavBar from '../layout/HeaderNavBar';
-import { backgroundGeoGames } from '../assets/_export';
-import NavIndicator from '../layout/NavIndicator';
-import {
-  shouldExcludeNavBar,
-  shouldExcludeNavIndicator
-} from '../utils/navigation';
+import { backgroundGeoGames } from '../../assets/_export';
 
-interface IScreenProps {
+interface IAuthentificationLayoutProps {
   children: ReactNode;
 }
 
 const BackgroundImage = styled(Box)(() => ({
   position: 'absolute',
   top: 0,
-  left: 0,
-  width: '100%',
+  right: 0,
+  width: '70%',
   height: '100%',
   backgroundImage: `url(${backgroundGeoGames})`,
   backgroundSize: 'cover',
@@ -27,14 +21,16 @@ const BackgroundImage = styled(Box)(() => ({
 }));
 
 const GlobalContentBox = styled(Box)(({ theme }: { theme: Theme }) => ({
-  width: '75%',
+  width: '50%',
   maxWidth: '100%',
   height: '100%',
   display: 'flex',
   flexDirection: 'column',
-  margin: 'auto',
   backgroundColor: theme.palette.background.default,
   overflowY: 'auto',
+  [theme.breakpoints.down('md')]: {
+    width: '75%'
+  },
   [theme.breakpoints.down('sm')]: {
     width: '100%',
     overflowY: 'scroll'
@@ -43,6 +39,8 @@ const GlobalContentBox = styled(Box)(({ theme }: { theme: Theme }) => ({
 
 const OnlyContentBox = styled(Box)(() => ({
   height: '100%',
+  alignContent: 'center',
+  justifyItems: 'center',
   paddingTop: 30,
   paddingInline: '5%'
 }));
@@ -55,7 +53,7 @@ const PageContainer = styled(Box)(({ theme }: { theme: Theme }) => ({
   }
 }));
 
-const Screen = ({ children }: IScreenProps) => {
+const AuthentificationLayout = ({ children }: IAuthentificationLayoutProps) => {
   const currentLocation = useLocation();
   const globalContentRef = useRef<HTMLDivElement | null>(null);
   const onlyContentRef = useRef<HTMLDivElement | null>(null);
@@ -72,15 +70,11 @@ const Screen = ({ children }: IScreenProps) => {
   return (
     <PageContainer>
       <BackgroundImage />
-      {!shouldExcludeNavBar(currentLocation.pathname) && <HeaderNavBar />}
       <GlobalContentBox ref={globalContentRef}>
-        {!shouldExcludeNavIndicator(currentLocation.pathname) && (
-          <NavIndicator />
-        )}
         <OnlyContentBox ref={onlyContentRef}>{children}</OnlyContentBox>
       </GlobalContentBox>
     </PageContainer>
   );
 };
 
-export default Screen;
+export default AuthentificationLayout;

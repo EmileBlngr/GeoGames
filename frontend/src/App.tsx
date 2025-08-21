@@ -1,4 +1,4 @@
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import React, { useEffect, useState } from 'react';
 import {
   CssBaseline,
@@ -7,17 +7,12 @@ import {
   ThemeProvider
 } from '@mui/material';
 import { Provider } from 'react-redux';
-import store from './store/store';
-import Home from './pages/Home';
+import { PersistGate } from 'redux-persist/integration/react';
+import { store, persistor } from './store/store';
 import geogamesTheme from './theme';
-import Screen from './pages/Screen';
-import AllQuizzes from './pages/AllQuizzes';
-import MyQuizzes from './pages/MyQuizzes';
-import WorldConquest from './pages/World Conquest/WorldConquest';
 import GlobalSnackbar from './snackBar/GlobalSnackBar';
-import Continent from './pages/World Conquest/Continent';
-import Country from './pages/World Conquest/Country';
-import QuizFlow from './pages/Quiz Flow/QuizFlow';
+import { AuthProvider } from './AuthContext';
+import { AppRoutes } from './components/AppRoutes';
 
 const AppContainer = styled('div')(() => ({
   height: '100%'
@@ -77,6 +72,10 @@ function App() {
       }
       switch (path) {
         case '/':
+          return 'Connexion | GeoGames';
+        case '/sign-up':
+          return 'Inscription | GeoGames';
+        case '/home':
           return 'Accueil | GeoGames';
         case '/mes-quiz':
           return 'Mes quiz | GeoGames';
@@ -95,81 +94,20 @@ function App() {
   return (
     <ThemeProvider theme={geogamesTheme}>
       <Provider store={store}>
-        <CssBaseline />
-        <ScrollbarStyles />
-        <GlobalSnackbar />
-        <AppContainer>
-          <link
-            rel="stylesheet"
-            href="https://fonts.googleapis.com/icon?family=Material+Icons"
-          />
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <Screen>
-                  <Home />
-                </Screen>
-              }
-            />
-            <Route
-              path="/conquete-du-monde"
-              element={
-                <Screen>
-                  <WorldConquest />
-                </Screen>
-              }
-            />
-            <Route
-              path="/conquete-du-monde/:continent"
-              element={
-                <Screen>
-                  <Continent />
-                </Screen>
-              }
-            />
-            <Route
-              path="/conquete-du-monde/:continent/:country"
-              element={
-                <Screen>
-                  <Country />
-                </Screen>
-              }
-            />
-            <Route
-              path="/mes-quiz"
-              element={
-                <Screen>
-                  <MyQuizzes />
-                </Screen>
-              }
-            />
-            <Route
-              path="/tous-les-quiz"
-              element={
-                <Screen>
-                  <AllQuizzes />
-                </Screen>
-              }
-            />
-            <Route
-              path="/creation-quiz"
-              element={
-                <Screen>
-                  <AllQuizzes />
-                </Screen>
-              }
-            />
-            <Route
-              path="/deroulement-quiz/:idQuiz"
-              element={
-                <Screen>
-                  <QuizFlow />
-                </Screen>
-              }
-            />
-          </Routes>
-        </AppContainer>
+        <PersistGate loading={null} persistor={persistor}>
+          <AuthProvider>
+            <CssBaseline />
+            <ScrollbarStyles />
+            <GlobalSnackbar />
+            <AppContainer>
+              <link
+                rel="stylesheet"
+                href="https://fonts.googleapis.com/icon?family=Material+Icons"
+              />
+              <AppRoutes />
+            </AppContainer>
+          </AuthProvider>
+        </PersistGate>
       </Provider>
     </ThemeProvider>
   );

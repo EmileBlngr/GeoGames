@@ -3,6 +3,7 @@ import axios from 'axios';
 import { API_GEOGAMES_URL, AppDispatch, RootState } from '../store';
 import { showNotification } from './notificationSlice';
 import { IQuizFlowClassic } from '../../types/question';
+import { StatusEnum } from '../../utils/constants';
 
 interface QuizFlowState {
   quizFlowClassic: IQuizFlowClassic | null;
@@ -61,7 +62,12 @@ export const fetchQuestionsClassic = createAsyncThunk<
       );
       return response.data.quiz;
     } catch (error: any) {
-      dispatch(showNotification('Erreur lors du chargement des questions.'));
+      dispatch(
+        showNotification({
+          status: StatusEnum.Error,
+          message: 'Erreur lors du chargement des questions.'
+        })
+      );
       return rejectWithValue(error.response.data);
     }
   }
@@ -84,7 +90,12 @@ export const fetchSingleOrMultipleAnswerClassic = createAsyncThunk<
       );
       return response.data.answer;
     } catch (error: any) {
-      dispatch(showNotification('Erreur lors du chargement de la réponse.'));
+      dispatch(
+        showNotification({
+          status: StatusEnum.Error,
+          message: 'Erreur lors du chargement de la réponse.'
+        })
+      );
       return rejectWithValue(error.response.data);
     }
   }
@@ -107,7 +118,12 @@ export const fetchTextAnswerClassic = createAsyncThunk<
       );
       return response.data.answer;
     } catch (error: any) {
-      dispatch(showNotification('Erreur lors du chargement de la réponse.'));
+      dispatch(
+        showNotification({
+          status: StatusEnum.Error,
+          message: 'Erreur lors du chargement de la réponse.'
+        })
+      );
       return rejectWithValue(error.response.data);
     }
   }
@@ -131,7 +147,12 @@ export const sendQuizResultsClassic = createAsyncThunk<
       );
       return response.data.newRank;
     } catch (error: any) {
-      dispatch(showNotification("Erreur lors de l'envoi des résultats."));
+      dispatch(
+        showNotification({
+          status: StatusEnum.Error,
+          message: "Erreur lors de l'envoi des résultats."
+        })
+      );
       return rejectWithValue(error.response.data);
     }
   }
