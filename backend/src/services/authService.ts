@@ -75,8 +75,7 @@ export class AuthService {
       const googleData = await this.verifyGoogleToken(googleToken);
 
       let user = await this.authRepository.findByEmail(googleData.email);
-      console.log(user);
-      console.log(googleData);
+
       //User exists -> Sign in
       if (user) {
         user.isGoogleLogin = true;

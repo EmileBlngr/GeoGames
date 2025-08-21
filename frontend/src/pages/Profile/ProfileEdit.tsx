@@ -16,7 +16,7 @@ import PlayerIcon from '../../components/PlayerIcon';
 import { geogamesBlue } from '../../theme';
 import { AppDispatch } from '../../store/store';
 import { completeProfile, userStore } from '../../store/slices/userSlice';
-import { countriesWithCode } from '../../utils/countries';
+import { countriesWithCode, CountryType } from '../../utils/countries';
 import { logout } from '../../store/slices/authentificationSlice';
 import SecondaryButton from '../../components/button/SecondaryButton';
 
@@ -35,16 +35,30 @@ const ProfileEdit = () => {
 
   const { user } = useSelector(userStore);
   const isSignUp: boolean = !user?.username;
-  console.log(user);
-  const [avatarColor, setAvatarColor] = useState<string>(geogamesBlue);
+  const [avatarColor, setAvatarColor] = useState<string>(
+    !isSignUp && user?.avatarColor ? user?.avatarColor : geogamesBlue
+  );
+
+  const [country, setCountry] = useState<CountryType | null>(
+    !isSignUp
+      ? (countriesWithCode.find(c => c.label === user?.country) ?? null)
+      : null
+  );
+
   const [usernameError, setUsernameError] = useState(false);
-  const [username, setUsername] = useState('');
+  const [username, setUsername] = useState(
+    !isSignUp && user?.username ? user?.username : ''
+  );
 
   const handleContinue = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const country = data.get('country') as string;
-    await dispatch(completeProfile({ avatarColor, country, username }));
+    if (!country || !country.label) {
+      alert('Veuillez sélectionner un pays avant de continuer.');
+      return;
+    }
+    await dispatch(
+      completeProfile({ avatarColor, country: country.label, username })
+    );
     navigate('/home');
   };
 
@@ -144,6 +158,10 @@ const ProfileEdit = () => {
         options={countriesWithCode}
         autoHighlight
         getOptionLabel={option => option.label}
+        value={country}
+        onChange={(event, newValue) => {
+          setCountry(newValue);
+        }}
         renderOption={(props, option) => {
           const { ...optionProps } = props;
           return (
