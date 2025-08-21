@@ -5,6 +5,7 @@ import React from 'react';
 interface LogoGeogamesProps {
   isPrimary: boolean;
   onClick?: () => void;
+  sx?: object;
 }
 
 const TextLogo = styled(Button, {
@@ -15,15 +16,14 @@ const TextLogo = styled(Button, {
   fontWeight: 'bold',
   textAlign: 'center',
   color: isPrimary ? theme.palette.text.primary : theme.palette.text.secondary,
-  flex: 1,
   [theme.breakpoints.down('xs')]: {
     fontSize: '1.2rem'
   }
 }));
 
-const LogoGeoGames = ({ isPrimary, onClick }: LogoGeogamesProps) => {
+const LogoGeoGames = ({ isPrimary, onClick, sx }: LogoGeogamesProps) => {
   return (
-    <TextLogo isPrimary={isPrimary} onClick={onClick}>
+    <TextLogo isPrimary={isPrimary} onClick={onClick} sx={sx}>
       GeoGames
     </TextLogo>
   );

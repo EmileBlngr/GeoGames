@@ -1,4 +1,4 @@
-import { Avatar, ButtonBase, styled, Theme } from '@mui/material';
+import { Avatar, IconButton, styled, Theme } from '@mui/material';
 import React from 'react';
 import { avatarBackground } from '../theme';
 
@@ -12,27 +12,41 @@ const PlayerIconContainer = styled('div')(({ theme }: { theme: Theme }) => ({
   }
 }));
 
-function stringAvatar(name: string) {
-  const nameParts = name.split(' ');
+const PlayerIcon = ({
+  playerName,
+  color,
+  size,
+  onClick
+}: {
+  playerName: string;
+  color: string;
+  size?: 'medium' | 'large';
+  // eslint-disable-next-line no-unused-vars
+  onClick?: (event: React.MouseEvent<HTMLElement>) => void;
+}) => {
+  const stringAvatar = () => {
+    const nameParts = playerName.toUpperCase().split(' ');
 
-  return {
-    sx: {
-      bgcolor: avatarBackground
-    },
-    children: `${nameParts[0][0]}${nameParts[1] ? nameParts[1][0] : ''}`
+    return {
+      sx: {
+        bgcolor: color ?? avatarBackground,
+        padding: size === 'large' ? 5 : 0,
+        fontSize: size === 'large' ? '2rem' : '1rem'
+      },
+      children: `${nameParts[0][0]}${nameParts[1] ? nameParts[1][0] : ''}`
+    };
   };
-}
-
-const PlayerIcon = ({ playerName }: { playerName: string }) => {
-  const avatarProps = stringAvatar(playerName);
+  const avatarProps = stringAvatar();
   return (
     <PlayerIconContainer>
-      <ButtonBase
-        onClick={() => null}
-        sx={{ borderRadius: '50%', backgroundColor: 'red' }}
+      <IconButton
+        onClick={onClick}
+        size={size}
+        sx={{ ml: 2 }}
+        aria-haspopup="true"
       >
         <Avatar sx={avatarProps.sx}>{avatarProps.children}</Avatar>
-      </ButtonBase>
+      </IconButton>
     </PlayerIconContainer>
   );
 };

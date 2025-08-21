@@ -7,6 +7,7 @@ import {
   IContinentSummaryConquest,
   ICountryConquest
 } from '../../types/worldConquest';
+import { StatusEnum } from '../../utils/constants';
 
 interface WorldConquestState {
   continents: IContinentSummaryConquest[];
@@ -57,7 +58,12 @@ export const fetchContinentsSummary = createAsyncThunk<
       );
       return response.data.continents;
     } catch (error: any) {
-      dispatch(showNotification('Erreur lors du chargement des continents.'));
+      dispatch(
+        showNotification({
+          status: StatusEnum.Error,
+          message: 'Erreur lors du chargement des continents.'
+        })
+      );
       return rejectWithValue(error.response.data);
     }
   }
@@ -80,7 +86,12 @@ export const fetchContinent = createAsyncThunk<
       );
       return response.data.continent;
     } catch (error: any) {
-      dispatch(showNotification('Erreur lors du chargement du continent.'));
+      dispatch(
+        showNotification({
+          status: StatusEnum.Error,
+          message: 'Erreur lors du chargement du continent.'
+        })
+      );
       return rejectWithValue(error.response.data);
     }
   }
@@ -103,7 +114,12 @@ export const fetchCountry = createAsyncThunk<
       );
       return response.data.country;
     } catch (error: any) {
-      dispatch(showNotification('Erreur lors du chargement du pays.'));
+      dispatch(
+        showNotification({
+          status: StatusEnum.Error,
+          message: 'Erreur lors du chargement du pays.'
+        })
+      );
       return rejectWithValue(error.response.data);
     }
   }
