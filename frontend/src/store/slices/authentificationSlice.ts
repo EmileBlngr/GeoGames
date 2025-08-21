@@ -8,7 +8,6 @@ import { setUser, setUserProfile } from './userSlice';
 
 export interface authentificationState {
   token: string;
-  isSignUp: boolean;
   loadingSignIn: boolean;
   loadingSignUp: boolean;
   loadingLoginGoogle: boolean;
@@ -18,10 +17,6 @@ export interface authentificationState {
 interface AuthentificationResponse {
   token: string;
   user: IUser;
-}
-
-interface GoogleAuthentificationResponse extends AuthentificationResponse {
-  isSignUp: boolean;
 }
 
 interface SignInArgs {
@@ -40,7 +35,6 @@ interface LoginGoogleArgs {
 
 const initialState: authentificationState = {
   token: '',
-  isSignUp: false,
   loadingSignIn: false,
   loadingSignUp: false,
   loadingLoginGoogle: false,
@@ -108,7 +102,7 @@ export const signUp = createAsyncThunk<
 
 // Sign Up
 export const googleLogin = createAsyncThunk<
-  GoogleAuthentificationResponse,
+  AuthentificationResponse,
   LoginGoogleArgs,
   { dispatch: AppDispatch }
 >(
@@ -150,11 +144,7 @@ export const logout = createAsyncThunk<void, void, { dispatch: AppDispatch }>(
 const authentificationSlice: any = createSlice({
   name: 'authentification',
   initialState,
-  reducers: {
-    clearIsSignUp(state) {
-      state.isSignUp = false;
-    }
-  },
+  reducers: {},
   extraReducers: builder => {
     builder
       // Sign In
@@ -191,7 +181,6 @@ const authentificationSlice: any = createSlice({
       .addCase(googleLogin.fulfilled, (state, action) => {
         state.loadingLoginGoogle = false;
         state.token = action.payload.token;
-        state.isSignUp = action.payload.isSignUp;
       })
       .addCase(googleLogin.rejected, (state, action) => {
         state.loadingLoginGoogle = false;
@@ -204,7 +193,6 @@ const authentificationSlice: any = createSlice({
   }
 });
 //#endregion
-export const { clearIsSignUp } = authentificationSlice.actions;
 
 export const authentificationStore = (state: RootState) =>
   state.authentification;

@@ -17,6 +17,7 @@ import {
   authentificationStore,
   signIn
 } from '../../store/slices/authentificationSlice';
+import { userStore } from '../../store/slices/userSlice';
 import GoogleLogin from '../../components/GoogleLogin';
 
 const PageTitle = styled(Typography)(() => ({
@@ -32,7 +33,10 @@ const SignIn = () => {
   const dispatch: AppDispatch = useDispatch();
 
   const [showPassword, setShowPassword] = React.useState(false);
-  const { token, isSignUp } = useSelector(authentificationStore);
+  const { token } = useSelector(authentificationStore);
+  const { user } = useSelector(userStore);
+
+  const isSignUp: boolean = !user?.username;
 
   const handleSignIn = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();

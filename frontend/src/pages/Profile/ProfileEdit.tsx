@@ -10,16 +10,15 @@ import {
   useTheme
 } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
+import LogoutIcon from '@mui/icons-material/Logout';
 import PrimaryButton from '../../components/button/PrimaryButton';
 import PlayerIcon from '../../components/PlayerIcon';
 import { geogamesBlue } from '../../theme';
 import { AppDispatch } from '../../store/store';
 import { completeProfile, userStore } from '../../store/slices/userSlice';
 import { countriesWithCode } from '../../utils/countries';
-import {
-  authentificationStore,
-  clearIsSignUp
-} from '../../store/slices/authentificationSlice';
+import { logout } from '../../store/slices/authentificationSlice';
+import SecondaryButton from '../../components/button/SecondaryButton';
 
 const PageTitle = styled(Typography)(() => ({
   fontSize: '1.8rem'
@@ -35,7 +34,8 @@ const ProfileEdit = () => {
   const theme: Theme = useTheme();
 
   const { user } = useSelector(userStore);
-  const { isSignUp } = useSelector(authentificationStore);
+  const isSignUp: boolean = !user?.username;
+  console.log(user);
   const [avatarColor, setAvatarColor] = useState<string>(geogamesBlue);
   const [usernameError, setUsernameError] = useState(false);
   const [username, setUsername] = useState('');
@@ -46,7 +46,6 @@ const ProfileEdit = () => {
     const country = data.get('country') as string;
     await dispatch(completeProfile({ avatarColor, country, username }));
     navigate('/home');
-    dispatch(clearIsSignUp());
   };
 
   const usernameErrorMessage: string =
@@ -59,6 +58,11 @@ const ProfileEdit = () => {
     const usernameRegex = /^(?=.*[a-zA-Z])[a-zA-Z0-9_-]{2,20}$/;
     if (usernameRegex.test(usernameInput)) return true;
     else return false;
+  };
+
+  const handleLogout = () => {
+    dispatch(logout());
+    navigate('/');
   };
 
   const handleUsernameChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -180,6 +184,10 @@ const ProfileEdit = () => {
       <PrimaryButton type="submit" variant="contained" fullWidth size="large">
         Continuer
       </PrimaryButton>
+      <SecondaryButton size="small" onClick={handleLogout}>
+        <LogoutIcon fontSize="small" />
+        Se déconnecter
+      </SecondaryButton>
     </Box>
   );
 };

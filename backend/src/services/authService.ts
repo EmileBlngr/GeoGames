@@ -84,7 +84,7 @@ export class AuthService {
 
         const userDto = convertToUserDto(user);
         const token = jwt.sign({ id: user._id, roles: user.roles }, this.JWT_SECRET, { expiresIn: '1h' });
-        return { token, user: userDto, isSignUp: false };
+        return { token, user: userDto };
       }
 
       //User doesn't exist -> Sign up
@@ -101,7 +101,7 @@ export class AuthService {
       const userDto = convertToUserDto(savedUser);
       const token = jwt.sign({ id: savedUser._id, roles: savedUser.roles }, this.JWT_SECRET, { expiresIn: '1h' });
 
-      return { token, user: userDto, isSignUp: true };
+      return { token, user: userDto };
     } catch (err: any) {
       throw new Error('Google login failed: ' + err.message);
     }

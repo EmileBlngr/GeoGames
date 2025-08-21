@@ -19,7 +19,7 @@ export interface IUser extends Document {
 
 const UserSchema: Schema = new Schema(
   {
-    username: { type: String, unique: true },
+    username: { type: String, default: undefined },
     email: { type: String, required: true, unique: true },
     password: { type: String },
     isGoogleLogin: { type: Boolean, default: false },

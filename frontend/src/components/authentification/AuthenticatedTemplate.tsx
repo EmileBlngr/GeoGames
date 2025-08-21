@@ -39,6 +39,7 @@ export const AuthenticatedTemplate = ({
     );
   }
   if (user && !user.username && location.pathname !== '/edit-profile') {
+    console.log(user);
     return <Navigate to="/edit-profile" replace />;
   }
   return children as React.ReactElement;
