@@ -19,6 +19,7 @@ import {
 } from '../../store/slices/authentificationSlice';
 import { userStore } from '../../store/slices/userSlice';
 import GoogleLogin from '../../components/GoogleLogin';
+
 const PageTitle = styled(Typography)(() => ({
   fontSize: '1.8rem'
 }));
