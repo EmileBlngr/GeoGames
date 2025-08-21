@@ -1,9 +1,11 @@
 import React from 'react';
 import { Box } from '@mui/material';
-import { Link as RouterLink } from 'react-router-dom';
+import { Navigate, Link as RouterLink, useLocation } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import { useAuth } from '../../AuthContext';
 import { geogamesBlue } from '../../theme';
 import LogoGeoGames from '../LogoGeoGames';
+import { userStore } from '../../store/slices/userSlice';
 
 export const AuthenticatedTemplate = ({
   children
@@ -11,7 +13,8 @@ export const AuthenticatedTemplate = ({
   children: React.ReactNode;
 }) => {
   const { isAuthenticated } = useAuth();
-
+  const { user } = useSelector(userStore);
+  const location = useLocation();
   if (!isAuthenticated) {
     return (
       <Box
@@ -35,6 +38,8 @@ export const AuthenticatedTemplate = ({
       </Box>
     );
   }
-
+  if (user && !user.username && location.pathname !== '/edit-profile') {
+    return <Navigate to="/edit-profile" replace />;
+  }
   return children as React.ReactElement;
 };
