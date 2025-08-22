@@ -1,4 +1,4 @@
-import { IUserProfileDTO } from '../dtos/IUserProfileDTO';
+import { IUserProfileDTO } from '../dtos/user/IUserProfileDTO';
 import { IUser } from '../../models/user/User';
 
 export const convertToUserProfileDto = (user: IUser): IUserProfileDTO => {

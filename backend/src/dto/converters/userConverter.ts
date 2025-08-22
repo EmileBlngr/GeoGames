@@ -1,5 +1,5 @@
 import { UserRolesEnum } from '../../models/user/Enums';
-import { IUserDTO } from '../dtos/IUserDTO';
+import { IUserDTO } from '../dtos/user/IUserDTO';
 
 export const convertToUserDto = (user: any): IUserDTO => {
   return {

@@ -14,3 +14,4 @@ export class AuthRepository extends GenericRepository<IUser> {
     return this.findOne({ username });
   }
 }
+  

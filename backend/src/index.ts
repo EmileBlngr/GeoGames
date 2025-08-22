@@ -6,6 +6,7 @@ import opn from 'opn';
 import connectDB from './config/db';
 import userRouter from './api/controllers/UserController';
 import authRouter from './api/controllers/AuthentificationController';
+import quizRouter from './api/controllers/QuizController';
 
 const app: Application = express();
 
@@ -23,6 +24,8 @@ app.use('/swagger', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 // Routes
 app.use('/auth', authRouter);
 app.use('/user', userRouter);
+app.use('/quiz', quizRouter);
+
 
 const PORT = 5000;
 app.listen(PORT, () => {

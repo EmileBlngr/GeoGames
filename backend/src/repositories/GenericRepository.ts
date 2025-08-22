@@ -1,7 +1,7 @@
 import { Model, Document, FilterQuery } from 'mongoose';
 
 export class GenericRepository<T extends Document> {
-  constructor(private model: Model<T>) {}
+  constructor(protected model: Model<T>) {}
 
   async findOne(filter: FilterQuery<T>): Promise<T | null> {
     return this.model.findOne(filter).exec();
