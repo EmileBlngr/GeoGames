@@ -24,7 +24,7 @@ app.use('/swagger', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 // Routes
 app.use('/auth', authRouter);
 app.use('/user', userRouter);
-app.use('/quiz', quizRouter);
+app.use('/quizzes', quizRouter);
 
 
 const PORT = 5000;
