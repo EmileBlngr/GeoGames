@@ -36,8 +36,18 @@ const ProfileStats = styled(Typography)(({ theme }: { theme: Theme }) => ({
   letterSpacing: 1,
   paddingBlock: 0,
   fontSize: '0.9rem',
-  [theme.breakpoints.down('xs')]: {
+  [theme.breakpoints.down('lg')]: {
     fontSize: '0.8rem'
+  }
+}));
+
+const ProfileEditText = styled(Typography)(({ theme }: { theme: Theme }) => ({
+  paddingRight: 0,
+  [theme.breakpoints.down('lg')]: {
+    fontSize: '0.8rem'
+  },
+  [theme.breakpoints.down('md')]: {
+    fontSize: '0.7rem'
   }
 }));
 
@@ -48,14 +58,27 @@ const ProfileCardContent = styled(CardContent)(
     height: 232,
     padding: 30,
     display: 'flex',
-    flexDirection: 'row'
+    flexDirection: 'row',
+    [theme.breakpoints.down('md')]: {
+      height: 275
+    },
+    [theme.breakpoints.down('sm')]: {
+      height: 400,
+      flexDirection: 'column'
+    },
+    [theme.breakpoints.down('xs')]: {
+      height: 400
+    }
   })
 );
 
-const CardLeftSection = styled(Box)(() => ({
+const CardLeftSection = styled(Box)(({ theme }: { theme: Theme }) => ({
   flex: 1,
   display: 'flex',
-  flexDirection: 'column'
+  flexDirection: 'column',
+  [theme.breakpoints.down('md')]: {
+    alignItems: 'center'
+  }
 }));
 
 const CardRightSection = styled(Box)(() => ({
@@ -118,9 +141,7 @@ const CardProfile = ({ user }: CardProfileProps) => {
             onClick={() => navigate('/edit-profile')}
           >
             <EditIcon fontSize="small" sx={{ mr: 1 }} />
-            <Typography variant="button" sx={{ pr: 0 }}>
-              Éditer le profil
-            </Typography>
+            <ProfileEditText variant="button">Éditer le profil</ProfileEditText>
           </SecondaryButton>
         </UsernameSection>
       </CardMiddleSection>
