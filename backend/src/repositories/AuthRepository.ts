@@ -1,7 +1,7 @@
-import User, { IUser } from '../models/user/User';
-import { GenericRepository } from './GenericRepository';
+import User, { IUser } from "../models/user/User";
+import { GenericRepository } from "./GenericRepository";
 
-export class AuthRepository extends GenericRepository<IUser> {
+export class UserRepository extends GenericRepository<IUser> {
   constructor() {
     super(User);
   }
@@ -14,4 +14,3 @@ export class AuthRepository extends GenericRepository<IUser> {
     return this.findOne({ username });
   }
 }
-  

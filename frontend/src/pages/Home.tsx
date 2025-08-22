@@ -12,6 +12,7 @@ import {
 } from '../store/slices/quizSlice';
 import { AppDispatch } from '../store/store';
 import CardQuizAction from '../components/card/CardQuizAction';
+import { userStore } from '../store/slices/userSlice';
 
 const CategoryTitle = styled(Typography)(() => ({
   paddingBottom: 25,
@@ -20,7 +21,7 @@ const CategoryTitle = styled(Typography)(() => ({
 
 const Home = () => {
   const dispatch: AppDispatch = useDispatch();
-  const idUser = '19a8c642-3156-4c4e-a244-5384e4a6df69';
+  const { user } = useSelector(userStore);
 
   const { recentlyPlayedQuizzes, loadingRecentlyPlayedQuizzes } =
     useSelector(quizzesStore);
@@ -29,9 +30,9 @@ const Home = () => {
   const { myQuizzes, loadingMyQuizzes } = useSelector(quizzesStore);
 
   useEffect(() => {
-    dispatch(fetchRecentlyPlayedQuizzes({ idUser, limit: 8 }));
-    dispatch(fetchMostPopularQuizzes({ idUser, limit: 8 }));
-    dispatch(fetchMyQuizzes({ idUser, limit: 6 }));
+    dispatch(fetchRecentlyPlayedQuizzes({ idUser: user?.id ?? '', limit: 8 }));
+    dispatch(fetchMostPopularQuizzes({ idUser: user?.id ?? '', limit: 8 }));
+    dispatch(fetchMyQuizzes({ idUser: user?.id ?? '', limit: 6 }));
   }, [dispatch]);
 
   return (

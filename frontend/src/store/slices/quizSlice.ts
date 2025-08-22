@@ -26,7 +26,7 @@ interface FetchArgs {
   idUser: string;
 }
 interface FetchNotFilteredQuizzesArgs extends FetchArgs {
-  limit?: number;
+  limit: number;
 }
 
 interface FetchFilteredQuizzesArgs extends FetchArgs {
@@ -97,10 +97,7 @@ export const fetchRecentlyPlayedQuizzes = createAsyncThunk<
   async ({ idUser, limit }, { dispatch, rejectWithValue }) => {
     try {
       const response = await axios.get(
-        `${API_GEOGAMES_URL}/quizzes/recently-played`,
-        {
-          params: { idUser, limit }
-        }
+        `${API_GEOGAMES_URL}/quizzes/recently-played/${idUser}/${limit}`
       );
       return response.data.quizzes;
     } catch (error: any) {
@@ -122,12 +119,16 @@ export const fetchMostPopularQuizzes = createAsyncThunk<
   { dispatch: AppDispatch }
 >(
   'quizzes/fetchMostPopularQuizzes',
-  async ({ idUser, limit }, { dispatch, rejectWithValue }) => {
+  async ({ idUser, limit }, { dispatch, rejectWithValue, getState }) => {
     try {
+      const state: RootState = getState() as RootState;
+      const { token } = state.authentification;
       const response = await axios.get(
-        `${API_GEOGAMES_URL}/quizzes/most-popular`,
+        `${API_GEOGAMES_URL}/quizzes/most-popular/${idUser}/${limit}`,
         {
-          params: { idUser, limit }
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
         }
       );
       return response.data.quizzes;

@@ -3,12 +3,17 @@ import { IQuizSummaryDTO } from '../dto/dtos/quiz/IQuizSummaryDTO';
 import { QuestionTypeEnum } from '../models/question/Enums';
 import { QuizTagEnum, QuizTypeEnum } from '../models/quiz/Enums';
 import Quiz, { IQuiz } from '../models/quiz/Quiz';
+import { IUser } from '../models/user/User';
 import { QuizRepository } from '../repositories/QuizRepository';
+import { UserRepository } from '../repositories/UserRepository';
 
 export class QuizService {
   private quizRepository: QuizRepository;
+  private userRepository: UserRepository;
+
   constructor() {
     this.quizRepository = new QuizRepository();
+    this.userRepository = new UserRepository();
   }
 
   async getRecentlyPlayedQuizzes(idUser: string, limit: number) {
@@ -16,12 +21,18 @@ export class QuizService {
   }
   async getMostPopularQuizzes(idUser: string, limit: number): Promise<IQuizSummaryDTO[]> {
     await this.createTestQuizzes();
-
     const mostPopularQuizzes: IQuiz[] = await this.quizRepository.findMostPopularQuizzes(limit);
-    return convertToQuizSummaryDto(mostPopularQuizzes);
+    const user = await this.userRepository.findById(idUser);
+    if (!user) throw new Error("User not found");
+    const playedMap = new Map<string, number>();
+    for (const played of user.quizzesPlayed) {
+      playedMap.set(played.quizId.toString(), played.ranking); 
+    }
+
+    return convertToQuizSummaryDto(mostPopularQuizzes, playedMap);
   }
 
-  async createTestQuizzes() {
+  private async createTestQuizzes() {
   const existingQuiz = await Quiz.findOne({ title: 'Quiz Test 1' }).exec();
   if (!existingQuiz) {
     const testQuizzes: Partial<IQuiz>[] = [
@@ -135,4 +146,6 @@ export class QuizService {
     await Quiz.insertMany(testQuizzes);
     }
   }
+
+
 }
